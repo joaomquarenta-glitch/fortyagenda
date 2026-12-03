@@ -723,7 +723,18 @@ input[type=number]{background:transparent;border:1px solid var(--line);border-ra
 .subname{flex:1;min-width:0;text-align:left;background:none;border:0;color:var(--text);font:inherit;cursor:pointer;padding:4px 0}
 .absc{display:flex;align-items:center;gap:6px}.absc span{display:flex;flex-direction:column;align-items:center;min-width:44px;font-weight:700}.absc small{font-weight:400;font-size:11px;color:var(--muted)}
 .absc.warn span{color:#c0392b}.abswarn{margin:0 0 6px 14px!important;color:#c0392b}
+.ttcard{overflow:hidden}.ttwrap{overflow-x:auto;margin:0 -6px;padding:0 6px 4px}
+.tt{display:grid;grid-template-columns:38px repeat(var(--cols),minmax(58px,1fr));grid-template-rows:auto calc(var(--rows) * var(--px));min-width:calc(38px + var(--cols) * 58px)}
+.tt-h{font-weight:700;font-size:13px;text-align:center;padding:6px 2px 8px}.tt-h.now{color:var(--accent)}.tt-h .ws{display:none}@media (max-width:700px){.tt-h .wl{display:none}.tt-h .ws{display:inline}}
+.tt-times{position:relative;grid-row:2;grid-column:1}.tt-times span{position:absolute;left:0;font-size:11px;color:var(--muted);transform:translateY(-6px)}
+.tt-col{position:relative;grid-row:2;border-left:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--px) - 1px),var(--line) calc(var(--px) - 1px),var(--line) var(--px))}
+.tt-col.now{background-color:color-mix(in srgb,var(--accent) 6%,transparent)}
+.tt-b{position:absolute;left:2px;right:2px;display:flex;flex-direction:column;gap:1px;text-align:left;overflow:hidden;padding:4px 5px;border:0;border-radius:8px;background:color-mix(in srgb,var(--c) 22%,var(--surface));border-left:4px solid var(--c);color:var(--text);font:inherit;font-size:11px;line-height:1.2;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+@media (min-width:700px){.tt-b{font-size:12px;padding:5px 7px}.tt-b b{font-size:13px}}
+.tt-b b{font-size:11px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:break-word;hyphens:auto}.tt-b span{opacity:.85;overflow-wrap:anywhere;font-size:10.5px}
 .ucol{width:36px;height:36px;min-height:36px;border-radius:50%;border:3px solid transparent;padding:0}.ucol[aria-pressed="true"]{border-color:var(--text)}
+
+#views{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;max-width:100%}#views::-webkit-scrollbar{display:none}#views button{flex:none;white-space:nowrap}@media (max-width:480px){#views button{padding:0 10px}}
 </style>
 
 <div id="scene" aria-hidden="true"><div class="ly"></div><div class="ly"></div></div>
@@ -739,6 +750,7 @@ input[type=number]{background:transparent;border:1px solid var(--line);border-ra
       <button type="button" data-view="ano">Ano</button>
       <button type="button" data-view="notas">Notas</button>
       <button type="button" data-view="vida">Vida</button>
+      <button type="button" data-view="uni" id="uniNav" hidden>🎓 Faculdade</button>
     </div>
     <div class="nav">
       <button type="button" class="btn icon" id="prev" aria-label="Anterior"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -1181,7 +1193,7 @@ function weekStrip(d) {
 const TAB_H = [4, 28, 48, 95, 140, 168, 190, 210, 245, 275, 310, 340];
 function renderTabs() {
   const el = $('#tabs'); if (!el) return;
-  if (ui.view === 'notas' || ui.view === 'vida') { el.hidden = true; el.innerHTML = ''; return; }
+  if (ui.view === 'notas' || ui.view === 'vida' || ui.view === 'uni') { el.hidden = true; el.innerHTML = ''; return; }
   el.hidden = false;
   const y = ui.date.getFullYear(), cur = ui.view === 'ano' ? -1 : ui.date.getMonth();
   el.innerHTML = (y > START.getFullYear() ? `<button type="button" class="tab" style="--tc:var(--soft);color:var(--text)" data-tab="${y - 1}-12" aria-label="Dezembro de ${y - 1}">${y - 1}</button>` : '') +
@@ -2212,13 +2224,13 @@ function render() {
   try { fixBdays(); } catch (e) {}
   if (Sketch.active) { render.deferred = true; return; }
   const active = document.activeElement, aid = active && active.id, sel = active && 'selectionStart' in active ? [active.selectionStart, active.selectionEnd] : null;
-  document.querySelectorAll('#views button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === ui.view)));
+  document.querySelectorAll('#views button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === ui.view))); { const un = document.getElementById('uniNav'); if (un) un.hidden = !uniOnSet(); const vw = document.getElementById('views'), pb = vw && vw.querySelector('[aria-pressed=true]'); if (pb && vw.scrollWidth > vw.clientWidth) vw.scrollLeft = pb.offsetLeft - vw.clientWidth / 2 + pb.clientWidth / 2; }
   const main = $('#main');
   const sig = ui.view + '|' + (ui.view === 'vida' ? ui.vida + (ui.book || '') : ui.view === 'dia' ? key(ui.date) : ui.view === 'semana' ? key(monday(ui.date)) : ui.view === 'mes' ? ui.date.getFullYear() + '-' + ui.date.getMonth() : ui.date.getFullYear());
   if (sig !== render.sig) { main.classList.remove('enter'); void main.offsetWidth; main.classList.add('enter'); render.sig = sig; clearTimeout(render.t); render.t = setTimeout(() => main.classList.remove('enter'), 900); }
-  main.innerHTML = ui.view === 'vida' ? viewVida() : ui.view === 'notas' ? viewNotes() : ui.view === 'semana' ? viewWeek() : ui.view === 'mes' ? viewMonth() : ui.view === 'ano' ? viewYear() : viewDay();
+  main.innerHTML = ui.view === 'uni' && uniOnSet() ? viewUni() : ui.view === 'vida' ? viewVida() : ui.view === 'notas' ? viewNotes() : ui.view === 'semana' ? viewWeek() : ui.view === 'mes' ? viewMonth() : ui.view === 'ano' ? viewYear() : viewDay();
   $('#layer').innerHTML = ui.drawer === 'ai' ? drawerAi() : ui.drawer === 'style' ? drawerStyle() : ui.drawer === 'search' ? drawerSearch() : ui.drawer === 'datas' ? drawerDatas() : ui.drawer === 'trip' ? drawerTrip() : ui.drawer === 'morning' ? drawerMorning() : ui.drawer === 'evening' ? drawerEvening() : ui.drawer === 'scan' ? drawerScan() : ui.drawer === 'doc' ? drawerDoc() : ui.drawer === 'subj' ? drawerSubj() : '';
-  renderTabs(); const nav = document.querySelector('.top .nav'); if (nav) nav.style.visibility = (ui.view === 'notas' || ui.view === 'vida') ? 'hidden' : ''; Sketch.mount();
+  renderTabs(); const nav = document.querySelector('.top .nav'); if (nav) nav.style.visibility = (ui.view === 'notas' || ui.view === 'vida' || ui.view === 'uni') ? 'hidden' : ''; Sketch.mount();
   $('#prev').disabled = !canGo(-1);
   document.documentElement.dataset.season = season(ui.date);
   if (aid) { const el = document.getElementById(aid); if (el && el !== document.activeElement) { el.focus({ preventScroll: true }); if (sel && 'setSelectionRange' in el) try { el.setSelectionRange(sel[0], sel[1]); } catch (e) {} } }
@@ -2261,7 +2273,7 @@ function pageTurn(dir) {
 let swipe = null;
 document.addEventListener('touchstart', e => {
   swipe = null;
-  if (e.touches.length !== 1 || ui.drawer || ui.view === 'notas' || ui.view === 'vida' || Sketch.active) return;
+  if (e.touches.length !== 1 || ui.drawer || ui.view === 'notas' || ui.view === 'vida' || ui.view === 'uni' || Sketch.active) return;
   if (e.target.closest('input,textarea,select,canvas,.week,.month-main,#tabs,.drawer,.top')) return;
   const t = e.touches[0]; swipe = { x: t.clientX, y: t.clientY, t: performance.now() };
 }, { passive: true });
@@ -2348,7 +2360,7 @@ document.addEventListener('click', ev => {
   if (t.dataset.goto) { const nd = fromKey(t.dataset.goto); if (ui.view === 'dia' && !ui.drawer && !sameDay(nd, ui.date)) pageTurn(nd > ui.date ? 1 : -1); ui.date = nd; ui.view = 'dia'; ui.drawer = null; render(); window.scrollTo({ top: 0 }); return; }
   if (t.dataset.month) { ui.date = fromKey(t.dataset.month + '-01'); ui.view = 'mes'; ui.drawer = null; render(); return; }
   if (t.dataset.tab) { const nd = clampStart(fromKey(t.dataset.tab + '-01')); if (ui.view === 'mes' && nd.getMonth() !== ui.date.getMonth()) pageTurn(nd > ui.date ? 1 : -1); ui.date = nd; ui.view = 'mes'; render(); window.scrollTo({ top: 0 }); return; }
-  if (t.id === 'ribbon') { ui.date = clampStart(realToday()); if (ui.view === 'notas' || ui.view === 'vida') ui.view = 'dia'; ui.drawer = null; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); t.classList.remove('pull'); void t.offsetWidth; t.classList.add('pull'); try { navigator.vibrate && navigator.vibrate(12); } catch (e) {} return; }
+  if (t.id === 'ribbon') { ui.date = clampStart(realToday()); if (ui.view === 'notas' || ui.view === 'vida' || ui.view === 'uni') ui.view = 'dia'; ui.drawer = null; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); t.classList.remove('pull'); void t.offsetWidth; t.classList.add('pull'); try { navigator.vibrate && navigator.vibrate(12); } catch (e) {} return; }
   if (t.id === 'fullscr') { const d = document, el = d.documentElement; try { if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d); else { const r = (el.requestFullscreen || el.webkitRequestFullscreen).call(el, { navigationUI: 'hide' }); if (r && r.catch) r.catch(() => toast('Este ecrã não deixa a app ocupar o ecrã inteiro.')); } } catch (e) { toast('Este ecrã não deixa a app ocupar o ecrã inteiro.'); } return; }
   if (t.id === 'refresh') { t.classList.add('spin'); t.disabled = true; toast('A atualizar…'); try { sessionStorage.setItem('fa:view', ui.view); } catch (e) {} setTimeout(() => location.reload(), 350); return; }
   if (t.id === 'openSearch') { ui.drawer = 'search'; render(); $('#q')?.focus(); return; }
@@ -3404,7 +3416,7 @@ pushRows = function () {
 function uniDayBar(d) {
   if (!uniOnSet()) return '';
   const nx = exams().filter(x => daysTo(x.date) >= 0 && daysTo(x.date) <= 21).slice(0, 2); if (!nx.length) return '';
-  return `<button type="button" class="unibar" data-act="vida" data-k="uni">🎓 ${nx.map(x => { const s = subjOf(x.subj); return `<span><b>${esc(x.kind.replace(/ \(.*\)/, ''))} ${esc(s ? s.name : '')}</b> · ${countdown(x.date).toLowerCase()}</span>`; }).join('')}</button>`;
+  return `<button type="button" class="unibar" data-view="uni">🎓 ${nx.map(x => { const s = subjOf(x.subj); return `<span><b>${esc(x.kind.replace(/ \(.*\)/, ''))} ${esc(s ? s.name : '')}</b> · ${countdown(x.date).toLowerCase()}</span>`; }).join('')}</button>`;
 }
 
 // ---------- study timer (Pomodoro) ----------
@@ -3519,13 +3531,38 @@ function drawerSubj() {
 
 function uniToggle() {
   const on = uniOnSet();
-  return `<div class="list" style="gap:6px"><p style="font-weight:600;margin:0">🎓 Faculdade</p><p class="status" style="margin:0">Horário de aulas, avaliações com avisos, média e ECTS, modo estudo e faltas. Aparece em Vida.</p><div class="seg" role="group" aria-label="Faculdade" style="display:inline-flex">${[[true, 'Ligada'], [false, 'Desligada']].map(([v, n]) => `<button type="button" aria-pressed="${on === v}" data-act="uni-tog" data-v="${v ? 1 : 0}">${n}</button>`).join('')}</div></div>`;
+  return `<div class="list" style="gap:6px"><p style="font-weight:600;margin:0">🎓 Faculdade</p><p class="status" style="margin:0">Horário de aulas, avaliações com avisos, média e ECTS, modo estudo e faltas. Aparece na barra de cima.</p><div class="seg" role="group" aria-label="Faculdade" style="display:inline-flex">${[[true, 'Ligada'], [false, 'Desligada']].map(([v, n]) => `<button type="button" aria-pressed="${on === v}" data-act="uni-tog" data-v="${v ? 1 : 0}">${n}</button>`).join('')}</div></div>`;
 }
-const vidaTabs = () => uniOnSet() ? [['uni', '🎓 Faculdade']].concat(VIDA) : VIDA;
+const vidaTabs = () => VIDA;
+function viewUni() {
+  const tab = ui.uniTab || 'resumo';
+  return `<div class="dayhead"><div><p class="muted" style="margin:0">Aulas, avaliações e estudo</p><h1>🎓 Faculdade</h1></div></div>
+  <div class="vtabs" role="tablist" aria-label="Faculdade">${[['resumo', 'Resumo'], ['horario', 'Horário']].map(([k, n]) => `<button type="button" role="tab" aria-selected="${k === tab}" data-act="uni-tab" data-k="${k}">${n}</button>`).join('')}</div>
+  ${tab === 'horario' ? vTimetable() : vUni()}`;
+}
+function vTimetable() {
+  const all = subjs(), cls = [];
+  all.forEach(sb => sb.classes.forEach((c, i) => { if (c.start) cls.push(Object.assign({ sb, i }, c)); }));
+  const sat = cls.some(c => +c.wd === 6), days = sat ? [1, 2, 3, 4, 5, 6] : [1, 2, 3, 4, 5], tdw = realToday().getDay();
+  const endOf = c => c.end && hm(c.end) > hm(c.start) ? hm(c.end) : hm(c.start) + 60;
+  const h0 = cls.length ? Math.min(8, Math.floor(Math.min(...cls.map(c => hm(c.start))) / 60)) : 8, h1 = cls.length ? Math.max(18, Math.ceil(Math.max(...cls.map(endOf)) / 60)) : 18, PX = 56;
+  const opt = all.map(x => `<option value="${x.id}" ${x.id === ui.uniSubj ? 'selected' : ''}>${esc(x.name)}</option>`).join('');
+  const grid = `<div class="tt" style="--rows:${h1 - h0};--px:${PX}px;--cols:${days.length}">
+    <div class="tt-h"></div>${days.map(w => `<div class="tt-h ${w === tdw ? 'now' : ''}"><span class="wl">${WD[w].replace('-feira', '')}</span><span class="ws">${WD_S[(w + 6) % 7]}</span></div>`).join('')}
+    <div class="tt-times">${Array.from({ length: h1 - h0 }, (_, i) => `<span style="top:${i * PX}px">${pad(h0 + i)}:00</span>`).join('')}</div>
+    ${days.map(w => `<div class="tt-col ${w === tdw ? 'now' : ''}">${cls.filter(c => +c.wd === w).map(c => { const top = (hm(c.start) - h0 * 60) / 60 * PX, ht = Math.max(34, (endOf(c) - hm(c.start)) / 60 * PX - 3); return `<button type="button" class="tt-b" data-act="subj-open" data-id="${c.sb.id}" style="top:${top}px;height:${ht}px;--c:${c.sb.color}"><b>${esc(c.sb.name)}</b><span>${esc(c.type || '')} · ${esc(c.start)}${c.end ? '–' + esc(c.end) : ''}</span>${c.room ? `<span>📍 ${esc(c.room)}</span>` : ''}</button>`; }).join('')}</div>`).join('')}
+  </div>`;
+  return `<section class="card ttcard"><h3>Horário semanal</h3>${cls.length ? `<div class="ttwrap">${grid}</div><p class="status" style="margin:8px 0 0">Toque numa aula para a mudar ou apagar.</p>` : '<p class="empty">Ainda não há aulas. Junte a primeira em baixo.</p>'}</section>
+  ${all.length ? `<section class="card" style="margin-top:16px"><h3>Juntar aula</h3><form data-form="tt-new" class="exform" style="margin-top:0"><div class="row unirow"><select id="ttSubj" aria-label="Cadeira">${opt}</select><select id="ttWd" aria-label="Dia da semana">${[1, 2, 3, 4, 5, 6].map(w => `<option value="${w}">${WD[w]}</option>`).join('')}</select><select id="ttType" aria-label="Tipo de aula">${UTYPES.map(t => `<option>${t}</option>`).join('')}</select></div>
+    <div class="row unirow"><label>Início<input type="time" id="ttStart" required></label><label>Fim<input type="time" id="ttEnd"></label><label>Sala<input type="text" id="ttRoom" placeholder="ex.: B2.03"></label></div>
+    <button type="submit" class="btn primary">${I.plus} Juntar ao horário</button></form></section>` : `<section class="card" style="margin-top:16px"><p class="empty">Primeiro junte as cadeiras no Resumo.</p><button type="button" class="btn small" data-act="uni-tab" data-k="resumo">Ir para o Resumo</button></section>`}`;
+}
 
 document.addEventListener('click', ev => {
   const t = ev.target.closest('[data-act]'); if (!t) return; const a = t.dataset.act;
-  if (a === 'uni-tog') { const on = t.dataset.v === '1'; saveSettings({ uni: on }); if (on) { ui.drawer = null; ui.view = 'vida'; ui.vida = 'uni'; try { sessionStorage.setItem('fa:view', 'vida'); sessionStorage.setItem('fa:vida', 'uni'); } catch (e) {} render(); toast('Faculdade ligada. Junte as suas cadeiras.'); } else { if (ui.vida === 'uni') ui.vida = 'agua'; render(); toast('Faculdade desligada. Os dados ficam guardados.'); } return; }
+  if (a === 'uni-tog') { const on = t.dataset.v === '1'; saveSettings({ uni: on }); if (on) { ui.drawer = null; setView('uni'); toast('Faculdade ligada. Junte as suas cadeiras.'); } else { if (ui.view === 'uni') ui.view = 'dia'; if (ui.vida === 'uni') ui.vida = 'agua'; render(); toast('Faculdade desligada. Os dados ficam guardados.'); } return; }
+  if (a === 'vida' && t.dataset.k === 'uni') { ui.drawer = null; setView('uni'); window.scrollTo({ top: 0 }); return; }
+  if (a === 'uni-tab') { ui.uniTab = t.dataset.k; render(); return; }
   if (a === 'ex-del') { Store.set('exams/' + t.dataset.id, { deleted: true, at: Date.now() }); render(); toast('Avaliação apagada.'); return; }
   if (a === 'subj-open') { ui.subjId = t.dataset.id; ui.drawer = 'subj'; ui.confirmDel = null; render(); return; }
   if (a === 'subj-col') { const x = getSubj(ui.subjId); x.color = t.dataset.c; saveSubj(ui.subjId, x); render(); return; }
@@ -3540,6 +3577,7 @@ document.addEventListener('submit', ev => {
   const f = ev.target, kind = f.dataset && f.dataset.form; if (!kind) return;
   if (kind === 'subj-new') { const name = ($('#subjName').value || '').trim(); if (!name) return; const id = uid(), n = subjs().length; saveSubj(id, { name: name.slice(0, 60), color: UCOL[n % UCOL.length], ects: Math.max(0, +$('#subjEcts').value || 0), grade: '', sem: '', absLimit: '', classes: [], abs: [], study: {} }); ui.subjId = id; ui.drawer = 'subj'; render(); toast('Cadeira junta. Agora ponha o horário das aulas.'); return; }
   if (kind === 'ex-new') { const subj = $('#exSubj').value, date = $('#exDate').value; if (!subj || !/^\d{4}-\d{2}-\d{2}$/.test(date)) { toast('Escolha a cadeira e o dia.'); return; } ui.uniSubj = subj; Store.set('exams/' + uid(), { subj, kind: $('#exKind').value, date, time: $('#exTime').value || '', room: ($('#exRoom').value || '').trim().slice(0, 40), grade: '' }); render(); toast(`Marcado: ${countdown(date).toLowerCase()}.`); return; }
+  if (kind === 'tt-new') { const sid = $('#ttSubj').value, start = $('#ttStart').value; if (!sid || !start) { toast('Escolha a cadeira e a hora de início.'); return; } ui.uniSubj = sid; const x = getSubj(sid); x.classes = (x.classes || []).concat([{ wd: +$('#ttWd').value, type: $('#ttType').value, start, end: $('#ttEnd').value || '', room: ($('#ttRoom').value || '').trim().slice(0, 40) }]).sort((p, q) => (p.wd - q.wd) || p.start.localeCompare(q.start)); saveSubj(sid, x); render(); toast(`${x.name} junta ao horário.`); return; }
   if (kind === 'cls-new') { const x = getSubj(ui.subjId), start = $('#clStart').value; if (!start) return; x.classes = (x.classes || []).concat([{ wd: +$('#clWd').value, type: $('#clType').value, start, end: $('#clEnd').value || '', room: ($('#clRoom').value || '').trim().slice(0, 40) }]).sort((p, q) => (p.wd - q.wd) || p.start.localeCompare(q.start)); saveSubj(ui.subjId, x); render(); toast(`Aula junta: ${WD[x.classes[x.classes.length - 1].wd]}.`); return; }
 });
 document.addEventListener('change', ev => {
