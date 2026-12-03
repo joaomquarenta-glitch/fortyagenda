@@ -1,5 +1,5 @@
 // FortyAgenda service worker: opens offline, updates itself when online
-const V = 'fa-v7';
+const V = 'fa-v8';
 const CORE = ['./', 'index.html', 'supabase.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 const IMGS = ["img/calmo.jpg", "img/dinamico.jpg", "img/futurista.jpg", "img/minimal.jpg", "img/natureza.jpg", "img/papel.jpg", "vig/agua.jpg", "vig/calmo.jpg", "vig/cinema.jpg", "vig/compras.jpg", "vig/concertos.jpg", "vig/dinamico.jpg", "vig/dourado.jpg", "vig/exercicio.jpg", "vig/futurista.jpg", "vig/jantares.jpg", "vig/livros.jpg", "vig/minimal.jpg", "vig/natureza.jpg", "vig/papel.jpg", "vig/prateado.jpg", "vig/series.jpg", "vig/viagens.jpg", "vig/vibrante.jpg"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
@@ -22,6 +22,7 @@ self.addEventListener('fetch', e => {
   const u = new URL(r.url);
   const fonts = u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com';
   if (u.origin !== location.origin && !fonts) return;
+  if (u.pathname.endsWith('/version.json')) return;
   if (r.mode === 'navigate' || u.pathname.endsWith('/index.html') || u.pathname.endsWith('/supabase.js') || u.pathname.endsWith('.webmanifest')) {
     e.respondWith(fetch(r).then(res => { if (res.ok) { const cp = res.clone(); caches.open(V).then(c => c.put(r.mode === 'navigate' ? 'index.html' : r, cp)); } return res; }).catch(() => caches.match(r.mode === 'navigate' ? 'index.html' : r).then(m => m || caches.match('./'))));
     return;

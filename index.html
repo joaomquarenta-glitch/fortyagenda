@@ -746,11 +746,26 @@ input[type=email],input[type=tel]{background:transparent;border:1px solid var(--
 .ucol{width:36px;height:36px;min-height:36px;border-radius:50%;border:3px solid transparent;padding:0}.ucol[aria-pressed="true"]{border-color:var(--text)}
 
 #views{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;max-width:100%}#views::-webkit-scrollbar{display:none}#views button{flex:none;white-space:nowrap}@media (max-width:480px){#views button{padding:0 10px}}
+
+#splash{position:fixed;inset:0;z-index:60;display:grid;place-items:center;pointer-events:none;background:radial-gradient(120% 90% at 20% 10%,#2a7d61 0,#124636 55%,#0a2e24 100%);animation:spOut .5s ease 1.15s forwards}
+#splash .sp{width:168px;border-radius:26px;background:linear-gradient(#fffdf7,#ece5d4);box-shadow:0 30px 60px rgba(0,0,0,.35);text-align:center;overflow:visible;position:relative;transform-origin:50% 0;animation:spIn .7s cubic-bezier(.2,1.4,.4,1) both}
+#splash .sp:before,#splash .sp:after{content:"";position:absolute;top:-14px;width:16px;height:34px;border-radius:9px;background:#16281f;left:44px}#splash .sp:after{left:auto;right:44px}
+#splash .spt{background:linear-gradient(90deg,#b07d2a,#f6dd8f 40%,#d6a845 65%,#9c6b1f);color:#10402f;font:700 15px/1 Montserrat,system-ui,sans-serif;letter-spacing:.3em;padding:18px 0 14px 6px;border-radius:26px 26px 0 0;text-transform:uppercase}
+#splash .spd{font:900 86px/1 "Playfair Display",Georgia,serif;color:#18563f;padding:14px 0 4px}
+#splash .spm{font:600 14px/1 Montserrat,system-ui,sans-serif;color:#6b5a35;padding:0 0 20px;text-transform:capitalize}
+@keyframes spIn{0%{transform:perspective(700px) rotateX(-80deg) scale(.8);opacity:0}100%{transform:none;opacity:1}}
+@keyframes spOut{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#splash{animation:spOut .2s ease .6s forwards}#splash .sp{animation:none}}
+.updbtn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 74px);z-index:35;display:flex;align-items:center;gap:12px;max-width:calc(100% - 32px);padding:10px 10px 10px 16px;border:0;border-radius:999px;background:linear-gradient(135deg,#1d6e55,#0f3b2e);color:#fff;font:inherit;text-align:left;box-shadow:0 14px 34px rgba(0,0,0,.3),0 0 0 2px rgba(246,221,143,.55);cursor:pointer;animation:updIn .5s cubic-bezier(.2,1.4,.4,1)}
+.updbtn[hidden]{display:none}.updbtn b{display:block;font-size:15px}.updbtn small{display:block;font-size:12px;opacity:.85;max-width:52vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.updbtn .updspark{font-size:22px;animation:updPulse 1.6s ease-in-out infinite}.updbtn .updgo{background:linear-gradient(90deg,#d6a845,#f6dd8f);color:#10402f;font-weight:700;border-radius:999px;padding:10px 16px;white-space:nowrap}
+@keyframes updIn{from{transform:translate(-50%,30px);opacity:0}}@keyframes updPulse{50%{transform:scale(1.25) rotate(12deg)}}
 </style>
 
 <div id="scene" aria-hidden="true"><div class="ly"></div><div class="ly"></div></div>
 <canvas id="gl" aria-hidden="true" hidden></canvas>
 <canvas id="fx" aria-hidden="true"></canvas>
+<div id="splash" aria-hidden="true"><div class="sp"><div class="spt" id="spW">Agenda</div><div class="spd" id="spD">40</div><div class="spm" id="spM">&nbsp;</div></div></div><script>(function(){try{var d=new Date(),W=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"],M=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];document.getElementById("spW").textContent=W[d.getDay()];document.getElementById("spD").textContent=d.getDate();document.getElementById("spM").textContent=M[d.getMonth()]+" "+d.getFullYear();setTimeout(function(){var s=document.getElementById("splash");if(s)s.remove();},1800);}catch(e){}})();</script>
 <header class="top">
   <div class="wrap">
     <div class="brand">FortyAgenda</div>
@@ -3740,6 +3755,39 @@ document.addEventListener('change', ev => {
 document.addEventListener('input', ev => {
   const t = ev.target; if (!t || !t.dataset || !t.dataset.unBody) return; const p = 'unotes/' + t.dataset.unBody, n = Store.get(p); if (n) Store.set(p, Object.assign({}, n, { body: t.value.slice(0, 20000) }), 600);
 });
+
+// ---------- updates: a button appears when a new version is published ----------
+const APP_VER = '8';
+let updShown = false;
+async function updCheck() {
+  if (updShown || !navigator.onLine) return;
+  try {
+    const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return;
+    const j = await r.json(); if (j && j.v && String(j.v) !== APP_VER) updShow(j);
+  } catch (e) {}
+}
+function updShow(j) {
+  updShown = true;
+  let b = document.getElementById('updBtn');
+  if (!b) { b = document.createElement('button'); b.type = 'button'; b.id = 'updBtn'; b.className = 'updbtn'; b.addEventListener('click', updGo); document.body.appendChild(b); }
+  b.innerHTML = `<span class="updspark" aria-hidden="true">✨</span><span><b>Nova versão</b><small>${esc((j && j.notes) || 'Toque para atualizar')}</small></span><span class="updgo">Atualizar</span>`;
+  b.hidden = false;
+}
+async function updGo() {
+  const b = document.getElementById('updBtn'); if (b) { b.disabled = true; b.querySelector('.updgo').textContent = 'A atualizar…'; }
+  try { await Store.flush(); } catch (e) {}
+  try { localStorage.setItem('fa-upd-from', APP_VER); } catch (e) {}
+  try { const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if (reg) await reg.update(); } catch (e) {}
+  try { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); } catch (e) {}
+  location.reload();
+}
+function updAfter() {
+  let from = null; try { from = localStorage.getItem('fa-upd-from'); localStorage.removeItem('fa-upd-from'); } catch (e) {}
+  if (from && from !== APP_VER) setTimeout(() => toast('Atualizado para a versão mais recente. ✨'), 900);
+}
+setTimeout(() => { updAfter(); updCheck(); }, 2500);
+setInterval(() => { if (document.visibilityState === 'visible') updCheck(); }, 10 * 60000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') updCheck(); });
 
 let installEv = null;
 function installBtn() { return installEv ? '<div class="chips"><button type="button" class="btn small primary" data-act="install">Instalar a app</button></div>' : ''; }
