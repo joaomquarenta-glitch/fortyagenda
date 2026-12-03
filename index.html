@@ -760,6 +760,24 @@ label.dl{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--m
 .unistats>div{min-width:0}.hstats{grid-template-columns:repeat(3,minmax(0,1fr))}.hstats .big{font-size:clamp(17px,5.2vw,26px);white-space:nowrap}.medrow.done,.medrow.done .t{text-decoration:none}.medrow.done .t{opacity:.6}
 .hbar{display:grid;grid-template-columns:130px 1fr auto;gap:8px;align-items:center;font-size:13px}.hbar i{display:block;height:10px;border-radius:6px;background:linear-gradient(90deg,var(--accent),#d6a845)}
 
+html,body{overflow-x:clip}
+@media (max-width:480px){.habit-grid{grid-template-columns:minmax(64px,1fr) repeat(7,minmax(22px,30px));gap:4px}.habit-grid .dot{width:100%;max-width:28px;height:auto;aspect-ratio:1;justify-self:center}}
+.habh3 .linkbtn{font-family:inherit;font-family:system-ui,sans-serif;font-weight:600}
+.qprev{margin:6px 2px 0;font-size:14px;line-height:1.35;color:var(--text);background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:12px;padding:8px 12px}.qprev[hidden]{display:none}
+.probanner{display:flex;gap:8px;align-items:center;width:100%;text-align:left;margin:10px 0 0;padding:10px 14px;border-radius:14px;border:1px solid color-mix(in srgb,#d6a845 55%,transparent);background:linear-gradient(135deg,color-mix(in srgb,#f6dd8f 30%,var(--surface)),var(--surface));color:var(--text);font:inherit;font-size:14px;cursor:pointer}
+.wxmini{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-size:14px}.wxmini.on{flex-wrap:nowrap;align-items:flex-start}.wxmini .wxic{font-size:28px;line-height:1}.wxmini small{color:var(--muted)}.wxwarn{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}.wxwarn li{background:color-mix(in srgb,#3b82c4 14%,transparent);border-radius:10px;padding:6px 10px}
+.bdcard{margin-top:12px;background:linear-gradient(135deg,color-mix(in srgb,#f3a5b8 22%,var(--surface)),var(--surface))}.bdrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:6px 0}
+.holrow{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.holrow .hd{display:flex;flex-direction:column;align-items:center;min-width:44px;padding:4px;border-radius:10px;background:color-mix(in srgb,var(--accent) 14%,transparent)}.holrow .hd b{font-size:20px;line-height:1}.holrow .hd small{font-size:11px;text-transform:uppercase}.holrow small{display:block;color:var(--muted);font-size:13px}
+.habh3{display:flex;justify-content:space-between;align-items:center;gap:8px}.habh3 .linkbtn{font-size:13px}
+.habrow{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}.habh{display:flex;justify-content:space-between}.habbar{height:8px;border-radius:6px;background:var(--line);overflow:hidden}.habbar i{display:block;height:100%;background:linear-gradient(90deg,#2fa36b,#d6a845)}
+.habgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:260px}.habgrid i{aspect-ratio:1;border-radius:5px;background:var(--line)}.habgrid i.on{background:#2fa36b}.habgrid i.f{opacity:.35}.habgrid i.e{background:transparent}
+#lockScr{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;background:radial-gradient(120% 90% at 20% 10%,#2a7d61 0,#124636 55%,#0a2e24 100%);color:#fff}#lockScr .lkc{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;max-width:340px}#lockScr img{border-radius:20px;box-shadow:0 12px 30px rgba(0,0,0,.35)}#lockScr h2{margin:0;font-size:26px}#lockScr p{margin:0;opacity:.9}#lockScr .btn{min-height:52px;padding:0 28px;font-size:17px}#lockScr .linkbtn{color:#f6dd8f}#lockScr .lkm{min-height:1.2em;font-size:14px}
+.review .rvgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rvb{display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--accent) 10%,var(--surface));border:1px solid var(--line);min-width:0}.rvb .ic{font-size:20px}.rvb b{font-size:clamp(20px,6vw,28px);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rvb b small{font-size:.55em;opacity:.7}.rvb>small{color:var(--muted);font-size:13px}
+.rvline{margin:0;font-size:15px}.review h3{margin:6px 0 0}.review .hbar{grid-template-columns:minmax(0,120px) 1fr auto}
+.rvcta{display:flex;justify-content:center;margin:18px 0 6px}
+#fdUrl{width:100%;font:inherit;font-size:13px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+
 #splash{position:fixed;inset:0;z-index:60;display:grid;place-items:center;pointer-events:none;background:radial-gradient(120% 90% at 20% 10%,#2a7d61 0,#124636 55%,#0a2e24 100%);animation:spOut .5s ease 1.15s forwards}
 #splash .sp{width:168px;border-radius:26px;background:linear-gradient(#fffdf7,#ece5d4);box-shadow:0 30px 60px rgba(0,0,0,.35);text-align:center;overflow:visible;position:relative;transform-origin:50% 0;animation:spIn .7s cubic-bezier(.2,1.4,.4,1) both}
 #splash .sp:before,#splash .sp:after{content:"";position:absolute;top:-14px;width:16px;height:34px;border-radius:9px;background:#16281f;left:44px}#splash .sp:after{left:auto;right:44px}
@@ -967,7 +985,7 @@ const Store = {
     try {
       const got = {};
       for (let from = 0; ; from += 1000) {
-        const { data, error } = await ((q => typeof q.not === 'function' ? q.not('path', 'like', 'backup/%') : q)(this.sb.from('docs').select('path,data'))).order('path').range(from, from + 999);
+        const { data, error } = await ((q => typeof q.not === 'function' ? q.not('path', 'like', 'backup/%').not('path', 'like', 'feed/%') : q)(this.sb.from('docs').select('path,data'))).order('path').range(from, from + 999);
         if (error) throw error;
         (data || []).forEach(r => { got[r.path] = r.data; });
         if (!data || data.length < 1000) break;
@@ -1217,7 +1235,7 @@ function parseQuick(s) {
 }
 function quickBar() {
   return `<form class="quick" data-form="quick"><label for="quickIn" class="sr">Escrita rápida</label>${I.plus}<input id="quickIn" type="text" autocomplete="off" enterkeyhint="done" placeholder="Ex.: dentista dia 5 de dezembro às 10h"></form>
-  <p class="status quick-help">Com dia ou hora fica compromisso (no dia certo), sem nada fica tarefa de hoje. Comece por “nota:” para escrever no diário ou por “!” para uma prioridade.</p>
+  <p class="status quick-help">Escreva como fala: “jantar sexta 20h”, “dentista amanhã de manhã”, “padel todas as terças às 19h”, “reunião daqui a 2 semanas às 10h avisa-me 30 min antes”. Sem dia nem hora fica tarefa de hoje. “nota:” vai para o diário e “!” para uma prioridade.</p>
   <button type="button" class="btn small scanbtn" data-act="scan">📷 Ler uma folha ou papel</button>`;
 }
 function weekStrip(d) {
@@ -1440,7 +1458,7 @@ function viewDay() {
         ${day.tasks.some(t => !t.done) ? '<button type="button" class="btn small" data-act="migrate" style="margin-top:8px">Passar pendentes para amanhã</button>' : ''}
       </section>
       <section class="card">
-        <h3>Hábitos</h3>
+        <h3 class="habh3">Hábitos <button type="button" class="linkbtn" data-act="hab-open">📈 Ver o mês</button></h3>
         <div class="chips">${s.habits.map(h => `<button type="button" class="chip" aria-pressed="${!!day.habits[h]}" data-act="habit" data-h="${esc(h)}">${esc(h)}${sameDay(d, realToday()) ? streakTag(h) : ''}</button>`).join('')}</div>
         <h3 style="margin-top:16px">Como me sinto</h3>
         <div class="chips">${MOODS.map((m, i) => `<button type="button" class="chip" aria-pressed="${day.mood === i}" data-act="mood" data-i="${i}">${m}</button>`).join('')}</div>
@@ -1615,7 +1633,7 @@ function drawerStyle() {
     <div><p style="font-weight:600;margin:0 0 6px">Imagem animada de fundo</p><div class="seg" role="group" aria-label="Imagem de fundo" style="display:inline-flex">${[[true, 'Ligada'], [false, 'Desligada']].map(([v, n]) => `<button type="button" aria-pressed="${(s.scene !== false) === v}" data-act="scene" data-k="${v}">${n}</button>`).join('')}</div></div>
     <form data-form="habits" class="list" style="gap:6px"><label for="habitsIn" style="font-weight:600">Hábitos a registar</label><input type="text" id="habitsIn" value="${esc(s.habits.join(', '))}"><span class="status">Separe por vírgulas.</span><button type="submit" class="btn small" style="align-self:flex-start">Guardar hábitos</button></form>
     <div class="list" style="gap:6px"><p style="font-weight:600;margin:0">Os seus dados</p><p class="status" style="margin:0">Guardados na sua conta${Store.email ? ' <b>' + esc(Store.email) + '</b>' : ''}. Entre com a mesma conta no telemóvel e no computador: os dados sincronizam sozinhos, e também funcionam sem internet.</p>${Store.offline || Object.keys(Store.q).length ? '<p class="status" style="margin:0">Há alterações à espera de ligação para irem para a nuvem.</p>' : ''}
-      <div class="chips"><button type="button" class="btn small" data-act="ics">Enviar para o Google Calendar (.ics)</button><button type="button" class="btn small" data-act="ics-in">Trazer do Google Calendar</button><button type="button" class="btn small" data-act="bkp-open">🛟 Cópias automáticas</button><button type="button" class="btn small" data-act="print">Imprimir este mês</button><button type="button" class="btn small" data-act="export">Cópia de segurança (JSON)</button><label class="btn small" style="cursor:pointer">Importar cópia<input type="file" accept=".json,application/json" data-import hidden></label><button type="button" class="btn small" data-act="logout">Sair da conta</button></div>
+      <div class="chips"><button type="button" class="btn small" data-act="ics">Enviar para o Google Calendar (.ics)</button><button type="button" class="btn small" data-act="ics-in">Trazer do Google Calendar</button><button type="button" class="btn small" data-act="bkp-open">🛟 Cópias automáticas</button><button type="button" class="btn small" data-act="fd-open">📲 Ver no calendário do telemóvel</button><button type="button" class="btn small" data-act="hol-open">🎉 Feriados e pontes</button><button type="button" class="btn small" data-act="lk-open">🔒 Bloqueio com impressão digital</button><button type="button" class="btn small" data-act="print">Imprimir este mês</button><button type="button" class="btn small" data-act="export">Cópia de segurança (JSON)</button><label class="btn small" style="cursor:pointer">Importar cópia<input type="file" accept=".json,application/json" data-import hidden></label><button type="button" class="btn small" data-act="logout">Sair da conta</button></div>
       <p class="status" style="margin:0">No Google Calendar, abra Definições › Importar e escolha o ficheiro .ics. Passam os compromissos, repetições, aniversários e avisos. Para trazer do Google: em calendar.google.com › Definições › Importar e exportar › Exportar, e depois escolha aqui o ficheiro .zip que descarregou.</p></div>
     ${uniToggle()}${routineSection()}<div class="list" style="gap:6px"><p style="font-weight:600;margin:0">Lembretes</p><p class="status" style="margin:0">${notifState()} Para avisos com o telemóvel bloqueado, envie a agenda para o Google Calendar.</p>
       <div class="chips"><button type="button" class="btn small" data-act="notify-perm">Ativar notificações</button><button type="button" class="btn small" data-act="datas">Aniversários e repetições</button></div></div>
@@ -2268,7 +2286,7 @@ function render() {
   const sig = ui.view + '|' + (ui.view === 'vida' ? ui.vida + (ui.book || '') : ui.view === 'dia' ? key(ui.date) : ui.view === 'semana' ? key(monday(ui.date)) : ui.view === 'mes' ? ui.date.getFullYear() + '-' + ui.date.getMonth() : ui.date.getFullYear());
   if (sig !== render.sig) { main.classList.remove('enter'); void main.offsetWidth; main.classList.add('enter'); render.sig = sig; clearTimeout(render.t); render.t = setTimeout(() => main.classList.remove('enter'), 900); }
   main.innerHTML = ui.view === 'uni' && uniOnSet() ? viewUni() : ui.view === 'vida' ? viewVida() : ui.view === 'notas' ? viewNotes() : ui.view === 'semana' ? viewWeek() : ui.view === 'mes' ? viewMonth() : ui.view === 'ano' ? viewYear() : viewDay();
-  $('#layer').innerHTML = ui.drawer === 'ai' ? drawerAi() : ui.drawer === 'style' ? drawerStyle() : ui.drawer === 'search' ? drawerSearch() : ui.drawer === 'datas' ? drawerDatas() : ui.drawer === 'trip' ? drawerTrip() : ui.drawer === 'morning' ? drawerMorning() : ui.drawer === 'evening' ? drawerEvening() : ui.drawer === 'scan' ? drawerScan() : ui.drawer === 'doc' ? drawerDoc() : ui.drawer === 'subj' ? drawerSubj() : ui.drawer === 'week' ? drawerWeek() : ui.drawer === 'bkp' ? drawerBkp() : '';
+  $('#layer').innerHTML = ui.drawer === 'ai' ? drawerAi() : ui.drawer === 'style' ? drawerStyle() : ui.drawer === 'search' ? drawerSearch() : ui.drawer === 'datas' ? drawerDatas() : ui.drawer === 'trip' ? drawerTrip() : ui.drawer === 'morning' ? drawerMorning() : ui.drawer === 'evening' ? drawerEvening() : ui.drawer === 'scan' ? drawerScan() : ui.drawer === 'doc' ? drawerDoc() : ui.drawer === 'subj' ? drawerSubj() : ui.drawer === 'week' ? drawerWeek() : ui.drawer === 'bkp' ? drawerBkp() : PRO_DRAWERS[ui.drawer] ? PRO_DRAWERS[ui.drawer]() : '';
   renderTabs(); const nav = document.querySelector('.top .nav'); if (nav) nav.style.visibility = (ui.view === 'notas' || ui.view === 'vida' || ui.view === 'uni') ? 'hidden' : ''; Sketch.mount();
   $('#prev').disabled = !canGo(-1);
   document.documentElement.dataset.season = season(ui.date);
@@ -3770,7 +3788,7 @@ document.addEventListener('input', ev => {
 });
 
 // ---------- updates: a button appears when a new version is published ----------
-const APP_VER = '9';
+const APP_VER = '10';
 let updShown = false;
 async function updCheck() {
   if (updShown || !navigator.onLine) return;
@@ -4263,6 +4281,384 @@ document.addEventListener('change', ev => {
   if (t.dataset.med) { const k = t.dataset.day, day = getDay(k); day.meds = Object.assign({}, day.meds || {}); if (t.checked) day.meds[t.dataset.med] = Date.now(); else delete day.meds[t.dataset.med]; saveDay(k, day); render(); return; }
   if (t.dataset.bill) { const mk = ui.hMonth || monthKey(realToday()), h = getHmon(mk); if (t.checked) h.paid[t.dataset.bill] = Date.now(); else delete h.paid[t.dataset.bill]; Store.set('hmon/' + mk, h); if (t.checked) toast('Pago. ✔️'); render(); return; }
 });
+
+// ================= v10: agenda fora de série =================
+const PRO_DRAWERS = {};
+const proFold = v => String(v || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+// ---------- 1. escrita rápida v2 ----------
+const PERIOD_T = { manha: '09:00', tarde: '15:00', noite: '20:00' };
+function quickX(raw, ref) {
+  ref = ref || realToday();
+  let s = ' ' + String(raw || '').replace(/\s+/g, ' ').trim() + ' ', date = null, time = '', ptime = '', rep = '', remind = null, wd = null, m;
+  const cut = x => { s = s.replace(x, ' '); };
+  const T = '(?=[\\s,.;!?])';
+  // aviso: "avisa-me 30 min antes", "lembra 2 horas antes"
+  if ((m = s.match(new RegExp('\\s(?:e\\s+)?(?:avisa(?:-me)?|lembra(?:-me)?|com\\s+aviso|aviso|lembrete)\\s+(?:de\\s+)?(\\d{1,3})\\s*(m|min|minutos?|h|horas?)\\s+antes' + T, 'i')))) { remind = String(/^h/i.test(m[2]) ? +m[1] * 60 : +m[1]); cut(m[0]); }
+  else if ((m = s.match(new RegExp('\\s(?:e\\s+)?(?:avisa(?:-me)?|lembra(?:-me)?)\\s+(?:na\\s+)?v[ée]spera' + T, 'i')))) { remind = '1440'; cut(m[0]); }
+  // repetição
+  const R = [['(?:todos\\s+os\\s+dias\\s+[úu]teis|dias\\s+[úu]teis|de\\s+segunda\\s+a\\s+sexta)', 'weekdays'], ['(?:todos\\s+os\\s+dias|diariamente)', 'daily'], ['(?:todas\\s+as\\s+semanas|semanalmente)', 'weekly'], ['(?:todos\\s+os\\s+meses|mensalmente)', 'monthly'], ['(?:todos\\s+os\\s+anos|anualmente)', 'yearly']];
+  for (const [p, f] of R) { if ((m = s.match(new RegExp('\\s' + p + T, 'i')))) { rep = f; cut(m[0]); break; } }
+  if (!rep && (m = s.match(new RegExp('\\s(?:todas\\s+as|todos\\s+os|[àa]s|aos)\\s+(segundas|ter[çc]as|quartas|quintas|sextas|s[áa]bados|domingos)(?:-feiras|\\s+feiras)?' + T, 'i')))) {
+    const w = proFold(m[1]).replace(/s$/, ''); wd = WDN[w]; if (wd != null) { rep = 'weekly'; cut(m[0]); }
+  }
+  // datas relativas
+  if ((m = s.match(new RegExp('\\s(?:daqui\\s+a|dentro\\s+de|em)\\s+(\\d{1,3}|um|uma|dois|duas|tr[êe]s)\\s+(dias?|semanas?|m[êe]s|meses)' + T, 'i')))) {
+    const n = { um: 1, uma: 1, dois: 2, duas: 2, 'três': 3, tres: 3 }[proFold(m[1])] || +m[1], u = proFold(m[2]);
+    date = u.startsWith('dia') ? addDays(ref, n) : u.startsWith('sem') ? addDays(ref, 7 * n) : new Date(ref.getFullYear(), ref.getMonth() + n, Math.min(ref.getDate(), new Date(ref.getFullYear(), ref.getMonth() + n + 1, 0).getDate())); cut(m[0]);
+  } else if ((m = s.match(new RegExp('\\s(?:na\\s+)?pr[óo]xima\\s+semana' + T, 'i')))) { date = addDays(ref, ((8 - ref.getDay()) % 7) || 7); cut(m[0]); }
+  else if ((m = s.match(new RegExp('\\s(?:no|este|neste|ao)\\s+fim[-\\s]de[-\\s]semana' + T, 'i')))) { date = addDays(ref, ref.getDay() === 0 ? 0 : (6 - ref.getDay())); cut(m[0]); }
+  else if ((m = s.match(new RegExp('\\s(?:no\\s+)?fim\\s+do\\s+m[êe]s' + T, 'i')))) { date = new Date(ref.getFullYear(), ref.getMonth() + 1, 0); cut(m[0]); }
+  // horas: "das 10h às 12h", "8 da noite", "ao meio-dia"
+  if ((m = s.match(new RegExp('\\s(?:das|desde\\s+as)\\s+(\\d{1,2})(?:[h:.](\\d{2}))?\\s*h?\\s*(?:às|as|-|até\\s+[àa]s)\\s+(\\d{1,2})(?:[h:.](\\d{2}))?\\s*h?' + T, 'i'))) && +m[1] < 24 && +m[3] < 25) { time = `${pad(+m[1])}:${m[2] || '00'}`; cut(m[0]); }
+  if (!time && (m = s.match(new RegExp('\\s(?:[àa]s\\s+)?(\\d{1,2})(?:[h:.](\\d{2}))?\\s*h?\\s+da\\s+(manh[ãa]|tarde|noite|madrugada)' + T, 'i'))) && +m[1] <= 12) {
+    let h = +m[1]; const p = proFold(m[3]); if ((p === 'tarde' || p === 'noite') && h < 12) h += 12; if (p === 'noite' && h === 24) h = 0; time = `${pad(h)}:${m[2] || '00'}`; cut(m[0]);
+  }
+  if (!time && (m = s.match(new RegExp('\\s(?:ao|[àa])\\s+meio[-\\s]dia(?:\\s+e\\s+meia)?' + T, 'i')))) { time = /meia$/i.test(m[0].trim()) ? '12:30' : '12:00'; cut(m[0]); }
+  if ((m = s.match(new RegExp('\\s(?:de|pela|[àa]|ao\\s+fim\\s+da)\\s+(manh[ãa]|tarde|noite)' + T, 'i')))) { ptime = PERIOD_T[proFold(m[1])]; cut(m[0]); }
+  const pl = parseLine(s, ref);
+  if (!date && pl.date) date = fromKey(pl.date);
+  time = time || pl.time || ptime;
+  if (wd != null) { const base = date || ref; date = addDays(base, (wd - base.getDay() + 7) % 7); }
+  let title = pl.title || String(raw).trim();
+  title = title.replace(/\s+(?:e|com|no|na|em|para)$/i, '').trim(); title = title.charAt(0).toUpperCase() + title.slice(1);
+  return { date: date ? key(date) : '', time, title, rep, remind };
+}
+function quickPreview(v) {
+  v = String(v || '').trim(); if (!v) return '';
+  if (/^nota\s*:/i.test(v)) return '📝 Vai para o diário de hoje';
+  if (/^!/.test(v)) return '⭐ Fica como prioridade de hoje';
+  const bn = bdayName(v); if (bn) return `🎂 Aniversário de ${esc(bn)}, todos os anos neste dia`;
+  const x = quickX(v, clampStart(realToday()));
+  if (!x.date && !x.time && !x.rep) return '✔️ Fica como tarefa de hoje';
+  const d = x.date ? fromKey(x.date) : clampStart(realToday()), wdn = WD[d.getDay()].replace('-feira', '');
+  const when = x.rep ? `${x.rep === 'weekly' ? 'Todas as ' + (d.getDay() === 0 || d.getDay() === 6 ? (d.getDay() === 0 ? 'domingos' : 'sábados') : wdn.toLowerCase() + 's') : REP[x.rep]}${x.date ? `, a partir de ${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}` : ''}` : sameDay(d, realToday()) ? 'Hoje' : sameDay(d, addDays(realToday(), 1)) ? 'Amanhã' : `${wdn}, ${d.getDate()} de ${MONTHS[d.getMonth()]}`;
+  const rem = x.remind != null ? (+x.remind >= 1440 ? ' · 🔔 na véspera' : +x.remind >= 60 ? ` · 🔔 ${+x.remind / 60} h antes` : ` · 🔔 ${x.remind} min antes`) : x.time ? ' · 🔔 1 h antes' : '';
+  return `📅 <b>${esc(when)}</b>${x.time ? ' às <b>' + x.time + '</b>' : ''} · ${esc(x.title)}${rem}`;
+}
+document.addEventListener('input', ev => {
+  const t = ev.target; if (!t || t.id !== 'quickIn') return;
+  const f = t.closest('form'); let p = document.getElementById('qPrev');
+  if (!p && f) { p = document.createElement('p'); p.id = 'qPrev'; p.className = 'qprev'; p.setAttribute('aria-live', 'polite'); f.insertAdjacentElement('afterend', p); }
+  if (p) { const h = quickPreview(t.value); p.innerHTML = h; p.hidden = !h; }
+});
+document.addEventListener('submit', ev => {
+  const f = ev.target; if (!f || !f.dataset || f.dataset.form !== 'quick') return;
+  const inp = $('#quickIn'), v = inp ? inp.value.trim() : ''; if (!v || /^nota\s*:/i.test(v) || /^!/.test(v) || bdayName(v)) return;
+  const x = quickX(v, clampStart(realToday())); if (!x.date && !x.time && !x.rep) return;
+  ev.preventDefault(); ev.stopImmediatePropagation();
+  const dk = x.date || key(clampStart(realToday())), rem = x.remind != null ? x.remind : x.time ? '60' : '';
+  if (x.rep) { Store.set('repeats/' + uid(), { title: x.title, time: x.time, freq: x.rep, start: dk, kind: 'event', remind: rem }); toast(`${quickPreview(v).replace(/<[^>]+>/g, '').replace(/^📅 /, '')}. Guardado.`); }
+  else { const dd = getDay(dk); dd.events.push({ id: uid(), time: x.time, title: x.title, remind: rem }); saveDay(dk, dd); toast(`Marcado: ${x.title}, ${longDate(fromKey(dk))}${x.time ? ' às ' + x.time : ''}`); }
+  if (rem && x.time) askNotify();
+  inp.value = ''; render(); $('#quickIn')?.focus();
+}, true);
+
+// ---------- 3. feriados municipais e pontes ----------
+const CONCELHOS = [['', 'Só os nacionais'], ['almada', 'Almada', '06-24', 'São João'], ['amadora', 'Amadora', '09-11', 'Dia do Município'], ['angra', 'Angra do Heroísmo', '06-24', 'São João'], ['aveiro', 'Aveiro', '05-12', 'Santa Joana'], ['beja', 'Beja', 'asc', 'Quinta-feira da Ascensão'], ['braga', 'Braga', '06-24', 'São João'], ['braganca', 'Bragança', '08-22', 'Dia da Cidade'], ['cascais', 'Cascais', '06-13', 'Dia do Município'], ['cbranco', 'Castelo Branco', 'asc', 'Quinta-feira da Ascensão'], ['coimbra', 'Coimbra', '07-04', 'Rainha Santa Isabel'], ['evora', 'Évora', '06-29', 'São Pedro'], ['faro', 'Faro', '09-07', 'Dia da Cidade'], ['funchal', 'Funchal', '08-21', 'Dia da Cidade'], ['gaia', 'Vila Nova de Gaia', '06-24', 'São João'], ['guarda', 'Guarda', '11-27', 'Dia da Cidade'], ['guimaraes', 'Guimarães', '06-24', 'São João'], ['leiria', 'Leiria', '05-22', 'Dia da Cidade'], ['lisboa', 'Lisboa', '06-13', 'Santo António'], ['loures', 'Loures', '07-26', 'Dia do Município'], ['odivelas', 'Odivelas', '11-19', 'Dia do Município'], ['oeiras', 'Oeiras', '06-07', 'Dia do Município'], ['portalegre', 'Portalegre', '05-23', 'Dia da Cidade'], ['porto', 'Porto', '06-24', 'São João'], ['santarem', 'Santarém', 'asc', 'Quinta-feira da Ascensão'], ['seixal', 'Seixal', '06-29', 'Dia do Município'], ['setubal', 'Setúbal', '09-15', 'Bocage'], ['sintra', 'Sintra', '06-29', 'São Pedro'], ['viana', 'Viana do Castelo', '08-20', 'Senhora da Agonia'], ['vreal', 'Vila Real', '06-13', 'Santo António'], ['viseu', 'Viseu', '09-21', 'São Mateus'], ['outro', 'Outro (escolho a data)']];
+const holCache2 = {};
+{ const _hol = holidays; holidays = function (y) {
+  const s = settings(), c = s.concelho || '', ck = y + '|' + c + '|' + (s.concelhoD || '') + '|' + (s.concelhoN || '');
+  if (holCache2[ck]) return holCache2[ck];
+  const h = Object.assign({}, _hol(y)), row = CONCELHOS.find(x => x[0] === c);
+  if (row && row[2]) { const k = row[2] === 'asc' ? key(addDays(easter(y), 39)) : `${y}-${row[2]}`; h[k] = h[k] || `${row[3]} (${row[1]})`; }
+  if (c === 'outro' && /^\d{2}-\d{2}$/.test(s.concelhoD || '')) { const k = `${y}-${s.concelhoD}`; h[k] = h[k] || (s.concelhoN || 'Feriado municipal'); }
+  return (holCache2[ck] = h);
+}; }
+const isWork = d => d.getDay() > 0 && d.getDay() < 6 && !holidayOf(d);
+function ponteOf(d) {
+  // a working day squeezed between a holiday and the weekend
+  if (!isWork(d)) return '';
+  const p = addDays(d, -1), n = addDays(d, 1);
+  if (d.getDay() === 1 && holidayOf(n)) return `Ponte: terça é ${holidayOf(n)}`;
+  if (d.getDay() === 5 && holidayOf(p)) return `Ponte: quinta foi ${holidayOf(p)}`;
+  return '';
+}
+function holAhead(from, days) {
+  const out = [];
+  for (let i = 0; i <= days; i++) { const d = addDays(from, i), h = holidayOf(d); if (h && !/facultativo|^Páscoa$/.test(h)) out.push({ d, h, ponte: d.getDay() === 2 ? addDays(d, -1) : d.getDay() === 4 ? addDays(d, 1) : null, long: d.getDay() === 1 || d.getDay() === 5 }); }
+  return out;
+}
+function holBanner(d) {
+  if (!sameDay(d, realToday())) { const p = ponteOf(d); return p ? `<p class="probanner">🌉 ${esc(p)}. Bom dia para tirar férias.</p>` : ''; }
+  const up = holAhead(addDays(d, 1), 9)[0]; if (!up) return '';
+  const wn = WD[up.d.getDay()].replace('-feira', ''), dist = Math.round((up.d - d) / 864e5);
+  const tail = up.ponte && isWork(up.ponte) ? ` · ${WD[up.ponte.getDay()].replace('-feira', '').toLowerCase()} dá ponte 🌉` : up.long ? ' · fim de semana prolongado 🎉' : '';
+  return `<button type="button" class="probanner" data-act="hol-open">🎉 <span>${dist === 1 ? 'Amanhã' : wn + ', ' + up.d.getDate() + ' ' + MONTHS[up.d.getMonth()].slice(0, 3) + ','} é feriado: <b>${esc(up.h)}</b>${tail}</span></button>`;
+}
+PRO_DRAWERS.hol = function () {
+  const s = settings(), y = realToday().getFullYear(), list = holAhead(realToday(), 400).slice(0, 18);
+  return `<div class="scrim" data-act="close"></div><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="holT">
+  <header><h2 id="holT">🎉 Feriados e pontes</h2><button type="button" class="xbtn" data-act="close" aria-label="Fechar">${I.x}</button></header>
+  <label class="dl">Feriado municipal da sua terra<select id="holC">${CONCELHOS.map(c => `<option value="${c[0]}" ${(s.concelho || '') === c[0] ? 'selected' : ''}>${esc(c[1])}${c[3] ? ' · ' + esc(c[3]) : ''}</option>`).join('')}</select></label>
+  ${s.concelho === 'outro' ? `<div class="row" style="gap:8px"><label class="dl" style="flex:1">Nome<input id="holN" value="${esc(s.concelhoN || '')}" placeholder="Ex.: Dia da Cidade"></label><label class="dl">Dia<input id="holD" type="date" value="${s.concelhoD ? y + '-' + s.concelhoD : ''}"></label></div><button type="button" class="btn small primary" data-act="hol-save">Guardar</button>` : ''}
+  <div class="list">${list.map(x => `<div class="holrow"><span class="hd"><b>${x.d.getDate()}</b><small>${MONTHS[x.d.getMonth()].slice(0, 3)}</small></span><span style="flex:1;min-width:0"><b>${esc(x.h)}</b><small>${WD[x.d.getDay()]}${x.d.getFullYear() !== y ? ' de ' + x.d.getFullYear() : ''}${x.ponte && isWork(x.ponte) ? ` · ${WD[x.ponte.getDay()].replace('-feira', '').toLowerCase()} dá ponte 🌉` : x.long ? ' · fim de semana prolongado 🎉' : x.d.getDay() === 0 || x.d.getDay() === 6 ? ' · calha ao fim de semana' : ''}</small></span></div>`).join('')}</div>
+  <p class="status" style="margin:0">Avisamos dois dias antes de cada feriado, com a ponte se houver.</p>
+  </aside>`;
+};
+function holPushRows() {
+  const out = [], now = Date.now();
+  holAhead(realToday(), 12).forEach(x => {
+    const at = pushAt(addDays(x.d, -2), '19:00'); if (at <= now) return;
+    const tail = x.ponte && isWork(x.ponte) ? ` ${WD[x.ponte.getDay()].replace('-feira', '')} dá ponte. 🌉` : x.long ? ' Fim de semana prolongado! 🎉' : '';
+    out.push({ id: 'hol|' + key(x.d), at, title: `🎉 ${WD[x.d.getDay()].replace('-feira', '')} é feriado`, body: `${x.h}.${tail}`, url: './' });
+  });
+  return out;
+}
+
+// ---------- 4. tempo no dia (Open-Meteo, grátis) ----------
+ui.wxh = null;
+async function loadWxH() {
+  const loc = settings().loc; if (!loc || !navigator.onLine) return;
+  const ck = 'fa-wxh:' + loc.lat + ',' + loc.lon + ':' + todayK();
+  try { const c = JSON.parse(sessionStorage.getItem(ck)); if (c && Date.now() - c.at < 3600e3) { ui.wxh = c; return; } } catch (e) {}
+  if (loadWxH.busy) return; loadWxH.busy = true;
+  try {
+    const r = await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}&current=temperature_2m,weather_code&hourly=precipitation_probability,weather_code,temperature_2m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=3`);
+    const H = {}; r.hourly.time.forEach((t, i) => { H[t] = [r.hourly.precipitation_probability[i], r.hourly.weather_code[i], Math.round(r.hourly.temperature_2m[i])]; });
+    const D = {}; r.daily.time.forEach((t, i) => { D[t] = [r.daily.weather_code[i], Math.round(r.daily.temperature_2m_min[i]), Math.round(r.daily.temperature_2m_max[i]), r.daily.precipitation_probability_max[i]]; });
+    ui.wxh = { at: Date.now(), now: Math.round(r.current.temperature_2m), code: r.current.weather_code, H, D };
+    try { sessionStorage.setItem(ck, JSON.stringify(ui.wxh)); } catch (e) {}
+    if (ui.view === 'dia' && !ui.drawer) render();
+  } catch (e) {} finally { loadWxH.busy = false; }
+}
+function wxDay(d) {
+  const t0 = realToday(), off = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - t0) / 864e5);
+  if (off < 0 || off > 2) return '';
+  const loc = settings().loc;
+  if (!loc) return off === 0 && !settings().wxNo ? `<div class="wxmini"><span>🌤️ Quer ver o tempo e avisos de chuva aqui?</span><button type="button" class="btn small" data-act="pwx-here">Usar a localização</button><button type="button" class="btn small" data-act="pwx-city">Escrever a cidade</button><button type="button" class="linkbtn" data-act="wx-no" aria-label="Não mostrar">✕</button></div>` : '';
+  const w = ui.wxh; if (!w) { loadWxH(); return ''; }
+  const k = key(d), D = w.D[k]; if (!D) return '';
+  const [, ic, tx] = wxOf(D[0]);
+  const warn = eventsOn(d).filter(e => e.time && e.kind !== 'birthday').map(e => { const h = w.H[`${k}T${e.time.slice(0, 2)}:00`]; return h && h[0] >= 50 ? `<li>☔ <b>${e.time}</b> ${esc(e.title)}: ${h[0]}% de chuva. Leve guarda-chuva.</li>` : ''; }).filter(Boolean);
+  return `<section class="wxmini on"><span class="wxic">${ic}</span><span style="flex:1;min-width:0"><b>${off === 0 ? w.now + '° agora · ' : ''}${D[1]}° a ${D[2]}°</b> <small>${esc(tx)}${D[3] != null ? ` · chuva ${D[3]}%` : ''} · ${esc(loc.name || '')}</small>${warn.length ? `<ul class="wxwarn">${warn.join('')}</ul>` : ''}</span></section>`;
+}
+
+// ---------- 5. aniversários: parabéns e aviso na véspera ----------
+function bdayCard(d) {
+  if (!sameDay(d, realToday())) return '';
+  const bs = repeats().filter(r => r.kind === 'birthday' && eventsOn(d).some(e => e.id === r.id)); if (!bs.length) return '';
+  return `<section class="card bdcard"><h3 style="margin:0 0 6px">🎂 Hoje faz anos</h3>${bs.map(r => { const age = r.year ? d.getFullYear() - r.year : 0, nm = r.title, msg = `Parabéns, ${nm.split(' ')[0]}! 🎉 ${age ? `${age} anos! ` : ''}Que tenhas um dia muito feliz. Um grande beijinho!`; return `<div class="bdrow"><span style="flex:1;min-width:0"><b>${esc(nm)}</b>${age ? ` <small>· faz ${age}</small>` : ''}</span><button type="button" class="btn small primary" data-act="bd-msg" data-msg="${esc(msg)}">💬 Dar os parabéns</button></div>`; }).join('')}</section>`;
+}
+function bdayPushRows() {
+  const out = [], now = Date.now();
+  for (let i = 1; i <= 8; i++) {
+    const d = addDays(realToday(), i), bs = eventsOn(d).filter(e => e.kind === 'birthday'); if (!bs.length) continue;
+    const at = pushAt(addDays(d, -1), '20:00'); if (at <= now) continue;
+    const names = bs.map(e => e.title.replace(/^Anos de /, '').replace(/ · faz (\d+)$/, ' ($1)'));
+    out.push({ id: 'bd|' + key(d), at, title: '🎂 Amanhã há aniversário', body: `${names.join(', ')}. Não se esqueça de dar os parabéns!`, url: './' });
+  }
+  return out;
+}
+
+// ---------- 6. hábitos: gráfico do mês ----------
+PRO_DRAWERS.habs = function () {
+  const s = settings(), mk = ui.habM || monthKey(realToday()), [y, m] = mk.split('-').map(Number), first = new Date(y, m - 1, 1), last = new Date(y, m, 0), today = realToday();
+  const prev = monthKey(new Date(y, m - 2, 1)), next = monthKey(new Date(y, m, 1)), lead = (first.getDay() + 6) % 7;
+  const rows = (s.habits || []).map(h => {
+    let done = 0, upto = 0, best = 0, run = 0; const cells = [];
+    for (let i = 0; i < lead; i++) cells.push('<i class="e"></i>');
+    for (let d = new Date(first); d <= last; d = addDays(d, 1)) {
+      const on = !!(getDay(key(d)).habits || {})[h], fut = d > today || d < START; if (!fut) { upto++; if (on) done++; }
+      run = on ? run + 1 : 0; best = Math.max(best, run);
+      cells.push(`<i class="${on ? 'on' : fut ? 'f' : ''}" title="${d.getDate()}"></i>`);
+    }
+    const pct = upto ? Math.round(done / upto * 100) : 0;
+    return `<div class="habrow"><div class="habh"><b>${esc(h)}</b><span>${pct}%</span></div><div class="habbar"><i style="width:${pct}%"></i></div><div class="habgrid">${cells.join('')}</div><small class="status">${done} de ${upto} dias${best >= 2 ? ` · melhor sequência: ${best} dias 🔥` : ''}${sameDay(new Date(y, m - 1, 1), new Date(today.getFullYear(), today.getMonth(), 1)) && habitStreak(h) >= 2 ? ` · agora: ${habitStreak(h)} seguidos` : ''}</small></div>`;
+  });
+  return `<div class="scrim" data-act="close"></div><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="habT">
+  <header><h2 id="habT">📈 Hábitos</h2><button type="button" class="xbtn" data-act="close" aria-label="Fechar">${I.x}</button></header>
+  <div class="row" style="justify-content:space-between;align-items:center"><button type="button" class="btn small" data-act="hab-m" data-k="${prev}" aria-label="Mês anterior">‹</button><b>${MONTHS[m - 1]} ${y}</b><button type="button" class="btn small" data-act="hab-m" data-k="${next}" aria-label="Mês seguinte" ${next > monthKey(today) ? 'disabled' : ''}>›</button></div>
+  ${rows.length ? rows.join('') : '<p class="empty">Ainda não tem hábitos. Junte-os em Estilo › Hábitos.</p>'}
+  <p class="status" style="margin:0">Cada quadrado é um dia. Verde quando cumpriu.</p>
+  </aside>`;
+};
+
+// ---------- 7. pesquisa em tudo ----------
+{ const _sr = searchResults; searchResults = function (q) {
+  const out = _sr(q), nq = norm(q).trim(); if (nq.length < 2) return out;
+  const hit = v => v && norm(v).includes(nq), add = (kind, label, txt, act) => out.push({ sort: '9998', kind, label, html: esc(String(txt).slice(0, 120)), go: act });
+  try {
+    Store.all('files/').forEach(([p, f]) => { if (live(f) && (hit(f.name) || hit(f.folder))) add('Documento', f.folder || 'Documentos', f.name, 'data-act="pro-go" data-v="docs"'); });
+    getShop().items.forEach(i => { if (hit(i.t)) add('Compras', i.done ? 'Já comprado' : 'Por comprar', i.t, 'data-act="pro-go" data-v="compras"'); });
+    Store.all('subj/').forEach(([p, x]) => { if (live(x) && (hit(x.name) || hit(x.prof))) add('Cadeira', x.prof ? 'Prof. ' + x.prof : 'Faculdade', x.name, 'data-act="pro-go" data-v="uni"'); });
+    Store.all('books/').forEach(([p, b]) => { if (live(b) && (hit(b.title) || hit(b.author))) add('Livro', b.author || 'Leitura', b.title, 'data-act="pro-go" data-v="leitura"'); });
+    Store.all('trips/').forEach(([p, t]) => { if (live(t) && (hit(t.title) || hit(t.place) || hit(t.name))) add('Viagem', 'Viagens', t.title || t.place || t.name, 'data-act="pro-go" data-v="viagens"'); });
+    meds().forEach(m => { if (hit(m.name)) add('Medicamento', (m.times || []).join(', '), m.name, 'data-act="pro-go" data-v="meds"'); });
+    bills().forEach(b => { if (hit(b.t)) add('Conta fixa', 'Dia ' + b.day + ' · ' + eur(b.v), b.t, 'data-act="pro-go" data-v="casa"'); });
+    if (typeof Fam !== 'undefined' && Fam.all) { Fam.all('fev/').forEach(e => { if (hit(e.title)) add('Família', e.date ? longDate(fromKey(e.date)) : 'Família', e.title, e.date ? `data-goto="${e.date}"` : 'data-act="pro-go" data-v="fam"'); }); Fam.all('fsh/').forEach(i => { if (hit(i.t)) add('Compras da família', 'Família', i.t, 'data-act="pro-go" data-v="fam"'); }); }
+  } catch (e) {}
+  return out.slice(0, 80);
+}; }
+
+// ---------- 8. bloqueio com impressão digital (local ao aparelho) ----------
+const LOCK_K = 'fa-lock';
+const lockCfg = () => { try { return JSON.parse(localStorage.getItem(LOCK_K)) || null; } catch (e) { return null; } };
+const lockCan = () => !!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.create);
+const rnd = n => crypto.getRandomValues(new Uint8Array(n));
+const b64u = u8 => b64(new Uint8Array(u8)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unb64u = s => unb64u8(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4));
+async function lockOn(after) {
+  const c = await navigator.credentials.create({ publicKey: { challenge: rnd(32), rp: { name: 'FortyAgenda' }, user: { id: rnd(16), name: 'FortyAgenda', displayName: 'FortyAgenda' }, pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }], authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged' }, timeout: 60000, attestation: 'none' } });
+  localStorage.setItem(LOCK_K, JSON.stringify({ id: b64u(c.rawId), after: after == null ? 1 : after }));
+}
+async function lockCheck() {
+  const c = lockCfg(); if (!c) return true;
+  const r = await navigator.credentials.get({ publicKey: { challenge: rnd(32), allowCredentials: [{ type: 'public-key', id: unb64u(c.id) }], userVerification: 'required', timeout: 60000 } });
+  return !!r;
+}
+function lockShow() {
+  if (!lockCfg() || document.getElementById('lockScr')) return;
+  const el = document.createElement('div'); el.id = 'lockScr'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Agenda bloqueada');
+  el.innerHTML = `<div class="lkc"><img src="icons/icon-192.png" alt="" width="76" height="76"><h2>FortyAgenda</h2><p>A sua agenda está protegida.</p><button type="button" class="btn primary" id="lockGo">👆 Desbloquear</button><button type="button" class="linkbtn" id="lockPw">Não consigo: entrar com a palavra-passe</button><p class="lkm" id="lockMsg" role="status"></p></div>`;
+  document.body.appendChild(el);
+  const go = async () => { const m = document.getElementById('lockMsg'); try { if (await lockCheck()) { el.remove(); lockShow.at = 0; } } catch (e) { if (m) m.textContent = 'Não foi possível confirmar. Toque outra vez em Desbloquear.'; } };
+  el.querySelector('#lockGo').onclick = go;
+  el.querySelector('#lockPw').onclick = async () => { localStorage.removeItem(LOCK_K); el.remove(); try { await Store.logout(); } catch (e) {} };
+  setTimeout(go, 350);
+}
+document.addEventListener('visibilitychange', () => {
+  const c = lockCfg(); if (!c) return;
+  if (document.hidden) { lockShow.hid = Date.now(); return; }
+  if (lockShow.hid && Date.now() - lockShow.hid >= (c.after || 0) * 60000) lockShow();
+});
+PRO_DRAWERS.lock = function () {
+  const c = lockCfg();
+  return `<div class="scrim" data-act="close"></div><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="lkT">
+  <header><h2 id="lkT">🔒 Bloqueio da agenda</h2><button type="button" class="xbtn" data-act="close" aria-label="Fechar">${I.x}</button></header>
+  ${!lockCan() ? '<p>Este aparelho não permite bloquear com impressão digital a partir do navegador. Instale a app no ecrã principal e volte aqui.</p>' : c ? `<p><b>Ligado neste telemóvel.</b> Ao abrir a agenda pede a impressão digital (ou o código do telemóvel).</p>
+  <label class="dl">Pedir de novo quando volto à app depois de<select id="lkAfter">${[[0, 'logo'], [1, '1 minuto'], [5, '5 minutos'], [30, '30 minutos']].map(([v, t]) => `<option value="${v}" ${c.after === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+  <button type="button" class="btn" data-act="lk-off">Desligar o bloqueio</button>` : `<p>Proteja a agenda, os documentos e as despesas. Ao abrir a app, ela pede a impressão digital (ou o código do telemóvel, se preferir).</p>
+  <button type="button" class="btn primary" data-act="lk-on">👆 Ligar com impressão digital</button>
+  <p class="status" style="margin:0">Fica só neste telemóvel. Se um dia não funcionar, pode sempre entrar com a palavra-passe.</p>`}
+  </aside>`;
+};
+
+// ---------- 9. resumo do mês e do ano ----------
+function reviewData(per) {
+  const yr = per.length === 4, y = +per.slice(0, 4), a = yr ? new Date(y, 0, 1) : new Date(y, +per.slice(5) - 1, 1), b = yr ? new Date(y, 11, 31) : new Date(y, +per.slice(5), 0);
+  const today = realToday(), end = b > today ? today : b, s = settings();
+  const R = { days: 0, ev: 0, tasks: 0, tdone: 0, prio: 0, pdone: 0, notes: 0, moods: [0, 0, 0, 0, 0], hab: {}, water: 0, work: 0, busiest: null, busyN: 0, meds: 0, mdone: 0 };
+  (s.habits || []).forEach(h => R.hab[h] = 0);
+  for (let d = new Date(a < START ? START : a); d <= end; d = addDays(d, 1)) {
+    R.days++; const k = key(d), x = getDay(k), evs = eventsOn(d).filter(e => e.kind !== 'birthday' && e.kind !== 'class');
+    R.ev += evs.length; if (evs.length > R.busyN) { R.busyN = evs.length; R.busiest = new Date(d); }
+    R.tasks += x.tasks.length; R.tdone += x.tasks.filter(t => t.done).length;
+    x.priorities.forEach(p => { if (p.t) { R.prio++; if (p.done) R.pdone++; } });
+    if ((x.note || '').trim()) R.notes++; if (x.mood != null && R.moods[x.mood] != null) R.moods[x.mood]++;
+    Object.keys(R.hab).forEach(h => { if ((x.habits || {})[h]) R.hab[h]++; });
+    R.water += +x.water || 0; R.work += (x.workouts || []).length;
+    try { const ds = medDoses(d); R.meds += ds.length; R.mdone += ds.filter(z => medTaken(d, z.k)).length; } catch (e) {}
+  }
+  let spent = 0, inc = 0; const cats = {};
+  try { for (let d = new Date(a.getFullYear(), a.getMonth(), 1); d <= b; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) { const mk = monthKey(d), h = getHmon(mk); h.items.forEach(i => { spent += +i.v || 0; cats[i.cat] = (cats[i.cat] || 0) + (+i.v || 0); }); billsIn(mk).forEach(bl => { if (h.paid[bl.id]) { spent += +bl.v || 0; cats.casa = (cats.casa || 0) + (+bl.v || 0); } }); h.income.forEach(i => inc += +i.v || 0); } } catch (e) {}
+  let read = 0; try { Store.all('books/').forEach(([, bk]) => { if (live(bk) && bk.status === 'done' && bk.finished && bk.finished >= key(a) && bk.finished <= key(b)) read++; }); } catch (e) {}
+  return Object.assign(R, { spent, inc, cats, read, a, b, yr });
+}
+PRO_DRAWERS.review = function () {
+  const per = ui.revP || monthKey(realToday()), R = reviewData(per), yr = R.yr, y = R.a.getFullYear();
+  const title = yr ? `O seu ${y}` : `${cap(MONTHS[R.a.getMonth()])} ${y}`;
+  const prev = yr ? String(y - 1) : monthKey(new Date(y, R.a.getMonth() - 1, 1)), next = yr ? String(y + 1) : monthKey(new Date(y, R.a.getMonth() + 1, 1)), nowP = yr ? String(realToday().getFullYear()) : monthKey(realToday());
+  const big = (n, t, ic) => `<div class="rvb"><span class="ic">${ic}</span><b>${n}</b><small>${t}</small></div>`;
+  const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+  const mi = R.moods.indexOf(Math.max(...R.moods)), habs = Object.entries(R.hab).sort((p, q) => q[1] - p[1]);
+  const catL = Object.entries(R.cats).sort((p, q) => q[1] - p[1]).slice(0, 4), cmax = catL.length ? catL[0][1] : 1;
+  return `<div class="scrim" data-act="close"></div><aside class="drawer review" role="dialog" aria-modal="true" aria-labelledby="rvT">
+  <header><h2 id="rvT">✨ ${esc(title)}</h2><button type="button" class="xbtn" data-act="close" aria-label="Fechar">${I.x}</button></header>
+  <div class="row" style="gap:6px;flex-wrap:wrap"><button type="button" class="btn small" data-act="rv-p" data-k="${prev}">‹ Anterior</button><button type="button" class="btn small" data-act="rv-p" data-k="${yr ? monthKey(realToday()) : String(y)}">${yr ? 'Ver o mês' : 'Ver o ano todo'}</button><button type="button" class="btn small" data-act="rv-p" data-k="${next}" ${next > nowP ? 'disabled' : ''}>Seguinte ›</button></div>
+  ${R.days ? `<div class="rvgrid">${big(R.ev, R.ev === 1 ? 'compromisso' : 'compromissos', '📅')}${big(`${R.tdone}<small>/${R.tasks}</small>`, 'tarefas feitas', '✔️')}${big(R.notes, R.notes === 1 ? 'dia no diário' : 'dias no diário', '📝')}${big(R.read, R.read === 1 ? 'livro lido' : 'livros lidos', '📚')}</div>
+  ${R.prio ? `<p class="rvline">⭐ Cumpriu <b>${pct(R.pdone, R.prio)}%</b> das prioridades (${R.pdone} de ${R.prio}).</p>` : ''}
+  ${R.busiest && R.busyN > 1 ? `<p class="rvline">🏃 Dia mais cheio: <b>${WD[R.busiest.getDay()].replace('-feira', '')}, ${R.busiest.getDate()} de ${MONTHS[R.busiest.getMonth()]}</b>, com ${R.busyN} compromissos.</p>` : ''}
+  ${R.moods.some(Boolean) ? `<p class="rvline">😊 Como se sentiu mais vezes: <b>${MOODS[mi]}</b> (${R.moods[mi]} ${R.moods[mi] === 1 ? 'dia' : 'dias'}).</p>` : ''}
+  ${habs.length ? `<h3>Hábitos</h3>${habs.map(([h, n]) => `<div class="hbar"><span>${esc(h)}</span><i style="width:${pct(n, R.days)}%"></i><b>${pct(n, R.days)}%</b></div>`).join('')}` : ''}
+  ${R.meds ? `<p class="rvline">💊 Tomou <b>${pct(R.mdone, R.meds)}%</b> dos medicamentos a tempo.</p>` : ''}
+  ${R.water ? `<p class="rvline">💧 Bebeu <b>${R.water}</b> copos de água.</p>` : ''}${R.work ? `<p class="rvline">💪 Fez <b>${R.work}</b> ${R.work === 1 ? 'treino' : 'treinos'}.</p>` : ''}
+  ${R.spent || R.inc ? `<h3>Dinheiro da casa</h3><div class="rvgrid">${big(eur(R.inc), 'entrou', '💶')}${big(eur(R.spent), 'gastou', '🧾')}${big(eur(R.inc - R.spent), 'sobrou', R.inc - R.spent >= 0 ? '🟢' : '🔴')}</div>${catL.map(([c, v]) => `<div class="hbar"><span>${esc((HCATS.find(x => x[0] === c) || [0, c])[1])}</span><i style="width:${Math.round(v / cmax * 100)}%"></i><b>${eur(v)}</b></div>`).join('')}` : ''}
+  <button type="button" class="btn" data-act="rv-share">📤 Partilhar o resumo</button>` : '<p class="empty">Ainda não há nada para resumir neste período.</p>'}
+  </aside>`;
+};
+function reviewText() {
+  const per = ui.revP || monthKey(realToday()), R = reviewData(per), t = R.yr ? `O meu ${R.a.getFullYear()}` : `O meu ${MONTHS[R.a.getMonth()].toLowerCase()}`;
+  return `${t} na FortyAgenda ✨\n📅 ${R.ev} compromissos\n✔️ ${R.tdone} tarefas feitas\n📝 ${R.notes} dias no diário${R.read ? `\n📚 ${R.read} livros lidos` : ''}`;
+}
+function reviewPushRows() {
+  const t = realToday(), out = [], first = new Date(t.getFullYear(), t.getMonth() + 1, 1), at = pushAt(first, '10:00');
+  const pm = monthKey(new Date(first.getFullYear(), first.getMonth() - 1, 1));
+  out.push({ id: 'rv|' + pm, at, title: `✨ O seu ${MONTHS[first.getMonth() === 0 ? 11 : first.getMonth() - 1].toLowerCase()} em números`, body: 'Compromissos, tarefas, hábitos e despesas do mês. Toque para ver.', url: '?open=review&p=' + pm });
+  return out;
+}
+{ const _ofu2 = openFromUrl; openFromUrl = function () {
+  try { const u = new URL(location.href); if (u.searchParams.get('open') === 'review') { const p = u.searchParams.get('p'); u.searchParams.delete('open'); u.searchParams.delete('p'); history.replaceState(null, '', u.pathname + u.search + u.hash); ui.revP = /^\d{4}(-\d{2})?$/.test(p || '') ? p : monthKey(realToday()); ui.drawer = 'review'; render(); return true; } } catch (e) {}
+  return _ofu2();
+}; }
+
+// ---------- 2. a agenda no calendário do telemóvel (link que se atualiza) ----------
+const FEED_FN = SB_URL + '/functions/v1/agenda-ics';
+const feedUrl = t => `${FEED_FN}?t=${t}`;
+let feedLast = '', feedT = null;
+async function feedPublish(force) {
+  const t = settings().feedT; if (!t || !Store.sb || !Store.uid || !navigator.onLine || !Store.loadedOnce) return false;
+  const ics = icsText().text.replace('X-WR-CALNAME:FortyAgenda', 'X-WR-CALNAME:FortyAgenda\r\nX-WR-TIMEZONE:Europe/Lisbon'); if (!force && ics === feedLast) return true;
+  const { error } = await Store.sb.from('docs').upsert([{ user_id: Store.uid, path: 'feed/ics', data: { t, ics, at: new Date().toISOString() }, updated_at: new Date().toISOString() }], { onConflict: 'user_id,path' });
+  if (error) return false; feedLast = ics; return true;
+}
+function feedSoon() { clearTimeout(feedT); feedT = setTimeout(() => feedPublish().catch(() => {}), 8000); }
+document.addEventListener('visibilitychange', () => { if (document.hidden) feedPublish().catch(() => {}); });
+setInterval(() => feedPublish().catch(() => {}), 10 * 60000);
+setTimeout(() => feedPublish().catch(() => {}), 6000);
+PRO_DRAWERS.feed = function () {
+  const t = settings().feedT, u = t ? feedUrl(t) : '', g = t ? 'https://calendar.google.com/calendar/r?cid=' + encodeURIComponent(u.replace(/^https:/, 'webcal:')) : '';
+  return `<div class="scrim" data-act="close"></div><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="fdT">
+  <header><h2 id="fdT">📲 Agenda no calendário do telemóvel</h2><button type="button" class="xbtn" data-act="close" aria-label="Fechar">${I.x}</button></header>
+  ${t ? `<p><b>Ligado.</b> Este é o seu link privado. Quem o tiver vê os seus compromissos, por isso não o partilhe.</p>
+  <input readonly value="${esc(u)}" id="fdUrl" aria-label="Link do calendário" onclick="this.select()">
+  <div class="chips"><button type="button" class="btn small primary" data-act="fd-copy">📋 Copiar o link</button><a class="btn small" href="${esc(g)}" target="_blank" rel="noopener">Abrir no Google Calendar</a></div>
+  <h3>Passo a passo (uma vez só)</h3>
+  <ol class="steps"><li>Toque em <b>Abrir no Google Calendar</b>. Se pedir, entre com a sua conta Google.</li><li>Aparece "Adicionar calendário?". Toque em <b>Adicionar</b>.</li><li>No telemóvel, abra a app <b>Google Calendar</b> › menu ☰ › <b>Definições</b> › <b>FortyAgenda</b> e ligue <b>Sincronizar</b>.</li><li>Pronto: os compromissos aparecem no calendário do telemóvel e no ecrã de bloqueio. O Google atualiza sozinho algumas vezes por dia.</li></ol>
+  <p class="status">Se o botão não abrir, vá a <a href="https://calendar.google.com/calendar/r/settings/addbyurl" target="_blank" rel="noopener">calendar.google.com › Adicionar a partir do URL</a>, cole o link e carregue em Adicionar calendário.</p>
+  <button type="button" class="btn small" data-act="fd-now">Atualizar agora</button> <button type="button" class="btn small" data-act="fd-off">Desligar e apagar o link</button>` : `<p>Os seus compromissos, aniversários e repetições passam a aparecer no calendário do telemóvel (Google Calendar), sempre atualizados. Assim vê-os no ecrã de bloqueio e nos widgets do OPPO.</p>
+  <button type="button" class="btn primary" data-act="fd-on">Ligar</button>`}
+  </aside>`;
+};
+
+// ---------- day view: banner, tempo, parabéns ----------
+{ const _edb = extDayBar; extDayBar = function (d) { let pre = ''; try { pre = holBanner(d) + wxDay(d) + bdayCard(d); } catch (e) {} return pre + _edb(d); }; }
+{ const _prx2 = pushRows; pushRows = function () { const out = _prx2(); try { [...holPushRows(), ...bdayPushRows(), ...reviewPushRows()].forEach(x => out.push(pushRow(x))); } catch (e) {} return out; }; }
+
+// ---------- events ----------
+document.addEventListener('click', async ev => {
+  const t = ev.target.closest('[data-act]'); if (!t) return; const a = t.dataset.act;
+  if (a === 'hol-open') { ui.drawer = 'hol'; render(); return; }
+  if (a === 'hol-save') { const dv = ($('#holD') || {}).value || ''; saveSettings({ concelhoN: (($('#holN') || {}).value || '').trim().slice(0, 40), concelhoD: dv ? dv.slice(5) : '' }); Object.keys(holCache2).forEach(k => delete holCache2[k]); toast('Feriado municipal guardado.'); render(); return; }
+  if (a === 'wx-no') { saveSettings({ wxNo: true }); render(); return; }
+  if (a === 'pwx-city') { await setLocFromCity(); ui.wxh = null; render(); return; }
+  if (a === 'pwx-here') { ui.wxh = null; setLocFromGPS(); return; }
+  if (a === 'bd-msg') { const msg = t.dataset.msg; try { if (navigator.share) { await navigator.share({ text: msg }); return; } } catch (e) { if (e && e.name === 'AbortError') return; } window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank'); return; }
+  if (a === 'hab-open') { ui.habM = monthKey(realToday()); ui.drawer = 'habs'; render(); return; }
+  if (a === 'hab-m') { ui.habM = t.dataset.k; render(); return; }
+  if (a === 'pro-go') { const v = t.dataset.v; ui.drawer = null; if (v === 'uni') ui.view = 'uni'; else { ui.view = 'vida'; ui.vida = v; } render(); window.scrollTo({ top: 0 }); return; }
+  if (a === 'lk-open') { ui.drawer = 'lock'; render(); return; }
+  if (a === 'lk-on') { try { await lockOn(1); toast('Bloqueio ligado. 🔒'); } catch (e) { toast('Não foi possível ligar. Confirme que o telemóvel tem impressão digital ou código de ecrã.'); } render(); return; }
+  if (a === 'lk-off') { localStorage.removeItem(LOCK_K); toast('Bloqueio desligado.'); render(); return; }
+  if (a === 'rv-open') { ui.revP = t.dataset.k || monthKey(realToday()); ui.drawer = 'review'; render(); return; }
+  if (a === 'rv-p') { ui.revP = t.dataset.k; render(); return; }
+  if (a === 'rv-share') { const tx = reviewText(); try { if (navigator.share) { await navigator.share({ text: tx }); return; } } catch (e) { if (e && e.name === 'AbortError') return; } try { await navigator.clipboard.writeText(tx); toast('Resumo copiado.'); } catch (e) {} return; }
+  if (a === 'fd-open') { ui.drawer = 'feed'; render(); return; }
+  if (a === 'fd-on') { const tk = b64u(rnd(24)); saveSettings({ feedT: tk }); render(); t.disabled = true; const ok = await feedPublish(true).catch(() => false); toast(ok ? 'Link criado. Siga os passos.' : 'Sem ligação: o link fica pronto quando houver internet.'); return; }
+  if (a === 'fd-now') { const ok = await feedPublish(true).catch(() => false); toast(ok ? 'Calendário atualizado. ✔️' : 'Sem ligação. Tente daqui a pouco.'); return; }
+  if (a === 'fd-copy') { const u = feedUrl(settings().feedT); try { await navigator.clipboard.writeText(u); toast('Link copiado.'); } catch (e) { const i = $('#fdUrl'); if (i) { i.select(); document.execCommand && document.execCommand('copy'); toast('Link copiado.'); } } return; }
+  if (a === 'fd-off') { if (ui.confirmDel !== 'feed') { ui.confirmDel = 'feed'; toast('Toque outra vez para desligar. O link antigo deixa de funcionar.'); return; } ui.confirmDel = null; try { await Store.sb.from('docs').delete().eq('user_id', Store.uid).in('path', ['feed/ics']); } catch (e) {} saveSettings({ feedT: '' }); feedLast = ''; toast('Desligado.'); render(); return; }
+});
+document.addEventListener('change', ev => {
+  const t = ev.target; if (!t) return;
+  if (t.id === 'holC') { saveSettings({ concelho: t.value }); Object.keys(holCache2).forEach(k => delete holCache2[k]); render(); if (t.value && t.value !== 'outro') toast('Feriado municipal junto à agenda.'); return; }
+  if (t.id === 'lkAfter') { const c = lockCfg(); if (c) { c.after = +t.value; localStorage.setItem(LOCK_K, JSON.stringify(c)); toast('Guardado.'); } return; }
+});
+
+// month / year views: review button
+{ const _vm = viewMonth; viewMonth = function () { const d = ui.date, mk = monthKey(d); return _vm() + (d <= realToday() || mk === monthKey(realToday()) ? `<div class="rvcta"><button type="button" class="btn" data-act="rv-open" data-k="${mk}">✨ Resumo de ${MONTHS[d.getMonth()].toLowerCase()}</button></div>` : ''); }; }
+{ const _vy = viewYear; viewYear = function () { const y = ui.date.getFullYear(); return _vy() + (y <= realToday().getFullYear() ? `<div class="rvcta"><button type="button" class="btn" data-act="rv-open" data-k="${y}">✨ O seu ${y} em números</button></div>` : ''); }; }
+if (lockCfg()) lockShow();
 
 let installEv = null;
 function installBtn() { return installEv ? '<div class="chips"><button type="button" class="btn small primary" data-act="install">Instalar a app</button></div>' : ''; }
