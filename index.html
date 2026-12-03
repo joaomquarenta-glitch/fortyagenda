@@ -702,6 +702,28 @@ input[type=number]{background:transparent;border:1px solid var(--line);border-ra
 .evform .evwhen label{flex:1 1 140px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
 .evform .evwhen input{width:100%}
 .evform .evadd{justify-content:center;min-height:48px}
+
+.unibar{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;width:100%;text-align:left;margin:0 0 14px;padding:12px 16px;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(120deg,color-mix(in srgb,#e2683c 14%,var(--surface)),var(--surface));color:var(--text);font:inherit;cursor:pointer;box-shadow:var(--shadow)}
+.unirow{gap:8px;flex-wrap:wrap;min-height:0;align-items:flex-end}
+.unirow>input,.unirow>select{flex:1 1 140px;min-width:0}
+.unirow label{flex:1 1 110px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.unirow label input{width:100%}
+.exform{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.exrow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 8%,var(--surface))}
+.exrow .cd{min-width:62px;text-align:center;font-weight:700;font-size:13px;padding:6px 8px;border-radius:999px;background:color-mix(in srgb,var(--text) 8%,transparent)}
+.exrow .cd.warm{background:#f3d27a;color:#3a2a00}.exrow .cd.hot{background:#e2683c;color:#fff}
+.pomo{text-align:center;padding:8px 0}.pomot{font-size:56px;font-weight:700;letter-spacing:1px;margin:4px 0 8px;font-variant-numeric:tabular-nums}
+.pomo.break .pomot{color:var(--accent)}
+.sbar{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) auto;gap:10px;align-items:center}
+.sbar>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.unistats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.unistats>div{display:flex;flex-direction:column;padding:10px 4px;border-radius:12px;background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.unistats .big{font-size:28px;font-weight:700}.unistats .status{margin:0;font-size:12px}
+.subrow{display:flex;gap:10px;align-items:center;padding:6px 0 6px 10px;border-left:4px solid var(--c)}
+.subname{flex:1;min-width:0;text-align:left;background:none;border:0;color:var(--text);font:inherit;cursor:pointer;padding:4px 0}
+.absc{display:flex;align-items:center;gap:6px}.absc span{display:flex;flex-direction:column;align-items:center;min-width:44px;font-weight:700}.absc small{font-weight:400;font-size:11px;color:var(--muted)}
+.absc.warn span{color:#c0392b}.abswarn{margin:0 0 6px 14px!important;color:#c0392b}
+.ucol{width:36px;height:36px;min-height:36px;border-radius:50%;border:3px solid transparent;padding:0}.ucol[aria-pressed="true"]{border-color:var(--text)}
 </style>
 
 <div id="scene" aria-hidden="true"><div class="ly"></div><div class="ly"></div></div>
@@ -848,7 +870,7 @@ function toast(msg) { let t = $('#toast'); if (!t) { t = document.createElement(
 const ls = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 
 // ---------- store ----------
-const COLS = ['days', 'goals', 'settings', 'repeats', 'notes', 'books', 'shop', 'media', 'gigs', 'trips', 'dinners', 'files'];
+const COLS = ['days', 'goals', 'settings', 'repeats', 'notes', 'books', 'shop', 'media', 'gigs', 'trips', 'dinners', 'files', 'subj', 'exams'];
 const SB_URL = 'https://wciykayydkunczegjenz.supabase.co', SB_KEY = 'sb_publishable__giiy-Dgr_E60GbfSjf8Iw_Z-33EfTG';
 const Store = {
   cache: {}, mode: 'loading', pending: new Set(), timers: {}, readOnly: false, sb: null, uid: null, email: '', q: {}, seq: 0, flushing: false, loadedOnce: false,
@@ -1079,7 +1101,7 @@ function repeatsOn(d) {
     return false;
   }).map(r => ({ id: r.id, rep: r.freq, kind: r.kind || 'event', time: r.time || '', remind: r.remind ?? '', title: r.kind === 'birthday' ? `Anos de ${r.title}${r.year ? ` · faz ${d.getFullYear() - r.year}` : ''}` : r.title }));
 }
-const eventsOn = d => getDay(key(d)).events.map(e => Object.assign({ kind: 'event' }, e)).concat(repeatsOn(d), gigsOn(d), plansOn(d)).sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+const eventsOn = d => getDay(key(d)).events.map(e => Object.assign({ kind: 'event' }, e)).concat(repeatsOn(d), gigsOn(d), plansOn(d), uniOn(d)).sort((a, b) => (a.time || '').localeCompare(b.time || ''));
 function vidaDated() {
   const out = [];
   Store.all('gigs/').forEach(([p, v]) => { if (live(v) && v.date) out.push({ id: 'g' + p.slice(5), k: v.date, time: v.time || '', remind: v.remind ?? '', title: `Concerto: ${v.artist}${v.venue ? ' · ' + v.venue : ''}` }); });
@@ -1098,7 +1120,7 @@ function plansOn(d) {
 }
 function gigsOn(d) { const k = key(d); return Store.all('gigs/').filter(([, v]) => live(v) && v.date === k && v.status !== 'skip').map(([p, v]) => ({ id: p.slice(5), kind: 'concert', time: v.time || '', remind: v.remind ?? '', gig: true, title: `Concerto: ${v.artist}${v.venue ? ' · ' + v.venue : ''}` })); }
 function evRow(e) {
-  if (e.gig) return `<div class="ev gigev"><span class="t">${esc(e.time || '♪')}</span><span style="flex:1;min-width:0">${esc(e.title)}</span><button type="button" class="linkbtn" data-act="vida" data-k="${e.gig === true ? 'concertos' : e.gig}">Ver</button></div>`;
+  if (e.gig) return `<div class="ev gigev"><span class="t">${esc(e.time || (e.gig === 'uni' ? '🎓' : '♪'))}</span><span style="flex:1;min-width:0">${esc(e.title)}</span><button type="button" class="linkbtn" data-act="vida" data-k="${e.gig === true ? 'concertos' : e.gig}">Ver</button></div>`;
   const meta = [e.rep ? REP[e.rep] : '', hasRemind(e) ? remindLabel(e.remind) : ''].filter(Boolean).join(' · ');
   return `<div class="ev ${e.kind === 'birthday' ? 'bday' : e.kind === 'class' ? 'cls' : ''}"><span class="t">${esc(e.time || (e.kind === 'birthday' ? '★' : '—'))}</span><span style="flex:1;min-width:0">${esc(e.title)}${meta ? `<span class="rep" style="display:block">${esc(meta)}</span>` : ''}</span>${e.rep ? `<button type="button" class="xbtn" title="Tirar só deste dia" aria-label="Tirar ${esc(e.title)} só deste dia" data-act="rep-skip" data-id="${e.id}">${I.x}</button>` : `<button type="button" class="xbtn" aria-label="Apagar ${esc(e.title)}" data-act="ev-del" data-id="${e.id}">${I.x}</button>`}</div>`;
 }
@@ -1273,7 +1295,7 @@ function printableMonth(y, mo) {
   const first = new Date(y, mo, 1), start = monday(first), last = new Date(y, mo + 1, 0), end = addDays(monday(last), 6), cells = [];
   for (let d = start; d <= end; d = addDays(d, 1)) cells.push(d);
   const g = getGoals(`${y}-${pad(mo + 1)}`).items;
-  const cell = d => { const other = d.getMonth() !== mo, h = holidayOf(d), ev = other || d < START ? [] : eventsOn(d), tk = other || d < START ? [] : getDay(key(d)).tasks;
+  const cell = d => { const other = d.getMonth() !== mo, h = holidayOf(d), ev = other || d < START ? [] : eventsOn(d).filter(e => e.kind !== 'class'), tk = other || d < START ? [] : getDay(key(d)).tasks;
     return `<td class="${other ? 'o' : ''}"><b>${d.getDate()}</b>${h && !other ? `<i class="h">${esc(h)}</i>` : ''}${ev.map(e => `<i>${esc((e.time ? e.time + ' ' : '') + e.title)}</i>`).join('')}${tk.map(t => `<i>${t.done ? '☑' : '☐'} ${esc(t.t)}</i>`).join('')}</td>`; };
   const rows = []; for (let i = 0; i < cells.length; i += 7) rows.push(`<tr>${cells.slice(i, i + 7).map(cell).join('')}</tr>`);
   return `<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${MONTHS_C[mo]} ${y} · FortyAgenda</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Lora:wght@400;600&display=swap"><style>@page{size:A4 landscape;margin:12mm}body{font-family:Lora,Georgia,serif;color:#1F2A44;margin:0;padding:16px;background:#fff}h1{font-family:Caveat,cursive;font-size:46px;margin:0 0 8px}table{width:100%;border-collapse:collapse;table-layout:fixed}th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#5B6478;padding:4px;text-align:left}td{border:1px solid #CFC6AE;vertical-align:top;height:86px;padding:4px 5px;font-size:10px;overflow:hidden}td.o{background:#F6F3EA;color:#A9A391}td b{display:block;font-size:13px;margin-bottom:2px}td i{display:block;font-style:normal;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}td i.h{color:#2C4A8A;font-weight:600}.foot{display:flex;gap:24px;margin-top:12px;font-size:12px}.foot ul{margin:4px 0 0;padding-left:18px;list-style:none}.lines{flex:1;background:repeating-linear-gradient(transparent 0 23px,#E3D7BA 23px 24px);min-height:96px}.tip{background:#F4ECD8;padding:8px 12px;border-radius:6px;font-size:13px;margin:0 0 12px}@media print{.tip{display:none}}</style></head><body><p class="tip">Para guardar em PDF: menu do navegador › Imprimir › Guardar como PDF.</p><h1>${MONTHS_C[mo]} ${y}</h1><table><thead><tr>${WD_S.map(w => `<th>${w}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table><div class="foot"><div><b>Objetivos do mês</b><ul>${g.length ? g.map(i => `<li>${i.done ? '☑' : '☐'} ${esc(i.t)}</li>`).join('') : '<li>☐</li><li>☐</li><li>☐</li>'}</ul></div><div class="lines"><b>Notas</b></div></div></body></html>`;
@@ -1315,7 +1337,7 @@ function viewDay() {
     </div>
     <div class="chips">${hol ? `<span class="pill acc">${esc(hol)}</span>` : ''}${sp ? `<span class="pill">${esc(sp)}</span>` : ''}${sameDay(d, START) ? '<span class="pill">Primeiro dia da agenda</span>' : ''}</div>
   </div>
-  ${ritualBanner(d)}${weekStrip(d)}${quickBar()}${dayDocs(d)}
+  ${ritualBanner(d)}${weekStrip(d)}${quickBar()}${dayDocs(d)}${uniDayBar(d)}
   <div class="grid-day">
     <div class="col">
       <section class="card">
@@ -1544,7 +1566,7 @@ function drawerStyle() {
     <div class="list" style="gap:6px"><p style="font-weight:600;margin:0">Os seus dados</p><p class="status" style="margin:0">Guardados na sua conta${Store.email ? ' <b>' + esc(Store.email) + '</b>' : ''}. Entre com a mesma conta no telemóvel e no computador: os dados sincronizam sozinhos, e também funcionam sem internet.</p>${Store.offline || Object.keys(Store.q).length ? '<p class="status" style="margin:0">Há alterações à espera de ligação para irem para a nuvem.</p>' : ''}
       <div class="chips"><button type="button" class="btn small" data-act="ics">Enviar para o Google Calendar (.ics)</button><button type="button" class="btn small" data-act="print">Imprimir este mês</button><button type="button" class="btn small" data-act="export">Cópia de segurança (JSON)</button><label class="btn small" style="cursor:pointer">Importar cópia<input type="file" accept=".json,application/json" data-import hidden></label><button type="button" class="btn small" data-act="logout">Sair da conta</button></div>
       <p class="status" style="margin:0">No Google Calendar, abra Definições › Importar e escolha o ficheiro .ics. Passam os compromissos, repetições, aniversários e avisos.</p></div>
-    ${routineSection()}<div class="list" style="gap:6px"><p style="font-weight:600;margin:0">Lembretes</p><p class="status" style="margin:0">${notifState()} Para avisos com o telemóvel bloqueado, envie a agenda para o Google Calendar.</p>
+    ${uniToggle()}${routineSection()}<div class="list" style="gap:6px"><p style="font-weight:600;margin:0">Lembretes</p><p class="status" style="margin:0">${notifState()} Para avisos com o telemóvel bloqueado, envie a agenda para o Google Calendar.</p>
       <div class="chips"><button type="button" class="btn small" data-act="notify-perm">Ativar notificações</button><button type="button" class="btn small" data-act="datas">Aniversários e repetições</button></div></div>
     <div class="list" style="gap:6px"><p style="font-weight:600;margin:0">No ecrã principal</p><p class="status" style="margin:0">${matchMedia('(display-mode: standalone)').matches ? 'A agenda já está instalada como app.' : 'No Chrome do telemóvel, abra o menu ⋮ e escolha “Instalar app” ou “Adicionar ao ecrã principal”. A agenda abre com um toque, em ecrã inteiro.'}</p>${installBtn()}</div>
   </aside>`;
@@ -1552,7 +1574,7 @@ function drawerStyle() {
 
 // ---------- vida: água, exercício, leitura, compras, séries e filmes ----------
 const VIDA = [['agua', 'Água'], ['exercicio', 'Exercício'], ['leitura', 'Leitura'], ['compras', 'Compras'], ['ecra', 'Séries e filmes'], ['concertos', 'Concertos'], ['viagens', 'Viagens'], ['jantares', 'Jantares'], ['docs', 'Documentos']];
-ui.vida = (() => { try { const v = sessionStorage.getItem('fa:vida'); return VIDA.some(x => x[0] === v) ? v : 'agua'; } catch (e) { return 'agua'; } })();
+ui.vida = (() => { try { const v = sessionStorage.getItem('fa:vida'); return VIDA.some(x => x[0] === v) || v === 'uni' ? v : 'agua'; } catch (e) { return 'agua'; } })();
 ui.book = null;
 const nowHM = () => { const n = new Date(); return pad(n.getHours()) + ':' + pad(n.getMinutes()); };
 const hue = str => [...String(str || '')].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 17);
@@ -2158,11 +2180,11 @@ function vidaHero(sub) {
   return `<figure class="vhero"><img src="vig/${H[0]}.jpg" alt="${H[1]}" width="1600" height="893" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"><figcaption>${H[2]}<small>${esc(H[3]())}</small></figcaption></figure>`;
 }
 function viewVida() {
-  const sub = ui.vida, n = (VIDA.find(x => x[0] === sub) || VIDA[0])[1];
-  const sub2 = { agua: 'Quanto já bebeu hoje', exercicio: 'Ginásio, caminhadas, corridas e Hyrox', leitura: 'Os livros da sua estante', compras: 'Para o supermercado', ecra: 'O que estamos a ver', concertos: 'Música ao vivo', viagens: 'Para onde vamos', jantares: 'Restaurantes e jantares', docs: 'Faturas, receitas e papéis importantes' }[sub];
+  const sub = ui.vida, n = (vidaTabs().find(x => x[0] === sub) || VIDA[0])[1];
+  const sub2 = { agua: 'Quanto já bebeu hoje', exercicio: 'Ginásio, caminhadas, corridas e Hyrox', leitura: 'Os livros da sua estante', compras: 'Para o supermercado', ecra: 'O que estamos a ver', concertos: 'Música ao vivo', viagens: 'Para onde vamos', jantares: 'Restaurantes e jantares', docs: 'Faturas, receitas e papéis importantes', uni: 'Aulas, avaliações e estudo' }[sub];
   return `<div class="dayhead"><div><p class="muted" style="margin:0">${esc(sub2)}</p><h1>${esc(n)}</h1></div></div>
-  <div class="vtabs" role="tablist" aria-label="Secções">${VIDA.map(([kk, nn]) => `<button type="button" role="tab" aria-selected="${kk === sub}" data-act="vida" data-k="${kk}">${nn}</button>`).join('')}</div>
-  ${vidaHero(sub)}${sub === 'agua' ? vAgua() : sub === 'exercicio' ? vEx() : sub === 'leitura' ? vRead() : sub === 'compras' ? vShop() : sub === 'concertos' ? vGigs() : sub === 'viagens' ? vPlan('trips') : sub === 'jantares' ? vPlan('dinners') : sub === 'docs' ? vDocs() : vScreen()}`;
+  <div class="vtabs" role="tablist" aria-label="Secções">${vidaTabs().map(([kk, nn]) => `<button type="button" role="tab" aria-selected="${kk === sub}" data-act="vida" data-k="${kk}">${nn}</button>`).join('')}</div>
+  ${vidaHero(sub)}${sub === 'uni' ? vUni() : sub === 'agua' ? vAgua() : sub === 'exercicio' ? vEx() : sub === 'leitura' ? vRead() : sub === 'compras' ? vShop() : sub === 'concertos' ? vGigs() : sub === 'viagens' ? vPlan('trips') : sub === 'jantares' ? vPlan('dinners') : sub === 'docs' ? vDocs() : vScreen()}`;
 }
 
 document.addEventListener('change', ev => {
@@ -2195,7 +2217,7 @@ function render() {
   const sig = ui.view + '|' + (ui.view === 'vida' ? ui.vida + (ui.book || '') : ui.view === 'dia' ? key(ui.date) : ui.view === 'semana' ? key(monday(ui.date)) : ui.view === 'mes' ? ui.date.getFullYear() + '-' + ui.date.getMonth() : ui.date.getFullYear());
   if (sig !== render.sig) { main.classList.remove('enter'); void main.offsetWidth; main.classList.add('enter'); render.sig = sig; clearTimeout(render.t); render.t = setTimeout(() => main.classList.remove('enter'), 900); }
   main.innerHTML = ui.view === 'vida' ? viewVida() : ui.view === 'notas' ? viewNotes() : ui.view === 'semana' ? viewWeek() : ui.view === 'mes' ? viewMonth() : ui.view === 'ano' ? viewYear() : viewDay();
-  $('#layer').innerHTML = ui.drawer === 'ai' ? drawerAi() : ui.drawer === 'style' ? drawerStyle() : ui.drawer === 'search' ? drawerSearch() : ui.drawer === 'datas' ? drawerDatas() : ui.drawer === 'trip' ? drawerTrip() : ui.drawer === 'morning' ? drawerMorning() : ui.drawer === 'evening' ? drawerEvening() : ui.drawer === 'scan' ? drawerScan() : ui.drawer === 'doc' ? drawerDoc() : '';
+  $('#layer').innerHTML = ui.drawer === 'ai' ? drawerAi() : ui.drawer === 'style' ? drawerStyle() : ui.drawer === 'search' ? drawerSearch() : ui.drawer === 'datas' ? drawerDatas() : ui.drawer === 'trip' ? drawerTrip() : ui.drawer === 'morning' ? drawerMorning() : ui.drawer === 'evening' ? drawerEvening() : ui.drawer === 'scan' ? drawerScan() : ui.drawer === 'doc' ? drawerDoc() : ui.drawer === 'subj' ? drawerSubj() : '';
   renderTabs(); const nav = document.querySelector('.top .nav'); if (nav) nav.style.visibility = (ui.view === 'notas' || ui.view === 'vida') ? 'hidden' : ''; Sketch.mount();
   $('#prev').disabled = !canGo(-1);
   document.documentElement.dataset.season = season(ui.date);
@@ -3342,6 +3364,191 @@ document.addEventListener('input', ev => {
 });
 
 function dayDocs(d) { const l = docsOn(key(d)); return l.length ? `<div class="daydocs">${l.map(f => `<button type="button" class="chip" data-act="doc-open" data-id="${f.id}">📄 ${esc(f.name)}</button>`).join('')}</div>` : ''; }
+// ---------- Faculdade: aulas, avaliações, média e ECTS, modo estudo, faltas ----------
+const UCOL = ['#e2683c', '#3c7be2', '#2fa36b', '#b04fd1', '#d1a02f', '#d14f6e', '#2fb3c0', '#7a6a58'];
+const UTYPES = ['T', 'TP', 'PL', 'OT', 'S'];
+const UKINDS = ['Frequência', 'Teste', 'Exame (época normal)', 'Exame (recurso)', 'Exame (época especial)', 'Entrega de trabalho', 'Apresentação', 'Mini-teste'];
+const uniOnSet = () => !!settings().uni;
+const subjs = () => Store.all('subj/').filter(([, v]) => live(v)).map(([p, v]) => Object.assign({ id: p.slice(5), classes: [], abs: [], study: {} }, v)).sort((a, b) => (a.name || '').localeCompare(b.name || '', 'pt'));
+const subjOf = id => subjs().find(s => s.id === id);
+const getSubj = id => Object.assign({ name: '', color: UCOL[0], ects: 6, grade: '', sem: '', absLimit: '', classes: [], abs: [], study: {} }, Store.get('subj/' + id) || {});
+const saveSubj = (id, v) => Store.set('subj/' + id, v);
+const exams = () => Store.all('exams/').filter(([, v]) => live(v) && v.date).map(([p, v]) => Object.assign({ id: p.slice(6) }, v)).sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
+const daysTo = k => Math.round((fromKey(k) - realToday()) / 864e5);
+const countdown = k => { const n = daysTo(k); return n < 0 ? 'Já passou' : n === 0 ? 'Hoje' : n === 1 ? 'Amanhã' : `Faltam ${n} dias`; };
+const inTerm = k => { const s = settings(); return (!s.uniFrom || k >= s.uniFrom) && (!s.uniTo || k <= s.uniTo); };
+const fmtMin = m => m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ' ' + (m % 60) + ' min' : ''}` : `${m} min`;
+const shortD = k => { const d = fromKey(k); return `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`; };
+
+function uniOn(d) {
+  if (!uniOnSet()) return [];
+  const k = key(d), wd = d.getDay(), out = [], all = subjs();
+  if (inTerm(k)) all.forEach(s => s.classes.forEach((c, i) => { if (+c.wd === wd && c.start) out.push({ id: `c${s.id}${i}`, kind: 'class', rep: 'weekly', time: c.start, remind: '', gig: 'uni', title: `${c.type || 'Aula'} ${s.name}${c.end ? ' até ' + c.end : ''}${c.room ? ' · ' + c.room : ''}` }); }));
+  exams().forEach(x => { if (x.date !== k) return; const s = all.find(z => z.id === x.subj); out.push({ id: 'x' + x.id, kind: 'exam', time: x.time || '', remind: '', gig: 'uni', title: `${x.kind}: ${s ? s.name : 'Faculdade'}${x.room ? ' · ' + x.room : ''}` }); });
+  return out;
+}
+const _vidaDated = vidaDated;
+vidaDated = function () { const out = _vidaDated(); if (uniOnSet()) exams().forEach(x => { const s = subjOf(x.subj); out.push({ id: 'x' + x.id, k: x.date, time: x.time || '', remind: '1440', title: `${x.kind}: ${s ? s.name : 'Faculdade'}` }); }); return out; };
+const _pushRows = pushRows;
+pushRows = function () {
+  const out = _pushRows(); if (!uniOnSet()) return out;
+  const now = Date.now(), lim = now + 8 * 864e5;
+  exams().forEach(x => {
+    const s = subjOf(x.subj), name = `${x.kind}: ${s ? s.name : 'Faculdade'}`, d = fromKey(x.date);
+    [[7, 9, 'Daqui a uma semana'], [1, 20, 'É amanhã']].forEach(([n, h, txt]) => { const t = new Date(d.getFullYear(), d.getMonth(), d.getDate() - n, h, 0).getTime(); if (t > now && t < lim) out.push({ id: `ux|${x.id}|${n}`, at: t, title: '🎓 ' + name, body: `${txt}${x.time ? ', às ' + x.time : ''}${x.room ? ' · ' + x.room : ''}. Bom estudo!`, url: './' }); });
+  });
+  return out;
+};
+
+// ---------- the day view strip ----------
+function uniDayBar(d) {
+  if (!uniOnSet()) return '';
+  const nx = exams().filter(x => daysTo(x.date) >= 0 && daysTo(x.date) <= 21).slice(0, 2); if (!nx.length) return '';
+  return `<button type="button" class="unibar" data-act="vida" data-k="uni">🎓 ${nx.map(x => { const s = subjOf(x.subj); return `<span><b>${esc(x.kind.replace(/ \(.*\)/, ''))} ${esc(s ? s.name : '')}</b> · ${countdown(x.date).toLowerCase()}</span>`; }).join('')}</button>`;
+}
+
+// ---------- study timer (Pomodoro) ----------
+ui.pomo = null; let pomoTick = null;
+function pomoLeft() { const p = ui.pomo; if (!p) return 0; const now = p.paused ? p.pausedAt : Date.now(); return Math.max(0, Math.round((p.end - now) / 1000)); }
+const mmss = s => `${pad(Math.floor(s / 60))}:${pad(s % 60)}`;
+function addStudy(sid, min) { if (!sid || min < 1) return; const s = getSubj(sid), k = key(realToday()); s.study = Object.assign({}, s.study); s.study[k] = (s.study[k] || 0) + min; saveSubj(sid, s); }
+function pomoStart(sid, phase) {
+  const mins = phase === 'break' ? 5 : 25; ui.pomo = { subj: sid, phase, end: Date.now() + mins * 60000, mins, started: Date.now(), paused: false };
+  clearInterval(pomoTick); pomoTick = setInterval(pomoStep, 1000); render();
+}
+function pomoStep() {
+  const p = ui.pomo; if (!p) { clearInterval(pomoTick); return; }
+  if (p.paused) return;
+  const left = pomoLeft(), el = document.getElementById('pomoT'); if (el) el.textContent = mmss(left);
+  const bar = document.getElementById('pomoBar'); if (bar) bar.style.width = (100 - left / (p.mins * 60) * 100).toFixed(1) + '%';
+  if (left > 0) return;
+  try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (x) {}
+  if (p.phase === 'work') {
+    addStudy(p.subj, p.mins); const s = subjOf(p.subj);
+    try { if (document.hidden && 'Notification' in window && Notification.permission === 'granted') new Notification('Pausa de 5 minutos ☕', { body: `Mais 25 min de ${s ? s.name : 'estudo'}. Muito bem!`, icon: 'icons/icon-192.png' }); } catch (x) {}
+    toast(`Mais 25 min de ${s ? s.name : 'estudo'}. Pausa de 5 minutos!`); pomoStart(p.subj, 'break');
+  } else {
+    try { if (document.hidden && 'Notification' in window && Notification.permission === 'granted') new Notification('Fim da pausa', { body: 'Pronto para mais 25 minutos?', icon: 'icons/icon-192.png' }); } catch (x) {}
+    toast('Fim da pausa. Pronto para mais 25 minutos?'); ui.pomo = null; clearInterval(pomoTick); render();
+  }
+}
+function pomoStop() {
+  const p = ui.pomo; if (!p) return;
+  if (p.phase === 'work') { const done = Math.floor(((p.paused ? p.pausedAt : Date.now()) - p.started) / 60000) - (p.pausedTotal || 0); if (done >= 1) { addStudy(p.subj, done); toast(`${done} min de estudo registados.`); } }
+  ui.pomo = null; clearInterval(pomoTick); render();
+}
+function studyWeek() {
+  const m = monday(realToday()), ks = Array.from({ length: 7 }, (_, i) => key(addDays(m, i)));
+  return subjs().map(s => ({ s, min: ks.reduce((n, k) => n + ((s.study || {})[k] || 0), 0) })).filter(x => x.min).sort((a, b) => b.min - a.min);
+}
+function studyStreak() {
+  const all = subjs(), on = k => all.some(s => (s.study || {})[k] > 0);
+  let d = realToday(), n = 0; if (!on(key(d))) d = addDays(d, -1);
+  while (on(key(d)) && n < 999) { n++; d = addDays(d, -1); } return n;
+}
+
+// ---------- grades ----------
+function gradeStats(list) {
+  const g = list.filter(s => s.grade !== '' && s.grade != null && +s.grade >= 10 && +s.ects > 0);
+  const e = g.reduce((n, s) => n + +s.ects, 0), w = g.reduce((n, s) => n + +s.grade * +s.ects, 0);
+  return { avg: e ? w / e : null, done: e, total: list.reduce((n, s) => n + (+s.ects || 0), 0), n: g.length };
+}
+const ec = n => String(Math.round((+n || 0) * 10) / 10).replace('.', ',');
+const avgTxt = v => v == null ? '—' : v.toFixed(2).replace('.', ',');
+
+// ---------- the Faculdade tab ----------
+function vUni() {
+  const all = subjs(), s = settings(), today = realToday(), tk = key(today), up = exams().filter(x => x.date >= tk), past = exams().filter(x => x.date < tk).slice(-6).reverse();
+  const todayCls = uniOn(today).filter(e => e.kind === 'class');
+  const opt = (sel) => all.map(x => `<option value="${x.id}" ${x.id === sel ? 'selected' : ''}>${esc(x.name)}</option>`).join('');
+  const st = gradeStats(all), sems = [...new Set(all.map(x => x.sem || ''))].filter(Boolean);
+  const p = ui.pomo, wk = studyWeek(), streak = studyStreak(), wkTot = wk.reduce((n, x) => n + x.min, 0);
+  if (!all.length) return `<div class="vgrid"><section class="card unihero"><h3>Bem-vindo à Faculdade 🎓</h3><p class="status" style="margin:0 0 10px">Comece por juntar as suas cadeiras. Depois põe o horário das aulas, as frequências e os exames, e a agenda trata do resto: aulas no dia certo, contagem decrescente e avisos no telemóvel.</p>
+    <form data-form="subj-new" class="row unirow"><input type="text" id="subjName" placeholder="Nome da cadeira (ex.: Cálculo I)" required aria-label="Nome da cadeira"><input type="number" id="subjEcts" min="0" max="60" step="0.5" value="6" aria-label="ECTS" style="max-width:90px"><button type="submit" class="btn primary">Juntar</button></form><p class="status" style="margin:6px 0 0">O número é o de ECTS (créditos) da cadeira.</p></section></div>`;
+  return `<div class="vgrid">
+  <section class="card"><h3>Hoje</h3>${todayCls.length ? `<div class="list">${todayCls.map(e => `<div class="ev cls"><span class="t">${esc(e.time)}</span><span>${esc(e.title)}</span></div>`).join('')}</div>` : `<p class="empty">${inTerm(tk) ? 'Sem aulas hoje.' : 'Fora do período de aulas.'}</p>`}
+    ${up[0] ? `<p class="status" style="margin:10px 0 0">Próxima avaliação: <b>${esc(up[0].kind)} de ${esc((subjOf(up[0].subj) || {}).name || '')}</b>, ${countdown(up[0].date).toLowerCase()}.</p>` : ''}</section>
+
+  <section class="card"><h3>Avaliações</h3>
+    ${up.length ? `<div class="list">${up.map(x => { const sb = subjOf(x.subj), n = daysTo(x.date); return `<div class="exrow" style="--c:${sb ? sb.color : '#888'}"><span class="cd ${n <= 3 ? 'hot' : n <= 7 ? 'warm' : ''}">${n === 0 ? 'Hoje' : n === 1 ? 'Amanhã' : n + ' dias'}</span><span style="flex:1;min-width:0"><b>${esc(x.kind)}</b> · ${esc(sb ? sb.name : '')}<span class="status" style="display:block;margin:0">${shortD(x.date)}${x.time ? ' às ' + x.time : ''}${x.room ? ' · ' + esc(x.room) : ''}</span></span><button type="button" class="xbtn" data-act="ex-del" data-id="${x.id}" aria-label="Apagar">${I.x}</button></div>`; }).join('')}</div>` : '<p class="empty">Sem avaliações marcadas.</p>'}
+    <form data-form="ex-new" class="exform"><div class="row unirow"><select id="exSubj" aria-label="Cadeira">${opt(ui.uniSubj)}</select><select id="exKind" aria-label="Tipo">${UKINDS.map(k => `<option>${k}</option>`).join('')}</select></div>
+      <div class="row unirow"><label>Dia<input type="date" id="exDate" required min="${tk}"></label><label>Hora<input type="time" id="exTime"></label><label>Sala<input type="text" id="exRoom" placeholder="opcional"></label></div>
+      <button type="submit" class="btn primary">${I.plus} Marcar avaliação</button>
+      <p class="status" style="margin:0">Aparece na agenda e o telemóvel avisa 1 semana antes e na véspera.</p></form>
+    ${past.length ? `<details class="scantext"><summary>Já passaram (${past.length})</summary><div class="list">${past.map(x => { const sb = subjOf(x.subj); return `<div class="exrow" style="--c:${sb ? sb.color : '#888'}"><span class="status" style="min-width:52px;margin:0">${shortD(x.date)}</span><span style="flex:1">${esc(x.kind)} · ${esc(sb ? sb.name : '')}</span><input type="number" min="0" max="20" step="0.1" placeholder="Nota" value="${x.grade ?? ''}" data-ex-grade="${x.id}" aria-label="Nota" style="max-width:80px"></div>`; }).join('')}</div></details>` : ''}
+  </section>
+
+  <section class="card"><h3>Modo estudo</h3>
+    ${p ? `<div class="pomo ${p.phase}"><p class="status" style="margin:0">${p.phase === 'work' ? 'A estudar' : 'Pausa'} · ${esc((subjOf(p.subj) || {}).name || '')}</p><p class="pomot" id="pomoT">${mmss(pomoLeft())}</p><div class="prog"><i id="pomoBar" style="width:${(100 - pomoLeft() / (p.mins * 60) * 100).toFixed(1)}%"></i></div>
+      <div class="chips" style="justify-content:center;margin-top:12px"><button type="button" class="btn small" data-act="pomo-pause">${p.paused ? 'Continuar' : 'Pausar'}</button><button type="button" class="btn small" data-act="pomo-stop">Terminar</button></div></div>`
+    : `<p class="status" style="margin:0 0 10px">25 minutos concentrado, 5 de pausa. O tempo fica registado na cadeira.</p><div class="row unirow"><select id="pomoSubj" aria-label="Cadeira">${opt(ui.uniSubj)}</select><button type="button" class="btn primary" data-act="pomo-go">▶ Começar 25 min</button></div>`}
+    <p class="status" style="margin:12px 0 6px">Esta semana: <b>${fmtMin(wkTot)}</b>${streak ? ` · 🔥 ${streak} ${streak === 1 ? 'dia seguido' : 'dias seguidos'}` : ''}</p>
+    ${wk.length ? `<div class="list">${wk.map(x => `<div class="sbar"><span>${esc(x.s.name)}</span><div class="prog"><i style="width:${Math.max(6, x.min / wk[0].min * 100)}%;background:${x.s.color}"></i></div><span class="status" style="margin:0">${fmtMin(x.min)}</span></div>`).join('')}</div>` : ''}
+  </section>
+
+  <section class="card"><h3>Média e ECTS</h3>
+    <div class="unistats"><div><span class="big">${avgTxt(st.avg)}</span><span class="status">média</span></div><div><span class="big">${ec(st.done)}</span><span class="status">ECTS feitos${st.total ? ` de ${ec(st.total)}` : ''}</span></div><div><span class="big">${st.n}</span><span class="status">cadeiras feitas</span></div></div>
+    ${sems.length > 1 ? `<div class="list" style="margin-top:10px">${sems.map(sm => { const g = gradeStats(all.filter(x => x.sem === sm)); return `<div class="sbar"><span>${esc(sm)}</span><span class="status" style="margin:0">média ${avgTxt(g.avg)} · ${ec(g.done)} ECTS</span></div>`; }).join('')}</div>` : ''}
+    <p class="status" style="margin:10px 0 0">Média ponderada pelos ECTS, só com cadeiras aprovadas (10 ou mais). Ponha a nota final em cada cadeira.</p></section>
+
+  <section class="card"><h3>Cadeiras e faltas</h3><div class="list">${all.map(x => { const n = (x.abs || []).length, lim = +x.absLimit || 0, warn = lim && n >= lim - 1; return `<div class="subrow" style="--c:${x.color}"><button type="button" class="subname" data-act="subj-open" data-id="${x.id}"><b>${esc(x.name)}</b><span class="status" style="margin:0;display:block">${ec(x.ects)} ECTS${x.grade !== '' && x.grade != null ? ' · nota ' + String(x.grade).replace('.', ',') : ''}${x.classes.length ? ` · ${x.classes.length} ${x.classes.length === 1 ? 'aula' : 'aulas'}/semana` : ' · sem horário'}</span></button>
+      <div class="absc ${warn ? 'warn' : ''}"><button type="button" class="btn icon small" data-act="abs-minus" data-id="${x.id}" aria-label="Tirar falta">−</button><span>${n}${lim ? '/' + lim : ''}<small>faltas</small></span><button type="button" class="btn icon small" data-act="abs-plus" data-id="${x.id}" aria-label="Marcar falta">+</button></div></div>${warn ? `<p class="status abswarn">⚠️ ${n >= lim ? 'Chegou ao limite de faltas' : 'Só pode faltar mais 1 vez'} a ${esc(x.name)}.</p>` : ''}`; }).join('')}</div>
+    <form data-form="subj-new" class="row unirow" style="margin-top:12px"><input type="text" id="subjName" placeholder="Nova cadeira" required aria-label="Nome da cadeira"><input type="number" id="subjEcts" min="0" max="60" step="0.5" value="6" aria-label="ECTS" style="max-width:80px"><button type="submit" class="btn small">Juntar</button></form>
+    <p class="status" style="margin:6px 0 0">Toque numa cadeira para pôr o horário das aulas, a cor, a nota e o limite de faltas.</p></section>
+
+  <section class="card"><h3>Período de aulas</h3><p class="status" style="margin:0 0 8px">As aulas só aparecem na agenda entre estas datas.</p>
+    <div class="row unirow"><label>De<input type="date" data-uni-set="uniFrom" value="${s.uniFrom || ''}"></label><label>Até<input type="date" data-uni-set="uniTo" value="${s.uniTo || ''}"></label></div></section>
+  </div>`;
+}
+
+function drawerSubj() {
+  const id = ui.subjId, x = Store.get('subj/' + id) ? getSubj(id) : null; if (!x) return '';
+  return `<div class="scrim" data-act="close"></div><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="sjT">
+  <header><h2 id="sjT">${esc(x.name)}</h2><button type="button" class="xbtn" data-act="close" aria-label="Fechar">${I.x}</button></header>
+  <label>Nome<input type="text" data-subj-f="name" value="${esc(x.name)}"></label>
+  <div class="row unirow"><label>ECTS<input type="number" min="0" max="60" step="0.5" data-subj-f="ects" value="${x.ects}"></label><label>Nota final<input type="number" min="0" max="20" step="0.1" data-subj-f="grade" value="${x.grade}" placeholder="0 a 20"></label><label>Limite de faltas<input type="number" min="0" max="99" data-subj-f="absLimit" value="${x.absLimit}" placeholder="—"></label></div>
+  <label>Semestre<input type="text" data-subj-f="sem" value="${esc(x.sem)}" placeholder="Ex.: 1.º ano · 1.º semestre"></label>
+  <div><p style="font-weight:600;margin:0 0 6px">Cor</p><div class="chips">${UCOL.map(c => `<button type="button" class="ucol" style="background:${c}" aria-pressed="${c === x.color}" data-act="subj-col" data-c="${c}" aria-label="Cor"></button>`).join('')}</div></div>
+  <div><p style="font-weight:600;margin:0 0 6px">Horário das aulas</p>${x.classes.length ? `<div class="list">${x.classes.map((c, i) => `<div class="ev cls" style="border-left-color:${x.color}"><span class="t">${esc(c.start)}</span><span style="flex:1">${WD[c.wd]} · ${esc(c.type)}${c.end ? ' até ' + esc(c.end) : ''}${c.room ? ' · ' + esc(c.room) : ''}</span><button type="button" class="xbtn" data-act="cls-del" data-i="${i}" aria-label="Apagar aula">${I.x}</button></div>`).join('')}</div>` : '<p class="empty">Ainda sem aulas.</p>'}
+    <form data-form="cls-new" class="exform" style="margin-top:8px"><div class="row unirow"><select id="clWd" aria-label="Dia da semana">${[1, 2, 3, 4, 5, 6].map(w => `<option value="${w}">${WD[w]}</option>`).join('')}</select><select id="clType" aria-label="Tipo de aula">${UTYPES.map(t => `<option>${t}</option>`).join('')}</select></div>
+    <div class="row unirow"><label>Início<input type="time" id="clStart" required></label><label>Fim<input type="time" id="clEnd"></label><label>Sala<input type="text" id="clRoom" placeholder="opcional"></label></div>
+    <button type="submit" class="btn primary">${I.plus} Juntar aula</button><p class="status" style="margin:0">T teórica, TP teórico-prática, PL prática laboratorial, OT orientação tutorial, S seminário.</p></form></div>
+  <button type="button" class="btn small" data-act="subj-del" style="align-self:flex-start">${ui.confirmDel === 'subj' + id ? 'Confirmar: apagar cadeira' : 'Apagar cadeira'}</button>
+  </aside>`;
+}
+
+function uniToggle() {
+  const on = uniOnSet();
+  return `<div class="list" style="gap:6px"><p style="font-weight:600;margin:0">🎓 Faculdade</p><p class="status" style="margin:0">Horário de aulas, avaliações com avisos, média e ECTS, modo estudo e faltas. Aparece em Vida.</p><div class="seg" role="group" aria-label="Faculdade" style="display:inline-flex">${[[true, 'Ligada'], [false, 'Desligada']].map(([v, n]) => `<button type="button" aria-pressed="${on === v}" data-act="uni-tog" data-v="${v ? 1 : 0}">${n}</button>`).join('')}</div></div>`;
+}
+const vidaTabs = () => uniOnSet() ? [['uni', '🎓 Faculdade']].concat(VIDA) : VIDA;
+
+document.addEventListener('click', ev => {
+  const t = ev.target.closest('[data-act]'); if (!t) return; const a = t.dataset.act;
+  if (a === 'uni-tog') { const on = t.dataset.v === '1'; saveSettings({ uni: on }); if (on) { ui.drawer = null; ui.view = 'vida'; ui.vida = 'uni'; try { sessionStorage.setItem('fa:view', 'vida'); sessionStorage.setItem('fa:vida', 'uni'); } catch (e) {} render(); toast('Faculdade ligada. Junte as suas cadeiras.'); } else { if (ui.vida === 'uni') ui.vida = 'agua'; render(); toast('Faculdade desligada. Os dados ficam guardados.'); } return; }
+  if (a === 'ex-del') { Store.set('exams/' + t.dataset.id, { deleted: true, at: Date.now() }); render(); toast('Avaliação apagada.'); return; }
+  if (a === 'subj-open') { ui.subjId = t.dataset.id; ui.drawer = 'subj'; ui.confirmDel = null; render(); return; }
+  if (a === 'subj-col') { const x = getSubj(ui.subjId); x.color = t.dataset.c; saveSubj(ui.subjId, x); render(); return; }
+  if (a === 'cls-del') { const x = getSubj(ui.subjId); x.classes = x.classes.filter((_, i) => i !== +t.dataset.i); saveSubj(ui.subjId, x); render(); return; }
+  if (a === 'subj-del') { const id = ui.subjId; if (ui.confirmDel === 'subj' + id) { Store.set('subj/' + id, { deleted: true, at: Date.now() }); ui.drawer = null; ui.confirmDel = null; render(); toast('Cadeira apagada.'); } else { ui.confirmDel = 'subj' + id; render(); } return; }
+  if (a === 'abs-plus' || a === 'abs-minus') { const x = getSubj(t.dataset.id); x.abs = (x.abs || []).slice(); if (a === 'abs-plus') x.abs.push(key(realToday())); else x.abs.pop(); saveSubj(t.dataset.id, x); render(); const lim = +x.absLimit || 0; if (a === 'abs-plus' && lim && x.abs.length >= lim) { try { navigator.vibrate && navigator.vibrate(200); } catch (e) {} } return; }
+  if (a === 'pomo-go') { const sid = ($('#pomoSubj') || {}).value; if (!sid) return; ui.uniSubj = sid; if ('Notification' in window && Notification.permission === 'default') { try { Notification.requestPermission(); } catch (e) {} } pomoStart(sid, 'work'); return; }
+  if (a === 'pomo-pause') { const p = ui.pomo; if (!p) return; if (p.paused) { const gap = Date.now() - p.pausedAt; p.end += gap; p.pausedTotal = (p.pausedTotal || 0) + Math.floor(gap / 60000); p.paused = false; } else { p.paused = true; p.pausedAt = Date.now(); } render(); return; }
+  if (a === 'pomo-stop') { pomoStop(); return; }
+});
+document.addEventListener('submit', ev => {
+  const f = ev.target, kind = f.dataset && f.dataset.form; if (!kind) return;
+  if (kind === 'subj-new') { const name = ($('#subjName').value || '').trim(); if (!name) return; const id = uid(), n = subjs().length; saveSubj(id, { name: name.slice(0, 60), color: UCOL[n % UCOL.length], ects: Math.max(0, +$('#subjEcts').value || 0), grade: '', sem: '', absLimit: '', classes: [], abs: [], study: {} }); ui.subjId = id; ui.drawer = 'subj'; render(); toast('Cadeira junta. Agora ponha o horário das aulas.'); return; }
+  if (kind === 'ex-new') { const subj = $('#exSubj').value, date = $('#exDate').value; if (!subj || !/^\d{4}-\d{2}-\d{2}$/.test(date)) { toast('Escolha a cadeira e o dia.'); return; } ui.uniSubj = subj; Store.set('exams/' + uid(), { subj, kind: $('#exKind').value, date, time: $('#exTime').value || '', room: ($('#exRoom').value || '').trim().slice(0, 40), grade: '' }); render(); toast(`Marcado: ${countdown(date).toLowerCase()}.`); return; }
+  if (kind === 'cls-new') { const x = getSubj(ui.subjId), start = $('#clStart').value; if (!start) return; x.classes = (x.classes || []).concat([{ wd: +$('#clWd').value, type: $('#clType').value, start, end: $('#clEnd').value || '', room: ($('#clRoom').value || '').trim().slice(0, 40) }]).sort((p, q) => (p.wd - q.wd) || p.start.localeCompare(q.start)); saveSubj(ui.subjId, x); render(); toast(`Aula junta: ${WD[x.classes[x.classes.length - 1].wd]}.`); return; }
+});
+document.addEventListener('change', ev => {
+  const t = ev.target; if (!t || !t.dataset) return;
+  if (t.dataset.subjF) { const f = t.dataset.subjF, x = getSubj(ui.subjId); let v = t.value; if (f === 'ects') v = Math.max(0, +v || 0); if (f === 'grade') v = v === '' ? '' : Math.min(20, Math.max(0, +v)); if (f === 'absLimit') v = v === '' ? '' : Math.max(0, Math.round(+v)); if (f === 'name' || f === 'sem') v = String(v).trim().slice(0, 60); x[f] = v; saveSubj(ui.subjId, x); render(); return; }
+  if (t.dataset.uniSet) { const v = /^\d{4}-\d{2}-\d{2}$/.test(t.value) ? t.value : ''; saveSettings({ [t.dataset.uniSet]: v }); toast('Guardado'); return; }
+  if (t.dataset.exGrade) { const p = 'exams/' + t.dataset.exGrade, x = Store.get(p); if (x) Store.set(p, Object.assign({}, x, { grade: t.value === '' ? '' : Math.min(20, Math.max(0, +t.value)) })); return; }
+});
+
 let installEv = null;
 function installBtn() { return installEv ? '<div class="chips"><button type="button" class="btn small primary" data-act="install">Instalar a app</button></div>' : ''; }
 async function doInstall() { if (!installEv) return; installEv.prompt(); try { await installEv.userChoice; } catch (e) {} installEv = null; render(); }
