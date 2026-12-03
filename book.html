@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#124636">
+<meta name="robots" content="noindex">
+<title>Marcar uma hora</title>
+<link rel="icon" href="icons/icon-192.png">
+<style>
+:root{--bg:#f6f1e9;--surface:#fffdf8;--text:#1d2a24;--muted:#6b726e;--line:#e4dccd;--accent:#1d6e55;--gold:#d6a845}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1714;--surface:#15231e;--text:#eef3ef;--muted:#a3b0aa;--line:#26372f;--accent:#46b88d}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+header{background:radial-gradient(120% 90% at 20% 10%,#2a7d61 0,#124636 55%,#0a2e24 100%);color:#fff;padding:32px 16px 40px;text-align:center}
+header .cal{display:inline-block;width:64px;border-radius:14px;background:linear-gradient(#fffdf7,#ece5d4);box-shadow:0 10px 24px rgba(0,0,0,.3);overflow:hidden;margin-bottom:12px}
+header .cal i{display:block;height:16px;background:linear-gradient(90deg,#b07d2a,#f6dd8f 40%,#d6a845 65%,#9c6b1f)}
+header .cal b{display:block;font:900 30px/1.3 Georgia,serif;color:#18563f}
+h1{margin:0;font:700 26px/1.2 Georgia,serif}
+header p{margin:6px 0 0;opacity:.85}
+main{max-width:560px;margin:-22px auto 40px;padding:0 16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.06);margin-bottom:14px}
+h2{margin:0 0 10px;font-size:17px}
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}.days::-webkit-scrollbar{display:none}
+.day{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:62px;padding:10px 6px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--text);font:inherit;cursor:pointer}
+.day small{font-size:12px;color:var(--muted);text-transform:capitalize}.day b{font-size:22px;line-height:1}
+.day[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}.day[aria-pressed="true"] small{color:#e6f3ee}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:6px}
+.time{min-height:44px;border-radius:12px;border:1px solid var(--accent);background:transparent;color:var(--accent);font:600 15px/1 inherit;font-family:inherit;cursor:pointer}
+.time[aria-pressed="true"]{background:var(--accent);color:#fff}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);margin-top:10px}
+input,textarea{font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);width:100%}
+button.go{width:100%;margin-top:14px;min-height:50px;border:0;border-radius:999px;background:linear-gradient(90deg,var(--gold),#f6dd8f);color:#10402f;font:700 16px/1 inherit;font-family:inherit;cursor:pointer}
+button.go:disabled{opacity:.5;cursor:default}
+.msg{text-align:center;padding:24px 8px}.msg .big{font-size:48px}
+.status{color:var(--muted);font-size:14px;margin:6px 0 0}.err{color:#c03b3b}
+.sum{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--accent) 12%,transparent);margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 30px}
+</style>
+</head>
+<body>
+<header><span class="cal" aria-hidden="true"><i></i><b>40</b></span><h1 id="who">Marcar uma hora</h1><p id="sub">A carregar as horas livres…</p></header>
+<main id="main"></main>
+<footer>Só vê as horas livres. O pedido fica pendente até ser aceite.</footer>
+<script>
+(function () {
+  var FN = 'https://wciykayydkunczegjenz.supabase.co/functions/v1/agenda-book';
+  var WD = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+  var MO = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  var t = new URLSearchParams(location.search).get('t') || '';
+  var main = document.getElementById('main'), S = { data: null, d: '', time: '' };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function dt(k) { var p = k.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function longD(k) { var d = dt(k); return WD[d.getDay()] + ', ' + d.getDate() + ' de ' + MO[d.getMonth()]; }
+  function msg(icon, title, text) { main.innerHTML = '<section class="card msg"><div class="big">' + icon + '</div><h2>' + esc(title) + '</h2><p class="status">' + esc(text) + '</p></section>'; }
+  function draw() {
+    var D = S.data, slots = D.slots || [];
+    document.getElementById('who').textContent = 'Marcar com ' + (D.name || 'FortyAgenda');
+    document.getElementById('sub').textContent = 'Escolha um dia e uma hora · ' + D.dur + ' min';
+    if (!slots.length) { msg('🗓️', 'Sem horas livres', 'De momento não há horas livres. Tente mais tarde.'); return; }
+    if (!S.d) S.d = slots[0].d;
+    var day = slots.filter(function (x) { return x.d === S.d; })[0] || slots[0];
+    var h = '<section class="card"><h2>1. O dia</h2><div class="days" role="group" aria-label="Dias">' + slots.map(function (x) { var d = dt(x.d); return '<button type="button" class="day" data-d="' + x.d + '" aria-pressed="' + (x.d === S.d) + '"><small>' + WD[d.getDay()].slice(0, 3) + '</small><b>' + d.getDate() + '</b><small>' + MO[d.getMonth()].slice(0, 3) + '</small></button>'; }).join('') + '</div>' +
+      '<h2 style="margin-top:12px">2. A hora</h2><div class="times" role="group" aria-label="Horas">' + day.t.map(function (x) { return '<button type="button" class="time" data-t="' + x + '" aria-pressed="' + (x === S.time) + '">' + x + '</button>'; }).join('') + '</div></section>' +
+      '<form class="card" id="f"><h2>3. Os seus dados</h2>' + (S.time ? '<div class="sum">📅 ' + esc(longD(S.d)) + ' às <b>' + S.time + '</b></div>' : '<p class="status">Escolha primeiro uma hora acima.</p>') +
+      '<label>O seu nome<input id="nm" required maxlength="60" autocomplete="name"></label>' +
+      '<label>Telefone ou email (para lhe responderem)<input id="ct" maxlength="80" autocomplete="tel"></label>' +
+      '<label>Assunto (opcional)<textarea id="nt" rows="2" maxlength="200"></textarea></label>' +
+      '<button class="go" type="submit"' + (S.time ? '' : ' disabled') + '>Pedir esta hora</button><p class="status err" id="er" role="alert">' + esc(S.err || '') + '</p></form>';
+    var keep = {}; ['nm', 'ct', 'nt'].forEach(function (i) { var e = document.getElementById(i); if (e) keep[i] = e.value; });
+    main.innerHTML = h;
+    Object.keys(keep).forEach(function (i) { document.getElementById(i).value = keep[i]; });
+  }
+  main.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    S.err = '';
+    if (b.dataset.d) { S.d = b.dataset.d; S.time = ''; draw(); }
+    else if (b.dataset.t) { S.time = b.dataset.t; draw(); var f = document.getElementById('nm'); if (f) f.focus({ preventScroll: true }); document.getElementById('f').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+  main.addEventListener('submit', function (e) {
+    e.preventDefault(); var er = document.getElementById('er'), btn = e.target.querySelector('.go');
+    var name = document.getElementById('nm').value.trim(); if (!name || !S.time) return;
+    btn.disabled = true; btn.textContent = 'A enviar…'; er.textContent = '';
+    fetch(FN, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ t: t, d: S.d, time: S.time, name: name, contact: document.getElementById('ct').value.trim(), note: document.getElementById('nt').value.trim() }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (x) {
+        if (x.ok) { msg('✅', 'Pedido enviado', 'Pediu ' + longD(S.d) + ' às ' + S.time + '. ' + (S.data.name || 'A pessoa') + ' vai confirmar consigo.'); return; }
+        er.textContent = x.j.error === 'slot' ? 'Essa hora acabou de ficar ocupada. Escolha outra.' : x.j.error === 'full' ? 'Há demasiados pedidos por responder. Tente mais tarde.' : 'Não foi possível enviar. Tente outra vez.';
+        btn.disabled = false; btn.textContent = 'Pedir esta hora';
+        if (x.j.error === 'slot') { S.err = er.textContent; load(); }
+      }).catch(function () { er.textContent = 'Sem ligação. Tente outra vez.'; btn.disabled = false; btn.textContent = 'Pedir esta hora'; });
+  });
+  function load() {
+    if (!/^[A-Za-z0-9_-]{16,64}$/.test(t)) { msg('🔗', 'Link incompleto', 'Peça o link outra vez à pessoa que o enviou.'); document.getElementById('sub').textContent = ''; return; }
+    fetch(FN + '?t=' + encodeURIComponent(t)).then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+      .then(function (j) { S.data = j; if (S.d && !(j.slots || []).some(function (x) { return x.d === S.d; })) S.d = ''; S.time = ''; draw(); })
+      .catch(function (s) { document.getElementById('sub').textContent = ''; msg(s === 404 ? '🔒' : '📶', s === 404 ? 'Link desligado' : 'Sem ligação', s === 404 ? 'Este link já não está ativo.' : 'Não foi possível carregar. Tente outra vez daqui a pouco.'); });
+  }
+  load();
+})();
+</script>
+</body>
+</html>
