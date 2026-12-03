@@ -732,6 +732,17 @@ input[type=number]{background:transparent;border:1px solid var(--line);border-ra
 .tt-b{position:absolute;left:2px;right:2px;display:flex;flex-direction:column;gap:1px;text-align:left;overflow:hidden;padding:4px 5px;border:0;border-radius:8px;background:color-mix(in srgb,var(--c) 22%,var(--surface));border-left:4px solid var(--c);color:var(--text);font:inherit;font-size:11px;line-height:1.2;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.08)}
 @media (min-width:700px){.tt-b{font-size:12px;padding:5px 7px}.tt-b b{font-size:13px}}
 .tt-b b{font-size:11px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:break-word;hyphens:auto}.tt-b span{opacity:.85;overflow-wrap:anywhere;font-size:10.5px}
+.unote{border-top:4px solid var(--c)}.unote textarea{width:100%;min-height:80px}
+.grp{border-top:4px solid var(--c)}
+.gtask{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.gtask input{width:20px;height:20px;flex:none}.gtask.done>span{text-decoration:line-through;opacity:.6}
+.chip .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.catc{display:inline-flex;align-items:center;gap:6px;cursor:pointer}.catc input{position:absolute;opacity:0;pointer-events:none}.catc:has(input:checked){background:var(--accent);color:var(--on-accent);border-color:transparent}
+.unistats .neg .big{color:#c0392b}.unistats .pos .big{color:#2fa36b}
+.exrow.dl input[type=checkbox]{width:22px;height:22px;flex:none}
+.profl{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:0 0 8px 14px;font-size:13px}.plink{color:var(--accent);text-decoration:none;font-weight:600;word-break:break-all}
+.toast{pointer-events:none}a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center;gap:6px}.drawer>*{flex-shrink:0}.drawer label.dl{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}.drawer label.dl input{width:100%;color:var(--text);font-size:15px}
+.unirow label{min-width:0}.unirow label input,.unirow label select{color:var(--text)}
+input[type=email],input[type=tel]{background:transparent;border:1px solid var(--line);border-radius:var(--radius-s);padding:8px 10px;min-height:40px;min-width:0}
 .ucol{width:36px;height:36px;min-height:36px;border-radius:50%;border:3px solid transparent;padding:0}.ucol[aria-pressed="true"]{border-color:var(--text)}
 
 #views{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;max-width:100%}#views::-webkit-scrollbar{display:none}#views button{flex:none;white-space:nowrap}@media (max-width:480px){#views button{padding:0 10px}}
@@ -882,7 +893,7 @@ function toast(msg) { let t = $('#toast'); if (!t) { t = document.createElement(
 const ls = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 
 // ---------- store ----------
-const COLS = ['days', 'goals', 'settings', 'repeats', 'notes', 'books', 'shop', 'media', 'gigs', 'trips', 'dinners', 'files', 'subj', 'exams'];
+const COLS = ['days', 'goals', 'settings', 'repeats', 'notes', 'books', 'shop', 'media', 'gigs', 'trips', 'dinners', 'files', 'subj', 'exams', 'unotes', 'groups', 'udl', 'budget'];
 const SB_URL = 'https://wciykayydkunczegjenz.supabase.co', SB_KEY = 'sb_publishable__giiy-Dgr_E60GbfSjf8Iw_Z-33EfTG';
 const Store = {
   cache: {}, mode: 'loading', pending: new Set(), timers: {}, readOnly: false, sb: null, uid: null, email: '', q: {}, seq: 0, flushing: false, loadedOnce: false,
@@ -3379,12 +3390,22 @@ function dayDocs(d) { const l = docsOn(key(d)); return l.length ? `<div class="d
 // ---------- Faculdade: aulas, avaliações, média e ECTS, modo estudo, faltas ----------
 const UCOL = ['#e2683c', '#3c7be2', '#2fa36b', '#b04fd1', '#d1a02f', '#d14f6e', '#2fb3c0', '#7a6a58'];
 const UTYPES = ['T', 'TP', 'PL', 'OT', 'S'];
+const UTN = { T: 'Teórica', TP: 'Teórico-prática', PL: 'Prática laboratorial', OT: 'Orientação tutorial', S: 'Seminário' };
 const UKINDS = ['Frequência', 'Teste', 'Exame (época normal)', 'Exame (recurso)', 'Exame (época especial)', 'Entrega de trabalho', 'Apresentação', 'Mini-teste'];
 const uniOnSet = () => !!settings().uni;
 const subjs = () => Store.all('subj/').filter(([, v]) => live(v)).map(([p, v]) => Object.assign({ id: p.slice(5), classes: [], abs: [], study: {} }, v)).sort((a, b) => (a.name || '').localeCompare(b.name || '', 'pt'));
 const subjOf = id => subjs().find(s => s.id === id);
-const getSubj = id => Object.assign({ name: '', color: UCOL[0], ects: 6, grade: '', sem: '', absLimit: '', classes: [], abs: [], study: {} }, Store.get('subj/' + id) || {});
+const getSubj = id => Object.assign({ name: '', color: UCOL[0], ects: 6, grade: '', sem: '', absLimit: '', classes: [], abs: [], study: {}, prof: '', profEmail: '', profPhone: '', office: '' }, Store.get('subj/' + id) || {});
 const saveSubj = (id, v) => Store.set('subj/' + id, v);
+const telHref = v => String(v || '').replace(/[^\d+]/g, '');
+const mailOk = v => /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(String(v || '').trim());
+function profLine(x) {
+  if (!x.prof && !x.profEmail && !x.profPhone && !x.office) return '';
+  const bits = [];
+  if (mailOk(x.profEmail)) bits.push(`<a class="plink" href="mailto:${esc(x.profEmail.trim())}">✉️ ${esc(x.profEmail.trim())}</a>`);
+  if (telHref(x.profPhone)) bits.push(`<a class="plink" href="tel:${esc(telHref(x.profPhone))}">📞 ${esc(x.profPhone)}</a>`);
+  return `<div class="profl"><span>👤 ${x.prof ? esc(x.prof) : 'Professor'}</span>${bits.join('')}${x.office ? `<span class="status" style="margin:0">🕑 Atendimento: ${esc(x.office)}</span>` : ''}</div>`;
+}
 const exams = () => Store.all('exams/').filter(([, v]) => live(v) && v.date).map(([p, v]) => Object.assign({ id: p.slice(6) }, v)).sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
 const daysTo = k => Math.round((fromKey(k) - realToday()) / 864e5);
 const countdown = k => { const n = daysTo(k); return n < 0 ? 'Já passou' : n === 0 ? 'Hoje' : n === 1 ? 'Amanhã' : `Faltam ${n} dias`; };
@@ -3397,7 +3418,7 @@ function uniOn(d) {
   const k = key(d), wd = d.getDay(), out = [], all = subjs();
   if (inTerm(k)) all.forEach(s => s.classes.forEach((c, i) => { if (+c.wd === wd && c.start) out.push({ id: `c${s.id}${i}`, kind: 'class', rep: 'weekly', time: c.start, remind: '', gig: 'uni', title: `${c.type || 'Aula'} ${s.name}${c.end ? ' até ' + c.end : ''}${c.room ? ' · ' + c.room : ''}` }); }));
   exams().forEach(x => { if (x.date !== k) return; const s = all.find(z => z.id === x.subj); out.push({ id: 'x' + x.id, kind: 'exam', time: x.time || '', remind: '', gig: 'uni', title: `${x.kind}: ${s ? s.name : 'Faculdade'}${x.room ? ' · ' + x.room : ''}` }); });
-  return out;
+  return out.concat(uni2On(d));
 }
 const _vidaDated = vidaDated;
 vidaDated = function () { const out = _vidaDated(); if (uniOnSet()) exams().forEach(x => { const s = subjOf(x.subj); out.push({ id: 'x' + x.id, k: x.date, time: x.time || '', remind: '1440', title: `${x.kind}: ${s ? s.name : 'Faculdade'}` }); }); return out; };
@@ -3504,9 +3525,9 @@ function vUni() {
     <p class="status" style="margin:10px 0 0">Média ponderada pelos ECTS, só com cadeiras aprovadas (10 ou mais). Ponha a nota final em cada cadeira.</p></section>
 
   <section class="card"><h3>Cadeiras e faltas</h3><div class="list">${all.map(x => { const n = (x.abs || []).length, lim = +x.absLimit || 0, warn = lim && n >= lim - 1; return `<div class="subrow" style="--c:${x.color}"><button type="button" class="subname" data-act="subj-open" data-id="${x.id}"><b>${esc(x.name)}</b><span class="status" style="margin:0;display:block">${ec(x.ects)} ECTS${x.grade !== '' && x.grade != null ? ' · nota ' + String(x.grade).replace('.', ',') : ''}${x.classes.length ? ` · ${x.classes.length} ${x.classes.length === 1 ? 'aula' : 'aulas'}/semana` : ' · sem horário'}</span></button>
-      <div class="absc ${warn ? 'warn' : ''}"><button type="button" class="btn icon small" data-act="abs-minus" data-id="${x.id}" aria-label="Tirar falta">−</button><span>${n}${lim ? '/' + lim : ''}<small>faltas</small></span><button type="button" class="btn icon small" data-act="abs-plus" data-id="${x.id}" aria-label="Marcar falta">+</button></div></div>${warn ? `<p class="status abswarn">⚠️ ${n >= lim ? 'Chegou ao limite de faltas' : 'Só pode faltar mais 1 vez'} a ${esc(x.name)}.</p>` : ''}`; }).join('')}</div>
+      <div class="absc ${warn ? 'warn' : ''}"><button type="button" class="btn icon small" data-act="abs-minus" data-id="${x.id}" aria-label="Tirar falta">−</button><span>${n}${lim ? '/' + lim : ''}<small>faltas</small></span><button type="button" class="btn icon small" data-act="abs-plus" data-id="${x.id}" aria-label="Marcar falta">+</button></div></div>${profLine(x)}${warn ? `<p class="status abswarn">⚠️ ${n >= lim ? 'Chegou ao limite de faltas' : 'Só pode faltar mais 1 vez'} a ${esc(x.name)}.</p>` : ''}`; }).join('')}</div>
     <form data-form="subj-new" class="row unirow" style="margin-top:12px"><input type="text" id="subjName" placeholder="Nova cadeira" required aria-label="Nome da cadeira"><input type="number" id="subjEcts" min="0" max="60" step="0.5" value="6" aria-label="ECTS" style="max-width:80px"><button type="submit" class="btn small">Juntar</button></form>
-    <p class="status" style="margin:6px 0 0">Toque numa cadeira para pôr o horário das aulas, a cor, a nota e o limite de faltas.</p></section>
+    <p class="status" style="margin:6px 0 0">Toque numa cadeira para pôr o professor, o horário das aulas, a cor, a nota e o limite de faltas.</p></section>
 
   <section class="card"><h3>Período de aulas</h3><p class="status" style="margin:0 0 8px">As aulas só aparecem na agenda entre estas datas.</p>
     <div class="row unirow"><label>De<input type="date" data-uni-set="uniFrom" value="${s.uniFrom || ''}"></label><label>Até<input type="date" data-uni-set="uniTo" value="${s.uniTo || ''}"></label></div></section>
@@ -3517,12 +3538,18 @@ function drawerSubj() {
   const id = ui.subjId, x = Store.get('subj/' + id) ? getSubj(id) : null; if (!x) return '';
   return `<div class="scrim" data-act="close"></div><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="sjT">
   <header><h2 id="sjT">${esc(x.name)}</h2><button type="button" class="xbtn" data-act="close" aria-label="Fechar">${I.x}</button></header>
-  <label>Nome<input type="text" data-subj-f="name" value="${esc(x.name)}"></label>
+  <label class="dl">Nome<input type="text" data-subj-f="name" value="${esc(x.name)}"></label>
   <div class="row unirow"><label>ECTS<input type="number" min="0" max="60" step="0.5" data-subj-f="ects" value="${x.ects}"></label><label>Nota final<input type="number" min="0" max="20" step="0.1" data-subj-f="grade" value="${x.grade}" placeholder="0 a 20"></label><label>Limite de faltas<input type="number" min="0" max="99" data-subj-f="absLimit" value="${x.absLimit}" placeholder="—"></label></div>
-  <label>Semestre<input type="text" data-subj-f="sem" value="${esc(x.sem)}" placeholder="Ex.: 1.º ano · 1.º semestre"></label>
+  <label class="dl">Semestre<input type="text" data-subj-f="sem" value="${esc(x.sem)}" placeholder="Ex.: 1.º ano · 1.º semestre"></label>
+  <div class="list" style="gap:8px"><p style="font-weight:600;margin:0">👤 Professor</p>
+    <label class="dl">Nome do professor<input type="text" data-subj-f="prof" value="${esc(x.prof)}" placeholder="Ex.: Prof.ª Ana Costa" autocomplete="off"></label>
+    <div class="row unirow"><label>Email<input type="email" data-subj-f="profEmail" value="${esc(x.profEmail)}" placeholder="nome@universidade.pt" inputmode="email" autocomplete="off"></label><label>Telemóvel (opcional)<input type="tel" data-subj-f="profPhone" value="${esc(x.profPhone)}" placeholder="só se o deu" inputmode="tel" autocomplete="off"></label></div>
+    <label class="dl">Horário de atendimento<input type="text" data-subj-f="office" value="${esc(x.office)}" placeholder="Ex.: 4.ª feira 14h–16h · gabinete 2.15"></label>
+    ${mailOk(x.profEmail) || telHref(x.profPhone) ? `<div class="row" style="gap:8px;flex-wrap:wrap">${mailOk(x.profEmail) ? `<a class="btn small" href="mailto:${esc(x.profEmail.trim())}?subject=${encodeURIComponent(x.name)}">✉️ Escrever email</a>` : ''}${telHref(x.profPhone) ? `<a class="btn small" href="tel:${esc(telHref(x.profPhone))}">📞 Ligar</a>` : ''}</div>` : ''}
+    ${x.profEmail && !mailOk(x.profEmail) ? '<p class="status" style="margin:0;color:#c0392b">Este email parece incompleto.</p>' : ''}</div>
   <div><p style="font-weight:600;margin:0 0 6px">Cor</p><div class="chips">${UCOL.map(c => `<button type="button" class="ucol" style="background:${c}" aria-pressed="${c === x.color}" data-act="subj-col" data-c="${c}" aria-label="Cor"></button>`).join('')}</div></div>
   <div><p style="font-weight:600;margin:0 0 6px">Horário das aulas</p>${x.classes.length ? `<div class="list">${x.classes.map((c, i) => `<div class="ev cls" style="border-left-color:${x.color}"><span class="t">${esc(c.start)}</span><span style="flex:1">${WD[c.wd]} · ${esc(c.type)}${c.end ? ' até ' + esc(c.end) : ''}${c.room ? ' · ' + esc(c.room) : ''}</span><button type="button" class="xbtn" data-act="cls-del" data-i="${i}" aria-label="Apagar aula">${I.x}</button></div>`).join('')}</div>` : '<p class="empty">Ainda sem aulas.</p>'}
-    <form data-form="cls-new" class="exform" style="margin-top:8px"><div class="row unirow"><select id="clWd" aria-label="Dia da semana">${[1, 2, 3, 4, 5, 6].map(w => `<option value="${w}">${WD[w]}</option>`).join('')}</select><select id="clType" aria-label="Tipo de aula">${UTYPES.map(t => `<option>${t}</option>`).join('')}</select></div>
+    <form data-form="cls-new" class="exform" style="margin-top:8px"><div class="row unirow"><select id="clWd" aria-label="Dia da semana">${[1, 2, 3, 4, 5, 6].map(w => `<option value="${w}">${WD[w]}</option>`).join('')}</select><select id="clType" aria-label="Tipo de aula">${UTYPES.map(t => `<option value="${t}">${t} · ${UTN[t]}</option>`).join('')}</select></div>
     <div class="row unirow"><label>Início<input type="time" id="clStart" required></label><label>Fim<input type="time" id="clEnd"></label><label>Sala<input type="text" id="clRoom" placeholder="opcional"></label></div>
     <button type="submit" class="btn primary">${I.plus} Juntar aula</button><p class="status" style="margin:0">T teórica, TP teórico-prática, PL prática laboratorial, OT orientação tutorial, S seminário.</p></form></div>
   <button type="button" class="btn small" data-act="subj-del" style="align-self:flex-start">${ui.confirmDel === 'subj' + id ? 'Confirmar: apagar cadeira' : 'Apagar cadeira'}</button>
@@ -3531,14 +3558,14 @@ function drawerSubj() {
 
 function uniToggle() {
   const on = uniOnSet();
-  return `<div class="list" style="gap:6px"><p style="font-weight:600;margin:0">🎓 Faculdade</p><p class="status" style="margin:0">Horário de aulas, avaliações com avisos, média e ECTS, modo estudo e faltas. Aparece na barra de cima.</p><div class="seg" role="group" aria-label="Faculdade" style="display:inline-flex">${[[true, 'Ligada'], [false, 'Desligada']].map(([v, n]) => `<button type="button" aria-pressed="${on === v}" data-act="uni-tog" data-v="${v ? 1 : 0}">${n}</button>`).join('')}</div></div>`;
+  return `<div class="list" style="gap:6px"><p style="font-weight:600;margin:0">🎓 Faculdade</p><p class="status" style="margin:0">Horário de aulas, avaliações, média e ECTS, modo estudo, faltas, apontamentos, trabalhos de grupo, prazos e orçamento. Aparece na barra de cima.</p><div class="seg" role="group" aria-label="Faculdade" style="display:inline-flex">${[[true, 'Ligada'], [false, 'Desligada']].map(([v, n]) => `<button type="button" aria-pressed="${on === v}" data-act="uni-tog" data-v="${v ? 1 : 0}">${n}</button>`).join('')}</div></div>`;
 }
 const vidaTabs = () => VIDA;
 function viewUni() {
   const tab = ui.uniTab || 'resumo';
   return `<div class="dayhead"><div><p class="muted" style="margin:0">Aulas, avaliações e estudo</p><h1>🎓 Faculdade</h1></div></div>
-  <div class="vtabs" role="tablist" aria-label="Faculdade">${[['resumo', 'Resumo'], ['horario', 'Horário']].map(([k, n]) => `<button type="button" role="tab" aria-selected="${k === tab}" data-act="uni-tab" data-k="${k}">${n}</button>`).join('')}</div>
-  ${tab === 'horario' ? vTimetable() : vUni()}`;
+  <div class="vtabs" role="tablist" aria-label="Faculdade">${[['resumo', 'Resumo'], ['horario', 'Horário'], ['apont', 'Apontamentos'], ['grupo', 'Trabalhos de grupo'], ['prazos', 'Prazos'], ['orc', 'Orçamento']].map(([k, n]) => `<button type="button" role="tab" aria-selected="${k === tab}" data-act="uni-tab" data-k="${k}">${n}</button>`).join('')}</div>
+  ${tab === 'horario' ? vTimetable() : tab === 'apont' ? vNotesU() : tab === 'grupo' ? vGroups() : tab === 'prazos' ? vDeadlines() : tab === 'orc' ? vBudget() : vUni()}`;
 }
 function vTimetable() {
   const all = subjs(), cls = [];
@@ -3553,7 +3580,7 @@ function vTimetable() {
     ${days.map(w => `<div class="tt-col ${w === tdw ? 'now' : ''}">${cls.filter(c => +c.wd === w).map(c => { const top = (hm(c.start) - h0 * 60) / 60 * PX, ht = Math.max(34, (endOf(c) - hm(c.start)) / 60 * PX - 3); return `<button type="button" class="tt-b" data-act="subj-open" data-id="${c.sb.id}" style="top:${top}px;height:${ht}px;--c:${c.sb.color}"><b>${esc(c.sb.name)}</b><span>${esc(c.type || '')} · ${esc(c.start)}${c.end ? '–' + esc(c.end) : ''}</span>${c.room ? `<span>📍 ${esc(c.room)}</span>` : ''}</button>`; }).join('')}</div>`).join('')}
   </div>`;
   return `<section class="card ttcard"><h3>Horário semanal</h3>${cls.length ? `<div class="ttwrap">${grid}</div><p class="status" style="margin:8px 0 0">Toque numa aula para a mudar ou apagar.</p>` : '<p class="empty">Ainda não há aulas. Junte a primeira em baixo.</p>'}</section>
-  ${all.length ? `<section class="card" style="margin-top:16px"><h3>Juntar aula</h3><form data-form="tt-new" class="exform" style="margin-top:0"><div class="row unirow"><select id="ttSubj" aria-label="Cadeira">${opt}</select><select id="ttWd" aria-label="Dia da semana">${[1, 2, 3, 4, 5, 6].map(w => `<option value="${w}">${WD[w]}</option>`).join('')}</select><select id="ttType" aria-label="Tipo de aula">${UTYPES.map(t => `<option>${t}</option>`).join('')}</select></div>
+  ${all.length ? `<section class="card" style="margin-top:16px"><h3>Juntar aula</h3><form data-form="tt-new" class="exform" style="margin-top:0"><div class="row unirow"><select id="ttSubj" aria-label="Cadeira">${opt}</select><select id="ttWd" aria-label="Dia da semana">${[1, 2, 3, 4, 5, 6].map(w => `<option value="${w}">${WD[w]}</option>`).join('')}</select><select id="ttType" aria-label="Tipo de aula">${UTYPES.map(t => `<option value="${t}">${t} · ${UTN[t]}</option>`).join('')}</select></div>
     <div class="row unirow"><label>Início<input type="time" id="ttStart" required></label><label>Fim<input type="time" id="ttEnd"></label><label>Sala<input type="text" id="ttRoom" placeholder="ex.: B2.03"></label></div>
     <button type="submit" class="btn primary">${I.plus} Juntar ao horário</button></form></section>` : `<section class="card" style="margin-top:16px"><p class="empty">Primeiro junte as cadeiras no Resumo.</p><button type="button" class="btn small" data-act="uni-tab" data-k="resumo">Ir para o Resumo</button></section>`}`;
 }
@@ -3582,9 +3609,136 @@ document.addEventListener('submit', ev => {
 });
 document.addEventListener('change', ev => {
   const t = ev.target; if (!t || !t.dataset) return;
-  if (t.dataset.subjF) { const f = t.dataset.subjF, x = getSubj(ui.subjId); let v = t.value; if (f === 'ects') v = Math.max(0, +v || 0); if (f === 'grade') v = v === '' ? '' : Math.min(20, Math.max(0, +v)); if (f === 'absLimit') v = v === '' ? '' : Math.max(0, Math.round(+v)); if (f === 'name' || f === 'sem') v = String(v).trim().slice(0, 60); x[f] = v; saveSubj(ui.subjId, x); render(); return; }
+  if (t.dataset.subjF) { const f = t.dataset.subjF, x = getSubj(ui.subjId); let v = t.value; if (f === 'ects') v = Math.max(0, +v || 0); if (f === 'grade') v = v === '' ? '' : Math.min(20, Math.max(0, +v)); if (f === 'absLimit') v = v === '' ? '' : Math.max(0, Math.round(+v)); if (f === 'name' || f === 'sem' || f === 'prof' || f === 'profPhone') v = String(v).trim().slice(0, 60); if (f === 'profEmail' || f === 'office') v = String(v).trim().slice(0, 100); x[f] = v; saveSubj(ui.subjId, x); render(); return; }
   if (t.dataset.uniSet) { const v = /^\d{4}-\d{2}-\d{2}$/.test(t.value) ? t.value : ''; saveSettings({ [t.dataset.uniSet]: v }); toast('Guardado'); return; }
   if (t.dataset.exGrade) { const p = 'exams/' + t.dataset.exGrade, x = Store.get(p); if (x) Store.set(p, Object.assign({}, x, { grade: t.value === '' ? '' : Math.min(20, Math.max(0, +t.value)) })); return; }
+});
+
+// ---------- Faculdade, parte 2: apontamentos, trabalhos de grupo, prazos, orçamento ----------
+const UDL_KINDS = ['Propinas', 'Inscrição em exames', 'Bolsa', 'Matrícula', 'Renda', 'Outro'];
+const BCATS = [['renda', '🏠 Renda'], ['comida', '🍽️ Comida e cantina'], ['transp', '🚌 Transportes'], ['material', '📚 Material'], ['saidas', '🎉 Saídas'], ['outros', '🧾 Outros']];
+const eur = v => (Math.round((+v || 0) * 100) / 100).toLocaleString('pt-PT', { style: 'currency', currency: 'EUR' });
+const num = v => { const n = parseFloat(String(v || '').replace(/\s/g, '').replace(',', '.')); return isFinite(n) ? Math.round(n * 100) / 100 : 0; };
+const coll = pre => Store.all(pre + '/').filter(([, v]) => live(v)).map(([p, v]) => Object.assign({ id: p.slice(pre.length + 1) }, v));
+const unotes = () => coll('unotes').sort((a, b) => (b.at || 0) - (a.at || 0));
+const groups = () => coll('groups').sort((a, b) => (a.due || '9').localeCompare(b.due || '9'));
+const udls = () => coll('udl').sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+const monthKey = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
+const getBudget = mk => Object.assign({ income: [], items: [] }, Store.get('budget/' + mk) || {});
+const subjSel = (id, sel, extra = '') => `<select id="${id}" aria-label="Cadeira" ${extra}>${subjs().map(x => `<option value="${x.id}" ${x.id === sel ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select>`;
+const subjName = id => (subjOf(id) || {}).name || '';
+const subjCol = id => (subjOf(id) || {}).color || '#888';
+
+function uni2On(d) {
+  const k = key(d), out = [];
+  groups().forEach(g => { if (g.due === k) out.push({ id: 'g' + g.id, kind: 'exam', time: g.time || '', remind: '', gig: 'uni', title: `Entrega: ${g.title}${g.subj ? ' · ' + subjName(g.subj) : ''}` }); (g.tasks || []).forEach((t, i) => { if (t.due === k && !t.done) out.push({ id: `gt${g.id}${i}`, kind: 'exam', time: '', remind: '', gig: 'uni', title: `Trabalho: ${t.t}${t.who ? ' (' + t.who + ')' : ''}` }); }); });
+  udls().forEach(x => { if (x.date === k && !x.done) out.push({ id: 'p' + x.id, kind: 'exam', time: '', remind: '', gig: 'uni', title: `${x.kind === 'Outro' ? '' : x.kind + ': '}${x.title}${x.amount ? ' · ' + eur(x.amount) : ''}` }); });
+  return out;
+}
+const _vidaDated2 = vidaDated;
+vidaDated = function () { const out = _vidaDated2(); if (!uniOnSet()) return out; groups().forEach(g => { if (g.due) out.push({ id: 'g' + g.id, k: g.due, time: g.time || '', remind: '1440', title: `Entrega: ${g.title}` }); }); udls().forEach(x => { if (x.date && !x.done) out.push({ id: 'p' + x.id, k: x.date, time: '', remind: '', title: `${x.kind}: ${x.title}` }); }); return out; };
+const _pushRows2 = pushRows;
+pushRows = function () {
+  const out = _pushRows2(); if (!uniOnSet()) return out;
+  const now = Date.now(), lim = now + 8 * 864e5, at = (k, back, h) => { const d = fromKey(k); return new Date(d.getFullYear(), d.getMonth(), d.getDate() - back, h, 0).getTime(); };
+  const add = (id, t, title, body) => { if (t > now && t < lim) out.push({ id, at: t, title, body, url: './' }); };
+  groups().forEach(g => { if (!g.due) return; add(`ug|${g.id}|3`, at(g.due, 3, 9), '👥 ' + g.title, `A entrega é daqui a 3 dias. Está ${groupPct(g)}% feito.`); add(`ug|${g.id}|1`, at(g.due, 1, 20), '👥 ' + g.title, 'A entrega é amanhã!'); });
+  udls().forEach(x => { if (x.done || !x.date) return; add(`up|${x.id}|3`, at(x.date, 3, 9), '📌 ' + x.kind, `${x.title}: o prazo é daqui a 3 dias${x.amount ? ' · ' + eur(x.amount) : ''}.`); add(`up|${x.id}|0`, at(x.date, 0, 9), '📌 ' + x.kind, `${x.title}: o prazo é hoje!`); });
+  return out;
+};
+const groupPct = g => { const t = g.tasks || []; return t.length ? Math.round(t.filter(x => x.done).length / t.length * 100) : 0; };
+
+// ---------- 6. apontamentos por cadeira ----------
+function vNotesU() {
+  const all = subjs(); if (!all.length) return needSubj();
+  const sid = all.some(x => x.id === ui.uniSubj) ? ui.uniSubj : all[0].id, list = unotes().filter(n => n.subj === sid), photos = files().filter(f => f.subj === sid);
+  return `<div class="chips" style="margin-bottom:12px">${all.map(x => `<button type="button" class="chip" aria-pressed="${x.id === sid}" data-act="un-subj" data-id="${x.id}" style="--c:${x.color}"><i class="dot" style="background:${x.color}"></i>${esc(x.name)}</button>`).join('')}</div>
+  <div class="vgrid">
+  <section class="card"><h3>Novo apontamento</h3><form data-form="un-new" class="exform" style="margin-top:0"><input type="text" id="unTitle" placeholder="Tema da aula (ex.: Derivadas)" required><textarea id="unBody" rows="5" placeholder="Escreva aqui os apontamentos…"></textarea><button type="submit" class="btn primary">${I.plus} Guardar apontamento</button></form>
+    <div class="chips" style="margin-top:10px"><button type="button" class="btn small" data-act="un-photo">📷 Foto do quadro ou caderno</button></div><p class="status" style="margin:6px 0 0">As fotos ficam guardadas também em Documentos, na pasta Escola.</p></section>
+  ${photos.length ? `<section class="card"><h3>Fotos (${photos.length})</h3><div class="docgrid">${photos.map(f => `<button type="button" class="docc" data-act="doc-open" data-id="${f.id}">${f.thumb ? `<img src="${f.thumb}" alt="">` : '<span class="pdf">PDF</span>'}<span class="dn">${esc(f.name)}</span></button>`).join('')}</div></section>` : ''}
+  ${list.length ? list.map(n => `<section class="card unote" style="--c:${subjCol(sid)}"><div class="row" style="justify-content:space-between;min-height:0"><h3 style="margin:0">${esc(n.title)}</h3><button type="button" class="xbtn" data-act="un-del" data-id="${n.id}" aria-label="Apagar">${I.x}</button></div><p class="status" style="margin:2px 0 8px">${new Date(n.at).toLocaleDateString('pt-PT')}</p><textarea rows="${Math.min(14, Math.max(3, (n.body || '').split('\n').length + 1))}" data-un-body="${n.id}" aria-label="Apontamento">${esc(n.body || '')}</textarea></section>`).join('') : `<section class="card"><p class="empty">Ainda sem apontamentos de ${esc(subjName(sid))}.</p></section>`}
+  </div>`;
+}
+const needSubj = () => `<section class="card"><p class="empty">Primeiro junte as suas cadeiras no Resumo.</p><button type="button" class="btn small" data-act="uni-tab" data-k="resumo">Ir para o Resumo</button></section>`;
+
+// ---------- 7. trabalhos de grupo ----------
+function vGroups() {
+  const gs = groups(), all = subjs(), tk = key(realToday());
+  return `<div class="vgrid">
+  <section class="card"><h3>Novo trabalho de grupo</h3><form data-form="gr-new" class="exform" style="margin-top:0"><input type="text" id="grTitle" placeholder="Nome do trabalho (ex.: Relatório de Física)" required>
+    <div class="row unirow">${all.length ? subjSel('grSubj', ui.uniSubj) : ''}<label>Entrega<input type="date" id="grDue" min="${tk}"></label><label>Hora<input type="time" id="grTime"></label></div>
+    <input type="text" id="grMembers" placeholder="Colegas, separados por vírgulas (ex.: Ana, Rui, Marta)"><button type="submit" class="btn primary">${I.plus} Criar trabalho</button></form></section>
+  ${gs.length ? gs.map(g => { const p = groupPct(g), mem = g.members || []; return `<section class="card grp" style="--c:${subjCol(g.subj)}"><div class="row" style="justify-content:space-between;min-height:0;align-items:flex-start"><div><h3 style="margin:0">${esc(g.title)}</h3><p class="status" style="margin:2px 0 0">${g.subj ? esc(subjName(g.subj)) + ' · ' : ''}${g.due ? `entrega a ${shortD(g.due)}${g.time ? ' às ' + g.time : ''} · <b>${countdown(g.due).toLowerCase()}</b>` : 'sem data de entrega'}</p></div><button type="button" class="xbtn" data-act="gr-del" data-id="${g.id}" aria-label="Apagar trabalho">${ui.confirmDel === 'gr' + g.id ? '✓?' : I.x}</button></div>
+    <div class="prog" style="margin:10px 0 4px"><i style="width:${p}%;background:var(--c)"></i></div><p class="status" style="margin:0 0 8px">${p}% feito${mem.length ? ' · 👥 ' + esc(mem.join(', ')) : ''}</p>
+    <div class="list">${(g.tasks || []).map((t, i) => `<label class="gtask ${t.done ? 'done' : ''}"><input type="checkbox" data-gt-done="${g.id}" data-i="${i}" ${t.done ? 'checked' : ''}><span style="flex:1;min-width:0">${esc(t.t)}${t.who || t.due ? `<span class="status" style="display:block;margin:0">${t.who ? '👤 ' + esc(t.who) : ''}${t.who && t.due ? ' · ' : ''}${t.due ? 'até ' + shortD(t.due) : ''}</span>` : ''}</span><button type="button" class="xbtn" data-act="gt-del" data-id="${g.id}" data-i="${i}" aria-label="Apagar tarefa">${I.x}</button></label>`).join('')}</div>
+    <form data-form="gt-new" data-id="${g.id}" class="exform"><input type="text" name="t" placeholder="Nova tarefa (ex.: Introdução)" required><div class="row unirow"><select name="who" aria-label="Quem faz"><option value="">Quem faz?</option>${['Eu'].concat(mem).map(m => `<option>${esc(m)}</option>`).join('')}</select><label>Até<input type="date" name="due" min="${tk}"></label><button type="submit" class="btn small">Juntar</button></div></form></section>`; }).join('') : '<section class="card"><p class="empty">Sem trabalhos de grupo.</p></section>'}
+  </div>`;
+}
+
+// ---------- 8. prazos da faculdade ----------
+function vDeadlines() {
+  const tk = key(realToday()), list = udls(), open = list.filter(x => !x.done), done = list.filter(x => x.done).slice(-8).reverse(), owe = open.reduce((n, x) => n + (+x.amount || 0), 0);
+  return `<div class="vgrid">
+  <section class="card"><h3>Novo prazo</h3><form data-form="dl-new" class="exform" style="margin-top:0"><div class="row unirow"><select id="dlKind" aria-label="Tipo">${UDL_KINDS.map(k => `<option>${k}</option>`).join('')}</select><input type="text" id="dlTitle" placeholder="Descrição (ex.: 3.ª prestação)"></div>
+    <div class="row unirow"><label>Até ao dia<input type="date" id="dlDate" required min="${tk}"></label><label>Valor (€)<input type="text" inputmode="decimal" id="dlAmount" placeholder="opcional"></label><label>Repetir<select id="dlRep"><option value="0">Uma vez</option>${[2, 3, 4, 5, 6, 7, 8, 9, 10, 12].map(n => `<option value="${n}">${n} meses seguidos</option>`).join('')}</select></label></div>
+    <button type="submit" class="btn primary">${I.plus} Guardar prazo</button><p class="status" style="margin:0">O telemóvel avisa 3 dias antes e no próprio dia. Para propinas em prestações, escolha "Repetir".</p></form></section>
+  <section class="card"><h3>Por tratar${owe ? ` · ${eur(owe)}` : ''}</h3>${open.length ? `<div class="list">${open.map(x => { const n = daysTo(x.date); return `<label class="exrow dl" style="--c:${n < 0 ? '#c0392b' : '#3c7be2'}"><input type="checkbox" data-dl-done="${x.id}"><span class="cd ${n < 0 ? 'hot' : n <= 3 ? 'hot' : n <= 10 ? 'warm' : ''}">${n < 0 ? 'Atrasado' : n === 0 ? 'Hoje' : n === 1 ? 'Amanhã' : n + ' dias'}</span><span style="flex:1;min-width:0"><b>${esc(x.kind)}</b>${x.title ? ' · ' + esc(x.title) : ''}<span class="status" style="display:block;margin:0">${shortD(x.date)}${x.amount ? ' · ' + eur(x.amount) : ''}</span></span><button type="button" class="xbtn" data-act="dl-del" data-id="${x.id}" aria-label="Apagar">${I.x}</button></label>`; }).join('')}</div><p class="status" style="margin:8px 0 0">Marque o quadrado quando estiver tratado.</p>` : '<p class="empty">Nada por tratar. 👌</p>'}</section>
+  ${done.length ? `<section class="card"><h3>Tratados</h3><div class="list">${done.map(x => `<label class="exrow" style="--c:#2fa36b;opacity:.75"><input type="checkbox" data-dl-done="${x.id}" checked><span style="flex:1">${esc(x.kind)}${x.title ? ' · ' + esc(x.title) : ''} <span class="status">${shortD(x.date)}${x.amount ? ' · ' + eur(x.amount) : ''}</span></span></label>`).join('')}</div></section>` : ''}
+  </div>`;
+}
+
+// ---------- 9. orçamento do mês ----------
+function vBudget() {
+  const today = realToday(), mk = ui.budMonth || monthKey(today), [yy, mm] = mk.split('-').map(Number), b = getBudget(mk);
+  const inc = b.income.reduce((n, x) => n + (+x.v || 0), 0), out = b.items.reduce((n, x) => n + (+x.v || 0), 0), left = inc - out;
+  const isNow = mk === monthKey(today), dim = new Date(yy, mm, 0).getDate(), daysLeft = isNow ? dim - today.getDate() + 1 : 0;
+  const byCat = BCATS.map(([k, n]) => [k, n, b.items.filter(x => x.cat === k).reduce((s, x) => s + (+x.v || 0), 0)]).filter(x => x[2]);
+  const maxC = Math.max(1, ...byCat.map(x => x[2])), prevMk = monthKey(new Date(yy, mm - 2, 1)), nextMk = monthKey(new Date(yy, mm, 1)), prev = getBudget(prevMk), canCopy = !b.income.length && !b.items.length && (prev.income.length || prev.items.some(x => x.fixed));
+  return `<div class="row budnav" style="justify-content:space-between;margin-bottom:12px"><button type="button" class="btn icon" data-act="bud-m" data-k="${prevMk}" aria-label="Mês anterior">‹</button><b style="font-size:18px">${MONTHS[mm - 1].replace(/^./, c => c.toUpperCase())} ${yy}</b><button type="button" class="btn icon" data-act="bud-m" data-k="${nextMk}" aria-label="Mês seguinte">›</button></div>
+  <div class="vgrid">
+  <section class="card"><div class="unistats"><div><span class="big" style="font-size:20px">${eur(inc)}</span><span class="status">entrou</span></div><div><span class="big" style="font-size:20px">${eur(out)}</span><span class="status">gastou</span></div><div class="${left < 0 ? 'neg' : 'pos'}"><span class="big" style="font-size:20px">${eur(left)}</span><span class="status">sobra</span></div></div>
+    ${inc ? `<div class="prog" style="margin-top:12px"><i style="width:${Math.min(100, out / inc * 100).toFixed(1)}%;${out > inc ? 'background:#c0392b' : ''}"></i></div>` : ''}
+    ${isNow && inc && daysLeft > 0 ? `<p class="status" style="margin:10px 0 0">${left > 0 ? `Pode gastar cerca de <b>${eur(left / daysLeft)}</b> por dia até ao fim do mês (${daysLeft} ${daysLeft === 1 ? 'dia' : 'dias'}).` : '⚠️ Já gastou mais do que entrou este mês.'}</p>` : ''}
+    ${canCopy ? `<button type="button" class="btn small" data-act="bud-copy" style="margin-top:10px">Copiar entradas e despesas fixas de ${MONTHS[(mm + 10) % 12]}</button>` : ''}</section>
+  <section class="card"><h3>Gastei</h3><form data-form="bud-item" class="exform" style="margin-top:0"><div class="row unirow"><input type="text" inputmode="decimal" id="biV" placeholder="Valor €" required style="max-width:110px"><input type="text" id="biT" placeholder="Em quê? (ex.: almoço cantina)"></div>
+    <div class="chips">${BCATS.map(([k, n], i) => `<label class="chip catc"><input type="radio" name="bcat" value="${k}" ${i === (ui.budCat || 1) ? 'checked' : ''}>${n}</label>`).join('')}</div>
+    <label class="row" style="min-height:0;gap:8px;font-size:14px"><input type="checkbox" id="biFixed"> Despesa fixa todos os meses</label><button type="submit" class="btn primary">${I.plus} Juntar gasto</button></form>
+    ${byCat.length ? `<div class="list" style="margin-top:12px">${byCat.map(([k, n, v]) => `<div class="sbar"><span>${n}</span><div class="prog"><i style="width:${(v / maxC * 100).toFixed(1)}%"></i></div><span class="status" style="margin:0">${eur(v)}</span></div>`).join('')}</div>` : ''}</section>
+  <section class="card"><h3>Entrou</h3><form data-form="bud-inc" class="row unirow" style="margin-bottom:10px"><input type="text" inputmode="decimal" id="bnV" placeholder="Valor €" required style="max-width:110px"><input type="text" id="bnT" placeholder="Mesada, bolsa, part-time…"><button type="submit" class="btn small">Juntar</button></form>
+    ${b.income.length ? `<div class="list">${b.income.map((x, i) => `<div class="exrow" style="--c:#2fa36b"><span style="flex:1">${esc(x.t || 'Entrada')}</span><b>${eur(x.v)}</b><button type="button" class="xbtn" data-act="bud-del" data-w="income" data-i="${i}" aria-label="Apagar">${I.x}</button></div>`).join('')}</div>` : '<p class="empty">Junte o que entra este mês.</p>'}</section>
+  ${b.items.length ? `<section class="card"><h3>Movimentos</h3><div class="list">${b.items.slice().reverse().map(x => `<div class="exrow" style="--c:#e2683c"><span style="flex:1;min-width:0">${esc(x.t || (BCATS.find(c => c[0] === x.cat) || ['', 'Gasto'])[1])}<span class="status" style="display:block;margin:0">${(BCATS.find(c => c[0] === x.cat) || ['', ''])[1]}${x.date ? ' · ' + shortD(x.date) : ''}${x.fixed ? ' · fixa' : ''}</span></span><b>${eur(x.v)}</b><button type="button" class="xbtn" data-act="bud-del" data-w="items" data-id="${x.id}" aria-label="Apagar">${I.x}</button></div>`).join('')}</div></section>` : ''}
+  </div>`;
+}
+
+document.addEventListener('click', ev => {
+  const t = ev.target.closest('[data-act]'); if (!t) return; const a = t.dataset.act;
+  if (a === 'un-subj') { ui.uniSubj = t.dataset.id; render(); return; }
+  if (a === 'un-del') { Store.set('unotes/' + t.dataset.id, { deleted: true, at: Date.now() }); render(); toast('Apontamento apagado.'); return; }
+  if (a === 'un-photo') { const sid = ui.uniSubj && subjOf(ui.uniSubj) ? ui.uniSubj : (subjs()[0] || {}).id; if (!sid) return; pickFile('image/*', true, async f => { toast('A guardar…'); try { const id = await docUpload(f, { folder: 'Escola', name: `${subjName(sid)} ${new Date().toLocaleDateString('pt-PT')}`, day: key(realToday()) }); const p = 'files/' + id; Store.set(p, Object.assign({}, Store.get(p), { subj: sid })); toast('Foto guardada.'); render(); } catch (e) { toast(e.message || 'Não foi possível guardar.'); } }); return; }
+  if (a === 'gr-del') { const id = t.dataset.id; if (ui.confirmDel === 'gr' + id) { Store.set('groups/' + id, { deleted: true, at: Date.now() }); ui.confirmDel = null; toast('Trabalho apagado.'); } else { ui.confirmDel = 'gr' + id; toast('Toque outra vez para apagar.'); } render(); return; }
+  if (a === 'gt-del') { const p = 'groups/' + t.dataset.id, g = Store.get(p); if (!g) return; Store.set(p, Object.assign({}, g, { tasks: (g.tasks || []).filter((_, i) => i !== +t.dataset.i) })); render(); return; }
+  if (a === 'dl-del') { ev.preventDefault(); Store.set('udl/' + t.dataset.id, { deleted: true, at: Date.now() }); render(); return; }
+  if (a === 'bud-m') { ui.budMonth = t.dataset.k; render(); return; }
+  if (a === 'bud-copy') { const mk = ui.budMonth || monthKey(realToday()), [y, m] = mk.split('-').map(Number), prev = getBudget(monthKey(new Date(y, m - 2, 1))); Store.set('budget/' + mk, { income: prev.income.map(x => Object.assign({}, x)), items: prev.items.filter(x => x.fixed).map(x => Object.assign({}, x, { id: uid(), date: mk + '-01' })) }); render(); toast('Copiado do mês anterior.'); return; }
+  if (a === 'bud-del') { const mk = ui.budMonth || monthKey(realToday()), b = getBudget(mk); if (t.dataset.w === 'income') b.income = b.income.filter((_, i) => i !== +t.dataset.i); else b.items = b.items.filter(x => x.id !== t.dataset.id); Store.set('budget/' + mk, b); render(); return; }
+});
+document.addEventListener('submit', ev => {
+  const f = ev.target, kind = f.dataset && f.dataset.form; if (!kind) return;
+  if (kind === 'un-new') { const sid = ui.uniSubj && subjOf(ui.uniSubj) ? ui.uniSubj : (subjs()[0] || {}).id, title = $('#unTitle').value.trim(); if (!sid || !title) return; Store.set('unotes/' + uid(), { subj: sid, title: title.slice(0, 80), body: $('#unBody').value.slice(0, 20000), at: Date.now() }); render(); toast('Apontamento guardado.'); return; }
+  if (kind === 'gr-new') { const title = $('#grTitle').value.trim(); if (!title) return; const sid = ($('#grSubj') || {}).value || ''; if (sid) ui.uniSubj = sid; Store.set('groups/' + uid(), { title: title.slice(0, 80), subj: sid, due: $('#grDue').value || '', time: $('#grTime').value || '', members: $('#grMembers').value.split(',').map(x => x.trim()).filter(Boolean).slice(0, 12), tasks: [] }); render(); toast('Trabalho criado. Agora divida as tarefas.'); return; }
+  if (kind === 'gt-new') { const p = 'groups/' + f.dataset.id, g = Store.get(p); if (!g) return; const tt = f.elements.t.value.trim(); if (!tt) return; Store.set(p, Object.assign({}, g, { tasks: (g.tasks || []).concat([{ t: tt.slice(0, 100), who: f.elements.who.value, due: f.elements.due.value || '', done: false }]) })); render(); return; }
+  if (kind === 'dl-new') { const date = $('#dlDate').value; if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { toast('Escolha o dia.'); return; } const n = +$('#dlRep').value || 0, kd = $('#dlKind').value, base = $('#dlTitle').value.trim().slice(0, 80), amt = num($('#dlAmount').value), d0 = fromKey(date); for (let i = 0; i < Math.max(1, n); i++) { const d = new Date(d0.getFullYear(), d0.getMonth() + i, Math.min(d0.getDate(), new Date(d0.getFullYear(), d0.getMonth() + i + 1, 0).getDate())); Store.set('udl/' + uid(), { kind: kd, title: n > 1 ? `${base ? base + ' · ' : ''}${i + 1}.ª de ${n}` : base, date: key(d), amount: amt || '', done: false }); } render(); toast(n > 1 ? `${n} prazos guardados, um por mês.` : 'Prazo guardado.'); return; }
+  if (kind === 'bud-item') { const v = num($('#biV').value); if (!v) { toast('Escreva o valor.'); return; } const mk = ui.budMonth || monthKey(realToday()), b = getBudget(mk), cat = (f.querySelector('input[name=bcat]:checked') || {}).value || 'outros'; ui.budCat = BCATS.findIndex(c => c[0] === cat); const today = realToday(), dk = mk === monthKey(today) ? key(today) : mk + '-01'; b.items.push({ id: uid(), v, t: $('#biT').value.trim().slice(0, 60), cat, date: dk, fixed: $('#biFixed').checked }); Store.set('budget/' + mk, b); render(); toast(`${eur(v)} juntos.`); return; }
+  if (kind === 'bud-inc') { const v = num($('#bnV').value); if (!v) { toast('Escreva o valor.'); return; } const mk = ui.budMonth || monthKey(realToday()), b = getBudget(mk); b.income.push({ v, t: $('#bnT').value.trim().slice(0, 60) }); Store.set('budget/' + mk, b); render(); return; }
+});
+document.addEventListener('change', ev => {
+  const t = ev.target; if (!t || !t.dataset) return;
+  if (t.dataset.gtDone) { const p = 'groups/' + t.dataset.gtDone, g = Store.get(p); if (!g) return; const tasks = (g.tasks || []).map((x, i) => i === +t.dataset.i ? Object.assign({}, x, { done: t.checked }) : x); Store.set(p, Object.assign({}, g, { tasks })); if (t.checked && tasks.every(x => x.done)) { toast('Trabalho todo feito! 🎉'); try { celebrate(); } catch (e) {} } render(); return; }
+  if (t.dataset.dlDone) { const p = 'udl/' + t.dataset.dlDone, x = Store.get(p); if (x) { Store.set(p, Object.assign({}, x, { done: t.checked })); if (t.checked) toast('Tratado. ✔️'); render(); } return; }
+});
+document.addEventListener('input', ev => {
+  const t = ev.target; if (!t || !t.dataset || !t.dataset.unBody) return; const p = 'unotes/' + t.dataset.unBody, n = Store.get(p); if (n) Store.set(p, Object.assign({}, n, { body: t.value.slice(0, 20000) }), 600);
 });
 
 let installEv = null;
