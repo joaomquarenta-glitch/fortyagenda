@@ -1,5 +1,5 @@
 // FortyAgenda service worker: opens offline, updates itself when online
-const V = 'fa-v3';
+const V = 'fa-v4';
 const CORE = ['./', 'index.html', 'supabase.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 const IMGS = ["img/calmo.jpg", "img/dinamico.jpg", "img/futurista.jpg", "img/minimal.jpg", "img/natureza.jpg", "img/papel.jpg", "vig/agua.jpg", "vig/calmo.jpg", "vig/cinema.jpg", "vig/compras.jpg", "vig/concertos.jpg", "vig/dinamico.jpg", "vig/dourado.jpg", "vig/exercicio.jpg", "vig/futurista.jpg", "vig/jantares.jpg", "vig/livros.jpg", "vig/minimal.jpg", "vig/natureza.jpg", "vig/papel.jpg", "vig/prateado.jpg", "vig/series.jpg", "vig/viagens.jpg", "vig/vibrante.jpg"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });

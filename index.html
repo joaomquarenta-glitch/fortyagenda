@@ -697,6 +697,11 @@ input[type=number]{background:transparent;border:1px solid var(--line);border-ra
 .scanbtn{margin:-6px 0 14px}
 .daydocs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 .daydocs .chip{display:inline-flex;gap:6px;align-items:center}
+
+.evform .evwhen{display:flex;gap:8px;flex-wrap:wrap}
+.evform .evwhen label{flex:1 1 140px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.evform .evwhen input{width:100%}
+.evform .evadd{justify-content:center;min-height:48px}
 </style>
 
 <div id="scene" aria-hidden="true"><div class="ly"></div><div class="ly"></div></div>
@@ -1138,8 +1143,8 @@ function parseQuick(s) {
   return { type: 'task', text: s };
 }
 function quickBar() {
-  return `<form class="quick" data-form="quick"><label for="quickIn" class="sr">Escrita rápida</label>${I.plus}<input id="quickIn" type="text" autocomplete="off" enterkeyhint="done" placeholder="Escreva e carregue Enter: 10h dentista, comprar pão…"></form>
-  <p class="status quick-help">Com hora fica compromisso, sem hora fica tarefa. Comece por “nota:” para escrever no diário ou por “!” para uma prioridade.</p>
+  return `<form class="quick" data-form="quick"><label for="quickIn" class="sr">Escrita rápida</label>${I.plus}<input id="quickIn" type="text" autocomplete="off" enterkeyhint="done" placeholder="Ex.: dentista dia 5 de dezembro às 10h"></form>
+  <p class="status quick-help">Com dia ou hora fica compromisso (no dia certo), sem nada fica tarefa de hoje. Comece por “nota:” para escrever no diário ou por “!” para uma prioridade.</p>
   <button type="button" class="btn small scanbtn" data-act="scan">📷 Ler uma folha ou papel</button>`;
 }
 function weekStrip(d) {
@@ -1341,8 +1346,10 @@ function viewDay() {
           ${evRow(e)}`).join('') : '<p class="empty">Sem compromissos. Adicione abaixo.</p>'}
         </div>
         <form class="evform" data-form="ev">
-          <div class="row"><input type="time" id="evTime" aria-label="Hora (opcional)"><input type="text" id="evTitle" aria-label="Compromisso" placeholder="Novo compromisso" required><button type="submit" class="btn icon" aria-label="Adicionar compromisso">${I.plus}</button></div>
+          <input type="text" id="evTitle" aria-label="Compromisso" placeholder="Novo compromisso (ex.: almoço com a Ana)" required>
+          <div class="evwhen"><label>Dia<input type="date" id="evDate" value="${k}" min="${key(START)}"></label><label>Hora<input type="time" id="evTime"></label></div>
           <div class="opts"><select id="evRep" aria-label="Repetir">${[['', 'Não se repete']].concat(Object.entries(REP)).map(([v, n]) => `<option value="${v}">${n}</option>`).join('')}</select><select id="evRem" aria-label="Aviso">${REMIND.map(([v, n]) => `<option value="${v}">${n}</option>`).join('')}</select></div>
+          <button type="submit" class="btn primary evadd">${I.plus} Adicionar compromisso</button>
         </form>
         <button type="button" class="linkbtn" data-act="datas">Aniversários e repetições</button>
       </section>
@@ -2482,15 +2489,22 @@ document.addEventListener('submit', ev => {
   const f = ev.target, kind = f.dataset.form, k = key(ui.date);
   if (kind === 'ev') {
     const title = $('#evTitle').value.trim(); if (!title) return;
-    const time = $('#evTime').value, freq = $('#evRep').value, remind = $('#evRem').value;
-    if (freq) { Store.set('repeats/' + uid(), { title, time, freq, start: k, kind: 'event', remind }); toast(`${REP[freq]}, a partir de ${longDate(ui.date)}`); }
-    else { const day = getDay(k); day.events.push({ id: uid(), time, title, remind }); saveDay(k, day); }
+    const time = $('#evTime').value, freq = $('#evRep').value, remind = $('#evRem').value, dv = ($('#evDate') || {}).value || '', ek = /^\d{4}-\d{2}-\d{2}$/.test(dv) && fromKey(dv) >= START ? dv : k;
+    if (freq) { Store.set('repeats/' + uid(), { title, time, freq, start: ek, kind: 'event', remind }); toast(`${REP[freq]}, a partir de ${longDate(fromKey(ek))}`); }
+    else { const day = getDay(ek); day.events.push({ id: uid(), time, title, remind }); saveDay(ek, day); toast(ek === k ? `Compromisso adicionado${time ? ' às ' + time : ''}` : `Marcado para ${longDate(fromKey(ek))}${time ? ' às ' + time : ''}`); }
     if (remind && time) askNotify();
     render(); $('#evTitle')?.focus();
   }
   else if (kind === 'quick') {
     const v = $('#quickIn').value.trim(); if (!v) return;
-    const q = parseQuick(v), day = getDay(k); let msg; const bn = q.type === 'task' && bdayName(q.text);
+    const q = parseQuick(v); let msg; const bn = q.type === 'task' && bdayName(q.text);
+    const pl = (q.type === 'task' || q.type === 'event') && !bn ? parseLine(v, clampStart(realToday())) : null;
+    if (pl && pl.date && fromKey(pl.date) >= START) {
+      const dk = pl.date, dd = getDay(dk), title = pl.title || q.text, tm = pl.time || (q.type === 'event' ? q.time : '');
+      dd.events.push({ id: uid(), time: tm, title, remind: tm ? '60' : '' }); saveDay(dk, dd); $('#quickIn').value = '';
+      render(); toast(`Marcado: ${title}, ${longDate(fromKey(dk))}${tm ? ' às ' + tm : ''}`); $('#quickIn')?.focus(); return;
+    }
+    const day = getDay(k);
     if (bn) { $('#quickIn').value = ''; toast(addBirthday(k, bn)); render(); $('#quickIn')?.focus(); return; }
     if (q.type === 'note') { day.note = (day.note ? day.note.replace(/\s*$/, '') + '\n' : '') + q.text; msg = 'Escrito no diário'; }
     else if (q.type === 'prio') { const i = day.priorities.findIndex(p => !p.t); if (i < 0) { day.tasks.push({ id: uid(), t: q.text, done: false }); msg = 'As 3 prioridades já estão cheias: ficou como tarefa'; } else { day.priorities[i] = { t: q.text, done: false }; msg = 'Prioridade adicionada'; } }
