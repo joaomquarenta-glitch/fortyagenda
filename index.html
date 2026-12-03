@@ -676,6 +676,27 @@ input[type=number]{background:transparent;border:1px solid var(--line);border-ra
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
 .confetti i{position:absolute;top:62%;border-radius:2px;animation:cf 2.2s cubic-bezier(.15,.7,.3,1) forwards}
 @keyframes cf{0%{transform:translate(0,0) rotate(0);opacity:1}70%{opacity:1}100%{transform:translate(var(--dx),calc(var(--dy) + 90vh)) rotate(var(--r));opacity:0}}
+
+.scanbox{gap:12px}
+.scanimg{width:100%;max-height:42vh;object-fit:contain;border-radius:var(--radius);background:color-mix(in srgb,var(--text) 6%,var(--surface));border:1px solid var(--line)}
+.scanrows{gap:8px}
+.scanrow{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);opacity:.7}
+.scanrow.on{opacity:1;border-color:color-mix(in srgb,var(--accent) 55%,var(--line));background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
+.scanrow>input[type=checkbox]{width:22px;height:22px;margin-top:10px;flex:none}
+.scanrow .sr-f{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.scanrow .row{gap:6px;min-height:0;flex-wrap:wrap}.scanrow .row input{flex:1;min-width:120px}
+.scantext summary{cursor:pointer;font-weight:600;padding:6px 0}.scantext textarea{width:100%}
+.prog .indet{width:35%!important;animation:indet 1.2s ease-in-out infinite}
+@keyframes indet{0%{margin-left:-35%}100%{margin-left:100%}}
+.docgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.docc{display:flex;flex-direction:column;gap:4px;text-align:left;padding:8px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--text);font:inherit;cursor:pointer;box-shadow:var(--shadow);min-width:0}
+.docc img,.docc .pdf{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:calc(var(--radius) - 4px);background:color-mix(in srgb,var(--text) 6%,var(--surface))}
+.docc .pdf{display:grid;place-items:center;font-weight:800;font-size:22px;color:var(--accent)}
+.docc .dn{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.docc .status{font-size:12px;margin:0}
+.scanbtn{margin:-6px 0 14px}
+.daydocs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.daydocs .chip{display:inline-flex;gap:6px;align-items:center}
 </style>
 
 <div id="scene" aria-hidden="true"><div class="ly"></div><div class="ly"></div></div>
@@ -822,7 +843,7 @@ function toast(msg) { let t = $('#toast'); if (!t) { t = document.createElement(
 const ls = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 
 // ---------- store ----------
-const COLS = ['days', 'goals', 'settings', 'repeats', 'notes', 'books', 'shop', 'media', 'gigs', 'trips', 'dinners'];
+const COLS = ['days', 'goals', 'settings', 'repeats', 'notes', 'books', 'shop', 'media', 'gigs', 'trips', 'dinners', 'files'];
 const SB_URL = 'https://wciykayydkunczegjenz.supabase.co', SB_KEY = 'sb_publishable__giiy-Dgr_E60GbfSjf8Iw_Z-33EfTG';
 const Store = {
   cache: {}, mode: 'loading', pending: new Set(), timers: {}, readOnly: false, sb: null, uid: null, email: '', q: {}, seq: 0, flushing: false, loadedOnce: false,
@@ -961,6 +982,8 @@ const Auth = {
     if (/invalid login|invalid_credentials/i.test(m)) return 'Email ou palavra-passe errados.';
     if (/not confirmed/i.test(m)) return 'Confirme primeiro o email: abra o link que lhe enviámos.';
     if (/already registered|already exists/i.test(m)) return 'Já existe uma conta com este email. Escolha Entrar.';
+    if (/signup_disabled|Signups not allowed/i.test(m)) return 'Para já não é possível criar contas novas. Fale com quem lhe deu a app.';
+    if (/FA_FULL|saving new user/i.test(m)) return 'Esta agenda já tem 5 pessoas, o máximo. Fale com quem lhe deu a app.';
     if (/rate limit|too many/i.test(m)) return 'Muitas tentativas seguidas. Espere um pouco e tente de novo.';
     if (/password/i.test(m) && /6|short|weak/i.test(m)) return 'A palavra-passe precisa de pelo menos 6 caracteres.';
     if (/fetch|network|Failed/i.test(m)) return 'Sem ligação à internet. Tente de novo.';
@@ -1116,7 +1139,8 @@ function parseQuick(s) {
 }
 function quickBar() {
   return `<form class="quick" data-form="quick"><label for="quickIn" class="sr">Escrita rápida</label>${I.plus}<input id="quickIn" type="text" autocomplete="off" enterkeyhint="done" placeholder="Escreva e carregue Enter: 10h dentista, comprar pão…"></form>
-  <p class="status quick-help">Com hora fica compromisso, sem hora fica tarefa. Comece por “nota:” para escrever no diário ou por “!” para uma prioridade.</p>`;
+  <p class="status quick-help">Com hora fica compromisso, sem hora fica tarefa. Comece por “nota:” para escrever no diário ou por “!” para uma prioridade.</p>
+  <button type="button" class="btn small scanbtn" data-act="scan">📷 Ler uma folha ou papel</button>`;
 }
 function weekStrip(d) {
   const m = monday(d), today = realToday();
@@ -1286,7 +1310,7 @@ function viewDay() {
     </div>
     <div class="chips">${hol ? `<span class="pill acc">${esc(hol)}</span>` : ''}${sp ? `<span class="pill">${esc(sp)}</span>` : ''}${sameDay(d, START) ? '<span class="pill">Primeiro dia da agenda</span>' : ''}</div>
   </div>
-  ${ritualBanner(d)}${weekStrip(d)}${quickBar()}
+  ${ritualBanner(d)}${weekStrip(d)}${quickBar()}${dayDocs(d)}
   <div class="grid-day">
     <div class="col">
       <section class="card">
@@ -1520,7 +1544,7 @@ function drawerStyle() {
 }
 
 // ---------- vida: água, exercício, leitura, compras, séries e filmes ----------
-const VIDA = [['agua', 'Água'], ['exercicio', 'Exercício'], ['leitura', 'Leitura'], ['compras', 'Compras'], ['ecra', 'Séries e filmes'], ['concertos', 'Concertos'], ['viagens', 'Viagens'], ['jantares', 'Jantares']];
+const VIDA = [['agua', 'Água'], ['exercicio', 'Exercício'], ['leitura', 'Leitura'], ['compras', 'Compras'], ['ecra', 'Séries e filmes'], ['concertos', 'Concertos'], ['viagens', 'Viagens'], ['jantares', 'Jantares'], ['docs', 'Documentos']];
 ui.vida = (() => { try { const v = sessionStorage.getItem('fa:vida'); return VIDA.some(x => x[0] === v) ? v : 'agua'; } catch (e) { return 'agua'; } })();
 ui.book = null;
 const nowHM = () => { const n = new Date(); return pad(n.getHours()) + ':' + pad(n.getMinutes()); };
@@ -2128,10 +2152,10 @@ function vidaHero(sub) {
 }
 function viewVida() {
   const sub = ui.vida, n = (VIDA.find(x => x[0] === sub) || VIDA[0])[1];
-  const sub2 = { agua: 'Quanto já bebeu hoje', exercicio: 'Ginásio, caminhadas, corridas e Hyrox', leitura: 'Os livros da sua estante', compras: 'Para o supermercado', ecra: 'O que estamos a ver', concertos: 'Música ao vivo', viagens: 'Para onde vamos', jantares: 'Restaurantes e jantares' }[sub];
+  const sub2 = { agua: 'Quanto já bebeu hoje', exercicio: 'Ginásio, caminhadas, corridas e Hyrox', leitura: 'Os livros da sua estante', compras: 'Para o supermercado', ecra: 'O que estamos a ver', concertos: 'Música ao vivo', viagens: 'Para onde vamos', jantares: 'Restaurantes e jantares', docs: 'Faturas, receitas e papéis importantes' }[sub];
   return `<div class="dayhead"><div><p class="muted" style="margin:0">${esc(sub2)}</p><h1>${esc(n)}</h1></div></div>
   <div class="vtabs" role="tablist" aria-label="Secções">${VIDA.map(([kk, nn]) => `<button type="button" role="tab" aria-selected="${kk === sub}" data-act="vida" data-k="${kk}">${nn}</button>`).join('')}</div>
-  ${vidaHero(sub)}${sub === 'agua' ? vAgua() : sub === 'exercicio' ? vEx() : sub === 'leitura' ? vRead() : sub === 'compras' ? vShop() : sub === 'concertos' ? vGigs() : sub === 'viagens' ? vPlan('trips') : sub === 'jantares' ? vPlan('dinners') : vScreen()}`;
+  ${vidaHero(sub)}${sub === 'agua' ? vAgua() : sub === 'exercicio' ? vEx() : sub === 'leitura' ? vRead() : sub === 'compras' ? vShop() : sub === 'concertos' ? vGigs() : sub === 'viagens' ? vPlan('trips') : sub === 'jantares' ? vPlan('dinners') : sub === 'docs' ? vDocs() : vScreen()}`;
 }
 
 document.addEventListener('change', ev => {
@@ -2164,7 +2188,7 @@ function render() {
   const sig = ui.view + '|' + (ui.view === 'vida' ? ui.vida + (ui.book || '') : ui.view === 'dia' ? key(ui.date) : ui.view === 'semana' ? key(monday(ui.date)) : ui.view === 'mes' ? ui.date.getFullYear() + '-' + ui.date.getMonth() : ui.date.getFullYear());
   if (sig !== render.sig) { main.classList.remove('enter'); void main.offsetWidth; main.classList.add('enter'); render.sig = sig; clearTimeout(render.t); render.t = setTimeout(() => main.classList.remove('enter'), 900); }
   main.innerHTML = ui.view === 'vida' ? viewVida() : ui.view === 'notas' ? viewNotes() : ui.view === 'semana' ? viewWeek() : ui.view === 'mes' ? viewMonth() : ui.view === 'ano' ? viewYear() : viewDay();
-  $('#layer').innerHTML = ui.drawer === 'ai' ? drawerAi() : ui.drawer === 'style' ? drawerStyle() : ui.drawer === 'search' ? drawerSearch() : ui.drawer === 'datas' ? drawerDatas() : ui.drawer === 'trip' ? drawerTrip() : ui.drawer === 'morning' ? drawerMorning() : ui.drawer === 'evening' ? drawerEvening() : '';
+  $('#layer').innerHTML = ui.drawer === 'ai' ? drawerAi() : ui.drawer === 'style' ? drawerStyle() : ui.drawer === 'search' ? drawerSearch() : ui.drawer === 'datas' ? drawerDatas() : ui.drawer === 'trip' ? drawerTrip() : ui.drawer === 'morning' ? drawerMorning() : ui.drawer === 'evening' ? drawerEvening() : ui.drawer === 'scan' ? drawerScan() : ui.drawer === 'doc' ? drawerDoc() : '';
   renderTabs(); const nav = document.querySelector('.top .nav'); if (nav) nav.style.visibility = (ui.view === 'notas' || ui.view === 'vida') ? 'hidden' : ''; Sketch.mount();
   $('#prev').disabled = !canGo(-1);
   document.documentElement.dataset.season = season(ui.date);
@@ -3095,6 +3119,215 @@ document.addEventListener('input', ev => {
 if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', ev => { const m = ev.data || {}; if (m.open) { try { const o = new URL(m.open).searchParams.get('open'); if (o === 'morning' || o === 'evening') openRitual(o); } catch (e) {} } });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Store.uid) setTimeout(maybeMorning, 600); });
 
+// ---------- read a photographed sheet into the agenda, and the Documents vault ----------
+const DOC_QUOTA = 200 * 1024 * 1024;
+const FOLDERS = ['Faturas', 'Saúde', 'Casa', 'Carro', 'Trabalho', 'Escola', 'Viagens', 'Garantias', 'Outros'];
+const MES = { janeiro: 1, jan: 1, fevereiro: 2, fev: 2, 'março': 3, marco: 3, mar: 3, abril: 4, abr: 4, maio: 5, mai: 5, junho: 6, jun: 6, julho: 7, jul: 7, agosto: 8, ago: 8, setembro: 9, set: 9, outubro: 10, out: 10, novembro: 11, nov: 11, dezembro: 12, dez: 12 };
+const WDN = { domingo: 0, segunda: 1, 'terça': 2, terca: 2, quarta: 3, quinta: 4, sexta: 5, 'sábado': 6, sabado: 6 };
+
+// Portuguese date and time in a free sentence. Returns { date: 'YYYY-MM-DD'|'', time: 'HH:MM'|'', title }
+function parseLine(raw, ref) {
+  ref = ref || realToday();
+  let s = ' ' + String(raw || '').replace(/[|_~*•·]+/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+  let date = null, time = '';
+  const cut = re => { s = s.replace(re, ' '); };
+  const mk = (y, m, d) => { const x = new Date(y, m - 1, d); return x.getMonth() === m - 1 && x.getDate() === d ? x : null; };
+  const future = (m, d, y) => { if (y) return mk(y < 100 ? 2000 + y : y, m, d); let x = mk(ref.getFullYear(), m, d); if (x && x < ref) x = mk(ref.getFullYear() + 1, m, d); return x; };
+  const mn = Object.keys(MES).sort((a, b) => b.length - a.length).join('|');
+  let m;
+  // time first: "às 20h30", "20:30", "20h", "pelas 8 horas"
+  if ((m = s.match(/\s(?:(?:à|a)s?|pelas|pelas)\s+(\d{1,2})(?:\s*(?:h|:|horas?)\s*(\d{2})?)?(?=[\s,.;])/i)) && +m[1] < 24 && (!m[2] || +m[2] < 60)) { time = `${pad(+m[1])}:${m[2] || '00'}`; cut(m[0]); }
+  else if ((m = s.match(/\s(\d{1,2})(?:h(\d{2})?|:(\d{2}))(?:m(?:in)?)?(?=[\s,.;])/i)) && +m[1] < 24) { const mm = m[2] || m[3] || '00'; if (+mm < 60) { time = `${pad(+m[1])}:${mm}`; cut(m[0]); } }
+  // "dia 3 de janeiro (de 2027)", "3 jan", "3 de Janeiro"
+  if ((m = s.match(new RegExp(`\\s(?:(?:no|para o|a)\\s+)?(?:dia\\s+)?(\\d{1,2})\\s*(?:º|o)?\\s*(?:de\\s+)?(${mn})\\.?(?:\\s+(?:de\\s+)?(\\d{4}))?(?=[\\s,.;])`, 'i')))) { date = future(MES[m[2].toLowerCase()], +m[1], m[3] ? +m[3] : 0); if (date) cut(m[0]); }
+  // "3/1", "03-01-2027", "3.1.27"
+  if (!date && (m = s.match(/\s(?:(?:no|para o|a)\s+)?(?:dia\s+)?(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{2,4}))?(?=[\s,.;])/i))) { date = future(+m[2], +m[1], m[3] ? +m[3] : 0); if (date) cut(m[0]); }
+  if (!date && (m = s.match(/\s(depois\s+de\s+amanh[ãa]|amanh[ãa]|hoje)(?=[\s,.;])/i))) { const w = m[1].toLowerCase(); date = addDays(ref, w.startsWith('depois') ? 2 : w.startsWith('amanh') ? 1 : 0); cut(m[0]); }
+  if (!date && (m = s.match(/\s(?:(?:na|no|nesta|neste|esta|este|pr[óo]xim[ao])\s+)?(segunda|ter[çc]a|quarta|quinta|sexta|s[áa]bado|domingo)(?:-feira| feira)?(?=[\s,.;])/i))) { const wd = WDN[m[1].toLowerCase()]; let dd = (wd - ref.getDay() + 7) % 7; if (dd === 0) dd = 7; date = addDays(ref, dd); cut(m[0]); }
+  if (!date && (m = s.match(/\s(?:no\s+)?dia\s+(\d{1,2})(?=[\s,.;])/i))) { const d = +m[1]; let x = mk(ref.getFullYear(), ref.getMonth() + 1, d); if (x && x < ref) x = mk(ref.getFullYear() + (ref.getMonth() === 11 ? 1 : 0), (ref.getMonth() + 1) % 12 + 1, d); if (x) { date = x; cut(m[0]); } }
+  let title = s.replace(/\s+(?:no|na|em|para|a|o|de|às|as|ao)\s*$/i, ' ').replace(/\s+([,.;:])/g, '$1').replace(/^[\s,.;:–-]+|[\s,.;:–-]+$/g, '').replace(/\s{2,}/g, ' ').trim();
+  title = title.charAt(0).toUpperCase() + title.slice(1);
+  return { date: date ? key(date) : '', time, title };
+}
+
+// ---------- images ----------
+const loadImg = blob => new Promise((res, rej) => { const u = URL.createObjectURL(blob), im = new Image(); im.onload = () => { URL.revokeObjectURL(u); res(im); }; im.onerror = () => { URL.revokeObjectURL(u); rej(new Error('img')); }; im.src = u; });
+async function shrinkImg(blob, max, q) {
+  const im = await loadImg(blob), sc = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight));
+  const c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * sc); c.height = Math.round(im.naturalHeight * sc);
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+  return { canvas: c, blob: await new Promise(r => c.toBlob(r, 'image/jpeg', q)), w: c.width, h: c.height };
+}
+async function docImage(blob) { let q = .78, r = await shrinkImg(blob, 1800, q); while (r.blob && r.blob.size > 320000 && q > .45) { q -= .1; r = await shrinkImg(blob, 1600, q); } return r.blob; }
+async function thumbOf(blob) { const r = await shrinkImg(blob, 220, .62); return r.canvas.toDataURL('image/jpeg', .62); }
+async function ocrPrep(blob) {
+  const r = await shrinkImg(blob, 2000, .92), c = r.canvas, x = c.getContext('2d'), d = x.getImageData(0, 0, c.width, c.height), p = d.data;
+  let lo = 255, hi = 0; for (let i = 0; i < p.length; i += 16) { const g = .3 * p[i] + .59 * p[i + 1] + .11 * p[i + 2]; if (g < lo) lo = g; if (g > hi) hi = g; }
+  const span = Math.max(40, hi - lo);
+  for (let i = 0; i < p.length; i += 4) { let g = .3 * p[i] + .59 * p[i + 1] + .11 * p[i + 2]; g = Math.max(0, Math.min(255, (g - lo) * 255 / span)); p[i] = p[i + 1] = p[i + 2] = g; }
+  x.putImageData(d, 0, 0);
+  return await new Promise(res => c.toBlob(res, 'image/png'));
+}
+
+// ---------- OCR (Tesseract, runs on the phone, free) ----------
+let tessP = null;
+function loadTess() {
+  if (window.Tesseract) return Promise.resolve(window.Tesseract);
+  if (!tessP) tessP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js'; s.onload = () => res(window.Tesseract); s.onerror = () => { tessP = null; rej(new Error('load')); }; document.head.appendChild(s); });
+  return tessP;
+}
+async function readText(blob, onp) {
+  const T = await loadTess();
+  const w = await T.createWorker('por', 1, { logger: m => { if (m && m.status === 'recognizing text') onp(Math.round((m.progress || 0) * 100)); } });
+  try { const { data } = await w.recognize(await ocrPrep(blob)); return String(data && data.text || ''); } finally { try { await w.terminate(); } catch (e) {} }
+}
+
+// ---------- the scan sheet ----------
+ui.scan = null;
+function scanRows(text) {
+  return String(text || '').split(/\r?\n/).map(l => l.trim()).filter(l => l.replace(/[^\p{L}\p{N}]/gu, '').length >= 3).slice(0, 30).map((l, i) => { const p = parseLine(l); return { i, raw: l, title: p.title || l, date: p.date, time: p.time, on: !!p.date }; });
+}
+function pickFile(accept, capture, cb) {
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = accept; if (capture) inp.setAttribute('capture', 'environment'); inp.hidden = true;
+  inp.addEventListener('change', () => { const f = inp.files && inp.files[0]; inp.remove(); if (f) cb(f); });
+  document.body.appendChild(inp); inp.click();
+}
+async function startScan(file, fromDoc) {
+  ui.scan = { busy: true, pct: 0, rows: [], text: '', save: !fromDoc, file, preview: URL.createObjectURL(file), err: '' };
+  ui.drawer = 'scan'; render();
+  try {
+    const txt = await readText(file, p => { if (ui.scan) { ui.scan.pct = p; const el = document.getElementById('scanPct'); if (el) el.textContent = p + '%'; } });
+    if (!ui.scan) return;
+    ui.scan.text = txt; ui.scan.rows = scanRows(txt); ui.scan.busy = false;
+    if (!ui.scan.rows.length) ui.scan.err = 'Não consegui ler texto nesta foto. Tente com mais luz e a folha direita, ou escreva o texto em baixo.';
+  } catch (e) { if (ui.scan) { ui.scan.busy = false; ui.scan.err = 'Para ler a folha da primeira vez é preciso internet (a app descarrega o leitor de texto). Tente de novo com ligação, ou escreva o texto em baixo.'; } }
+  if (ui.drawer === 'scan') render();
+}
+function drawerScan() {
+  const s = ui.scan; if (!s) return '';
+  const n = s.rows.filter(r => r.on).length;
+  return `<div class="scrim" data-act="scan-x"></div><aside class="drawer scanbox" role="dialog" aria-modal="true" aria-labelledby="scT">
+  <header><h2 id="scT">Ler uma folha</h2><button type="button" class="xbtn" data-act="scan-x" aria-label="Fechar">${I.x}</button></header>
+  ${s.preview ? `<img class="scanimg" src="${s.preview}" alt="Foto da folha">` : ''}
+  ${s.busy ? `<div class="card"><p style="margin:0 0 8px"><b>A ler a folha…</b> <span id="scanPct">${s.pct}%</span></p><div class="prog"><i class="indet"></i></div><p class="status" style="margin:8px 0 0">Tudo acontece no telemóvel. A primeira vez demora mais um pouco.</p></div>` : ''}
+  ${s.err ? `<p class="status" style="margin:0">${esc(s.err)}</p>` : ''}
+  ${!s.busy && s.rows.length ? `<p class="status" style="margin:0">Confirme o que vai para a agenda. Pode corrigir o texto, o dia e a hora. Sem dia, fica tarefa de hoje.</p>
+  <div class="list scanrows">${s.rows.map(r => `<div class="scanrow ${r.on ? 'on' : ''}"><input type="checkbox" aria-label="Marcar na agenda" data-scan-on="${r.i}" ${r.on ? 'checked' : ''}><div class="sr-f"><input type="text" data-scan-f="title" data-i="${r.i}" value="${esc(r.title)}" aria-label="Texto"><div class="row"><input type="date" data-scan-f="date" data-i="${r.i}" value="${r.date}" aria-label="Dia"><input type="time" data-scan-f="time" data-i="${r.i}" value="${r.time}" aria-label="Hora"></div></div></div>`).join('')}</div>` : ''}
+  ${!s.busy ? `<details class="scantext" ${s.rows.length ? '' : 'open'}><summary>Escrever ou colar o texto</summary><textarea id="scanTxt" rows="4" placeholder="Ex.: jantar dia 3 de janeiro com o Zé">${esc(s.text)}</textarea><button type="button" class="btn small" data-act="scan-parse" style="margin-top:8px">Ler este texto</button><p class="status" style="margin:6px 0 0">Dica: para letra difícil, abra a foto no Google Lens (na galeria do telemóvel), escolha Texto, copie e cole aqui.</p></details>` : ''}
+  ${s.file ? `<label class="row" style="min-height:0"><input type="checkbox" data-scan-save ${s.save ? 'checked' : ''}> Guardar a foto em Documentos</label>` : ''}
+  ${!s.busy ? `<button type="button" class="btn primary rgo" data-act="scan-go" ${n || (s.save && s.file) ? '' : 'disabled'}>${n ? `Marcar na agenda (${n})` : 'Guardar a foto'}</button>` : ''}
+  </aside>`;
+}
+async function scanApply() {
+  const s = ui.scan; if (!s) return;
+  const sel = s.rows.filter(r => r.on && r.title.trim()); let ev = 0, tk = 0, first = '';
+  sel.forEach(r => {
+    const k = r.date && fromKey(r.date) >= START ? r.date : key(clampStart(realToday())), day = getDay(k);
+    if (r.date) { day.events.push({ id: uid(), time: r.time || '', title: r.title.trim().slice(0, 140), remind: r.time ? '60' : '' }); ev++; if (!first) first = k; }
+    else { day.tasks.push({ id: uid(), t: r.title.trim().slice(0, 140), done: false }); tk++; }
+    saveDay(k, day);
+  });
+  let saved = false;
+  if (s.save && s.file) { try { await docUpload(s.file, { name: (sel[0] && sel[0].title) || 'Folha', folder: 'Outros', day: first || '' }); saved = true; } catch (e) { toast(e.message || 'Não foi possível guardar a foto.'); } }
+  if (s.preview) URL.revokeObjectURL(s.preview);
+  ui.scan = null; ui.drawer = null;
+  if (first) { ui.view = 'dia'; ui.date = fromKey(first); }
+  render();
+  const bits = [ev ? `${ev} ${ev === 1 ? 'compromisso marcado' : 'compromissos marcados'}` : '', tk ? `${tk} ${tk === 1 ? 'tarefa' : 'tarefas'} para hoje` : '', saved ? 'foto guardada' : ''].filter(Boolean);
+  toast(bits.length ? bits.join(' · ') + '.' : 'Nada foi marcado.');
+}
+
+// ---------- Documents vault (Supabase Storage, private per person) ----------
+const files = () => Store.all('files/').filter(([, v]) => live(v)).map(([p, v]) => Object.assign({ id: p.slice(6) }, v)).sort((a, b) => (b.created || 0) - (a.created || 0));
+const docUsed = () => files().reduce((n, f) => n + (f.size || 0), 0);
+const mb = n => (n / 1048576).toFixed(n < 10485760 ? 1 : 0).replace('.', ',') + ' MB';
+ui.docF = 'Todas'; ui.docUrl = {};
+async function docUpload(file, meta) {
+  if (!Store.sb || !Store.uid) throw new Error('Entre na sua conta para guardar documentos.');
+  if (!navigator.onLine) throw new Error('Sem internet. Tente guardar o documento quando tiver ligação.');
+  const pdf = file.type === 'application/pdf';
+  if (!pdf && !/^image\//.test(file.type)) throw new Error('Só dá para guardar fotos e PDF.');
+  const body = pdf ? file : await docImage(file);
+  if (pdf && file.size > 6 * 1048576) throw new Error('Este PDF é grande demais (máximo 6 MB).');
+  if (docUsed() + body.size > DOC_QUOTA) throw new Error('O seu espaço de documentos está cheio (200 MB). Apague alguns para guardar mais.');
+  const id = uid() + uid(), path = `${Store.uid}/${id}.${pdf ? 'pdf' : 'jpg'}`;
+  const { error } = await Store.sb.storage.from('docs').upload(path, body, { contentType: pdf ? 'application/pdf' : 'image/jpeg', upsert: false });
+  if (error) throw new Error(/quota|policy|row-level/i.test(error.message || '') ? 'O seu espaço de documentos está cheio.' : 'Não foi possível guardar. Verifique a ligação.');
+  const thumb = pdf ? '' : await thumbOf(body);
+  Store.set('files/' + id, { name: String(meta.name || file.name || 'Documento').replace(/\.(jpe?g|png|pdf|heic|webp)$/i, '').slice(0, 80), folder: FOLDERS.includes(meta.folder) ? meta.folder : 'Outros', day: meta.day || '', path, type: pdf ? 'pdf' : 'img', size: body.size, thumb, created: Date.now() });
+  return id;
+}
+async function docUrl(f) {
+  const c = ui.docUrl[f.id]; if (c && c.exp > Date.now()) return c.url;
+  const { data, error } = await Store.sb.storage.from('docs').createSignedUrl(f.path, 3600); if (error || !data) throw new Error('url');
+  ui.docUrl[f.id] = { url: data.signedUrl, exp: Date.now() + 3300e3 }; return data.signedUrl;
+}
+async function docDelete(id) {
+  const f = files().find(x => x.id === id); if (!f) return;
+  try { const { error } = await Store.sb.storage.from('docs').remove([f.path]); if (error) throw error; } catch (e) { toast('Sem ligação. Tente apagar mais tarde.'); return; }
+  Store.set('files/' + id, { deleted: true, at: Date.now() }); ui.drawer = null; ui.docId = null; render(); toast('Documento apagado.');
+}
+function vDocs() {
+  const all = files(), used = docUsed(), list = ui.docF === 'Todas' ? all : all.filter(f => f.folder === ui.docF), q = norm(ui.docQ || '').trim(), shown = q ? list.filter(f => norm(f.name + ' ' + f.folder).includes(q)) : list;
+  const counts = FOLDERS.map(n => [n, all.filter(f => f.folder === n).length]).filter(x => x[1]);
+  return `<div class="vgrid">
+  <section class="card"><h3>Guardar um documento</h3><p class="status" style="margin:0 0 10px">Faturas, receitas, garantias, bilhetes… As fotos ficam mais leves sem perder a leitura.</p>
+    <div class="row" style="min-height:0;margin-bottom:10px"><label for="docFolder" class="status">Pasta</label><select id="docFolder">${FOLDERS.map(n => `<option ${n === (ui.docF !== 'Todas' ? ui.docF : 'Faturas') ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+    <div class="chips"><button type="button" class="btn primary small" data-act="doc-cam">${I.cam || '📷'} Fotografar</button><button type="button" class="btn small" data-act="doc-file">Escolher ficheiro</button><button type="button" class="btn small" data-act="scan">Ler uma folha para a agenda</button></div>
+    ${ui.docBusy ? '<p class="status" style="margin:10px 0 0">A guardar…</p>' : ''}</section>
+  <section class="card"><h3>O seu espaço</h3><div class="prog"><i style="width:${Math.min(100, used / DOC_QUOTA * 100).toFixed(1)}%"></i></div><p class="status" style="margin:6px 0 0">${mb(used)} de 200 MB · ${all.length} ${all.length === 1 ? 'documento' : 'documentos'}</p></section>
+  </div>
+  <div class="chips docfolders" style="margin:16px 0 10px">${[['Todas', all.length]].concat(counts).map(([n, c]) => `<button type="button" class="chip" aria-pressed="${ui.docF === n}" data-act="doc-folder" data-k="${n}">${n} <span class="status">${c}</span></button>`).join('')}</div>
+  ${all.length > 6 ? `<input type="search" id="docQ" placeholder="Procurar documentos" value="${esc(ui.docQ || '')}" aria-label="Procurar documentos" style="margin-bottom:12px">` : ''}
+  ${shown.length ? `<div class="docgrid">${shown.map(f => `<button type="button" class="docc" data-act="doc-open" data-id="${f.id}">${f.thumb ? `<img src="${f.thumb}" alt="">` : `<span class="pdf" aria-hidden="true">PDF</span>`}<span class="dn">${esc(f.name)}</span><span class="status">${esc(f.folder)}${f.day ? ' · ' + fromKey(f.day).getDate() + ' ' + MONTHS[fromKey(f.day).getMonth()].slice(0, 3) : ''}</span></button>`).join('')}</div>` : `<section class="card"><p class="empty">${all.length ? 'Nada nesta pasta.' : 'Ainda não há documentos. Fotografe a primeira fatura ou receita.'}</p></section>`}`;
+}
+function drawerDoc() {
+  const f = files().find(x => x.id === ui.docId); if (!f) return '';
+  const u = ui.docUrl[f.id], url = u && u.exp > Date.now() ? u.url : '';
+  if (!url) docUrl(f).then(() => { if (ui.drawer === 'doc') render(); }).catch(() => {});
+  return `<div class="scrim" data-act="close"></div><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="dcT">
+  <header><h2 id="dcT">Documento</h2><button type="button" class="xbtn" data-act="close" aria-label="Fechar">${I.x}</button></header>
+  ${f.type === 'img' ? `<img class="scanimg" src="${url || f.thumb}" alt="${esc(f.name)}">` : `<div class="card"><p style="margin:0">📄 PDF · ${mb(f.size || 0)}</p></div>`}
+  <label>Nome<input type="text" data-doc-f="name" data-id="${f.id}" value="${esc(f.name)}"></label>
+  <div class="row"><label style="flex:1">Pasta<select data-doc-f="folder" data-id="${f.id}">${FOLDERS.map(n => `<option ${n === f.folder ? 'selected' : ''}>${n}</option>`).join('')}</select></label><label style="flex:1">Dia na agenda<input type="date" data-doc-f="day" data-id="${f.id}" value="${f.day || ''}"></label></div>
+  <div class="chips">${url ? `<a class="btn small primary" href="${url}" target="_blank" rel="noopener">Abrir em grande</a>` : '<span class="status">A preparar…</span>'}${f.type === 'img' ? `<button type="button" class="btn small" data-act="doc-scan" data-id="${f.id}">Ler o texto e marcar na agenda</button>` : ''}${f.day ? `<button type="button" class="btn small" data-goto="${f.day}">Abrir o dia</button>` : ''}</div>
+  <button type="button" class="btn small" data-act="doc-del" data-id="${f.id}" style="align-self:flex-start">${ui.confirmDel === f.id ? 'Confirmar: apagar documento' : 'Apagar documento'}</button>
+  <p class="status" style="margin:0">Guardado a ${new Date(f.created).toLocaleDateString('pt-PT')} · ${mb(f.size || 0)} · só a sua conta vê este documento.</p>
+  </aside>`;
+}
+const docsOn = k => files().filter(f => f.day === k);
+
+document.addEventListener('click', async ev => {
+  const t = ev.target.closest('[data-act]'); if (!t) return; const a = t.dataset.act;
+  if (a === 'scan') { pickFile('image/*', true, f => startScan(f)); return; }
+  if (a === 'scan-x') { if (ui.scan && ui.scan.preview) URL.revokeObjectURL(ui.scan.preview); ui.scan = null; ui.drawer = null; render(); return; }
+  if (a === 'scan-parse') { const v = ($('#scanTxt') || {}).value || ''; ui.scan.text = v; ui.scan.rows = scanRows(v); ui.scan.err = ui.scan.rows.length ? '' : 'Não encontrei nada para marcar.'; render(); return; }
+  if (a === 'scan-go') { t.disabled = true; await scanApply(); return; }
+  if (a === 'doc-cam' || a === 'doc-file') {
+    const folder = ($('#docFolder') || {}).value || 'Outros';
+    pickFile(a === 'doc-cam' ? 'image/*' : 'image/*,application/pdf', a === 'doc-cam', async f => { ui.docBusy = true; render(); try { const id = await docUpload(f, { folder, name: a === 'doc-cam' ? `${folder} ${new Date().toLocaleDateString('pt-PT')}` : f.name }); toast('Documento guardado.'); ui.docId = id; ui.drawer = 'doc'; } catch (e) { toast(e.message); } ui.docBusy = false; render(); });
+    return;
+  }
+  if (a === 'doc-folder') { ui.docF = t.dataset.k; render(); return; }
+  if (a === 'doc-open') { ui.docId = t.dataset.id; ui.drawer = 'doc'; ui.confirmDel = null; render(); return; }
+  if (a === 'doc-del') { if (ui.confirmDel === t.dataset.id) docDelete(t.dataset.id); else { ui.confirmDel = t.dataset.id; render(); } return; }
+  if (a === 'doc-scan') { const f = files().find(x => x.id === t.dataset.id); if (!f) return; try { const r = await fetch(await docUrl(f)); const b = await r.blob(); startScan(new File([b], 'doc.jpg', { type: 'image/jpeg' }), true); } catch (e) { toast('Sem ligação. Tente de novo.'); } return; }
+});
+document.addEventListener('change', ev => {
+  const t = ev.target; if (!t || !t.dataset) return;
+  if (t.dataset.scanOn != null && ui.scan) { const r = ui.scan.rows[+t.dataset.scanOn]; if (r) { r.on = t.checked; render(); } return; }
+  if (t.dataset.scanSave != null && ui.scan) { ui.scan.save = t.checked; render(); return; }
+  if (t.dataset.scanF && ui.scan) { const r = ui.scan.rows[+t.dataset.i]; if (r) { r[t.dataset.scanF] = t.value; if (t.dataset.scanF === 'date' && t.value && !r.on) { r.on = true; render(); } } return; }
+  if (t.dataset.docF) { const p = 'files/' + t.dataset.id, f = Store.get(p); if (!f) return; const v = t.dataset.docF === 'day' ? (/^\d{4}-\d{2}-\d{2}$/.test(t.value) ? t.value : '') : t.value.slice(0, 80); Store.set(p, Object.assign({}, f, { [t.dataset.docF]: v })); if (t.dataset.docF !== 'name') render(); return; }
+});
+document.addEventListener('input', ev => {
+  const t = ev.target;
+  if (t.dataset && t.dataset.scanF === 'title' && ui.scan) { const r = ui.scan.rows[+t.dataset.i]; if (r) r.title = t.value; }
+  if (t.dataset && t.dataset.docF === 'name') { const p = 'files/' + t.dataset.id, f = Store.get(p); if (f) Store.set(p, Object.assign({}, f, { name: t.value.slice(0, 80) }), 600); }
+  if (t.id === 'docQ') { ui.docQ = t.value; const pos = t.selectionStart; render(); const el = $('#docQ'); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (e) {} } }
+});
+
+function dayDocs(d) { const l = docsOn(key(d)); return l.length ? `<div class="daydocs">${l.map(f => `<button type="button" class="chip" data-act="doc-open" data-id="${f.id}">📄 ${esc(f.name)}</button>`).join('')}</div>` : ''; }
 let installEv = null;
 function installBtn() { return installEv ? '<div class="chips"><button type="button" class="btn small primary" data-act="install">Instalar a app</button></div>' : ''; }
 async function doInstall() { if (!installEv) return; installEv.prompt(); try { await installEv.userChoice; } catch (e) {} installEv = null; render(); }
