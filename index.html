@@ -812,6 +812,25 @@ textarea{font:inherit}
 .abtag{margin-right:6px}
 .drawer .row>label.dl{min-width:0}.drawer label.dl input,.drawer label.dl select{min-width:0;width:100%;max-width:100%}
 
+.ev.hascat{border-left:4px solid var(--cc)}
+.ev.gcev{border-left:4px dashed var(--cc);background:color-mix(in srgb,var(--cc) 8%,var(--surface))}
+.evopen{cursor:pointer}.evopen:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.evchips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.evchip{display:inline-block;font-size:11px;font-weight:600;padding:2px 7px;border-radius:8px;background:var(--soft);color:var(--muted)}.evchip.go{background:color-mix(in srgb,#1d6e55 16%,var(--surface));color:var(--text)}
+.dlh{margin:0 0 6px;font-size:13px;color:var(--muted)}.catchip[aria-pressed="true"]{background:var(--cc);border-color:var(--cc);color:#fff}
+.leavebox{display:flex;flex-direction:column;gap:2px;margin-top:8px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#1d6e55 14%,var(--surface));border:1px solid color-mix(in srgb,#1d6e55 35%,transparent)}.leavebox b{font-size:16px}.leavebox small{color:var(--muted)}
+.evdf textarea{width:100%;font:inherit;font-size:15px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+.evdf .row input{flex:1;min-width:0}
+.tlb.g-trav{border-left-color:#0f766e;background:color-mix(in srgb,#0f766e 10%,var(--surface));border-left-style:dashed}
+.tmtot{display:flex;flex-direction:column;align-items:center;padding:8px 0}.tmtot b{font-size:36px;line-height:1}.tmtot small{color:var(--muted)}
+.tmrow{display:grid;grid-template-columns:minmax(0,118px) 1fr auto;gap:10px;align-items:center;padding:6px 0}.tmn{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tmb{position:relative;height:16px;border-radius:8px;background:var(--line);overflow:hidden}.tmb i{position:absolute;left:0;top:0;height:11px;border-radius:8px}.tmb i.prev{top:12px;height:3px;background:var(--muted);opacity:.6}.tmv{display:flex;flex-direction:column;align-items:flex-end;min-width:58px}.tmv small{font-size:11px;color:var(--muted)}
+.wpdots{display:flex;gap:6px;justify-content:center}.wpdots i{width:28px;height:5px;border-radius:4px;background:var(--line)}.wpdots i.on{background:var(--accent)}
+.wpbig{font-size:18px;margin:4px 0}.wpin{width:100%;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+.wpcard{margin-top:12px;background:linear-gradient(135deg,color-mix(in srgb,#f6dd8f 22%,var(--surface)),var(--surface))}.wpcard h3{margin:0 0 6px}
+.qcard h3{margin:0 0 8px}.qrow{display:flex;flex-direction:column;gap:4px;padding:8px 0;border-bottom:1px solid var(--line)}.qh{display:flex;gap:6px;align-items:center}.qh b{flex:1;min-width:0}.qh b.done{text-decoration:line-through;opacity:.6}.qp{font-weight:800;font-variant-numeric:tabular-nums}.qrow .linkbtn{padding:0;font-size:12px}
+#undoBar{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 80px);transform:translate(-50%,20px);opacity:0;z-index:70;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);padding:8px 8px 8px 16px;border-radius:999px;background:#16281f;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .25s,opacity .25s;font-size:14px}#undoBar.on{transform:translate(-50%,0);opacity:1}#undoBar[hidden]{display:none}#undoBar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#undoBar button{flex:none;border:0;border-radius:999px;padding:8px 14px;background:linear-gradient(90deg,#d6a845,#f6dd8f);color:#10402f;font:inherit;font-weight:700;cursor:pointer}
+.fzrow{align-items:center;margin-top:8px}
+html.fzb #main,html.fzb .drawer,html.fzb #quickIn{zoom:var(--fz)}
+
 #splash{position:fixed;inset:0;z-index:60;display:grid;place-items:center;pointer-events:none;background:radial-gradient(120% 90% at 20% 10%,#2a7d61 0,#124636 55%,#0a2e24 100%);animation:spOut .5s ease 1.15s forwards}
 #splash .sp{width:168px;border-radius:26px;background:linear-gradient(#fffdf7,#ece5d4);box-shadow:0 30px 60px rgba(0,0,0,.35);text-align:center;overflow:visible;position:relative;transform-origin:50% 0;animation:spIn .7s cubic-bezier(.2,1.4,.4,1) both}
 #splash .sp:before,#splash .sp:after{content:"";position:absolute;top:-14px;width:16px;height:34px;border-radius:9px;background:#16281f;left:44px}#splash .sp:after{left:auto;right:44px}
@@ -973,7 +992,7 @@ function toast(msg) { let t = $('#toast'); if (!t) { t = document.createElement(
 const ls = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 
 // ---------- store ----------
-const COLS = ['days', 'goals', 'settings', 'repeats', 'notes', 'books', 'shop', 'media', 'gigs', 'trips', 'dinners', 'files', 'subj', 'exams', 'unotes', 'groups', 'udl', 'budget', 'meds', 'bills', 'hmon', 'someday', 'menu', 'recipes', 'vnotes', 'bookreq'];
+const COLS = ['days', 'goals', 'settings', 'repeats', 'notes', 'books', 'shop', 'media', 'gigs', 'trips', 'dinners', 'files', 'subj', 'exams', 'unotes', 'groups', 'udl', 'budget', 'meds', 'bills', 'hmon', 'someday', 'menu', 'recipes', 'vnotes', 'bookreq', 'wplan', 'qgoals', 'trash'];
 const SB_URL = 'https://wciykayydkunczegjenz.supabase.co', SB_KEY = 'sb_publishable__giiy-Dgr_E60GbfSjf8Iw_Z-33EfTG';
 const Store = {
   cache: {}, mode: 'loading', pending: new Set(), timers: {}, readOnly: false, sb: null, uid: null, email: '', q: {}, seq: 0, flushing: false, loadedOnce: false,
@@ -1204,7 +1223,7 @@ function repeatsOn(d) {
     return false;
   }).map(r => ({ id: r.id, rep: r.freq, kind: r.kind || 'event', time: r.time || '', remind: r.remind ?? '', title: r.kind === 'birthday' ? `Anos de ${r.title}${r.year ? ` · faz ${d.getFullYear() - r.year}` : ''}` : r.title }));
 }
-const eventsOn = d => getDay(key(d)).events.map(e => Object.assign({ kind: 'event' }, e)).concat(repeatsOn(d), gigsOn(d), plansOn(d), uniOn(d), famOn(d), casaOn(d)).sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+const eventsOn = d => getDay(key(d)).events.map(e => Object.assign({ kind: 'event' }, e)).concat(repeatsOn(d), gigsOn(d), plansOn(d), uniOn(d), famOn(d), casaOn(d), gcalOn(d)).sort((a, b) => (a.time || '').localeCompare(b.time || ''));
 function vidaDated() {
   const out = [];
   Store.all('gigs/').forEach(([p, v]) => { if (live(v) && v.date) out.push({ id: 'g' + p.slice(5), k: v.date, time: v.time || '', remind: v.remind ?? '', title: `Concerto: ${v.artist}${v.venue ? ' · ' + v.venue : ''}` }); });
@@ -1667,7 +1686,7 @@ function drawerStyle() {
     <div><p style="font-weight:600;margin:0 0 6px">Imagem animada de fundo</p><div class="seg" role="group" aria-label="Imagem de fundo" style="display:inline-flex">${[[true, 'Ligada'], [false, 'Desligada']].map(([v, n]) => `<button type="button" aria-pressed="${(s.scene !== false) === v}" data-act="scene" data-k="${v}">${n}</button>`).join('')}</div></div>
     <form data-form="habits" class="list" style="gap:6px"><label for="habitsIn" style="font-weight:600">Hábitos a registar</label><input type="text" id="habitsIn" value="${esc(s.habits.join(', '))}"><span class="status">Separe por vírgulas.</span><button type="submit" class="btn small" style="align-self:flex-start">Guardar hábitos</button></form>
     <div class="list" style="gap:6px"><p style="font-weight:600;margin:0">Os seus dados</p><p class="status" style="margin:0">Guardados na sua conta${Store.email ? ' <b>' + esc(Store.email) + '</b>' : ''}. Entre com a mesma conta no telemóvel e no computador: os dados sincronizam sozinhos, e também funcionam sem internet.</p>${Store.offline || Object.keys(Store.q).length ? '<p class="status" style="margin:0">Há alterações à espera de ligação para irem para a nuvem.</p>' : ''}
-      <div class="chips"><button type="button" class="btn small" data-act="ics">Enviar para o Google Calendar (.ics)</button><button type="button" class="btn small" data-act="ics-in">Trazer do Google Calendar</button><button type="button" class="btn small" data-act="bkp-open">🛟 Cópias automáticas</button><button type="button" class="btn small" data-act="fd-open">📲 Ver no calendário do telemóvel</button><button type="button" class="btn small" data-act="hol-open">🎉 Feriados e pontes</button><button type="button" class="btn small" data-act="lk-open">🔒 Bloqueio com impressão digital</button><button type="button" class="btn small" data-act="bk-open">📅 Link para marcarem comigo</button><button type="button" class="btn small" data-act="tpl-open">⚡ Modelos de compromisso</button><button type="button" class="btn small" data-act="fc-open">🎯 Foco e sons</button><button type="button" class="btn small" data-act="print">Imprimir este mês</button><button type="button" class="btn small" data-act="export">Cópia de segurança (JSON)</button><label class="btn small" style="cursor:pointer">Importar cópia<input type="file" accept=".json,application/json" data-import hidden></label><button type="button" class="btn small" data-act="logout">Sair da conta</button></div>
+      <div class="chips fzrow" role="group" aria-label="Tamanho da letra"><span class="status">Tamanho da letra:</span><button type="button" class="chip" data-act="fz" data-v="1" aria-label="Normal" style="font-size:14px">A</button><button type="button" class="chip" data-act="fz" data-v="1.12" aria-label="Maior" style="font-size:17px">A</button><button type="button" class="chip" data-act="fz" data-v="1.25" aria-label="Muito maior" style="font-size:20px">A</button></div><div class="chips"><button type="button" class="btn small" data-act="ics">Enviar para o Google Calendar (.ics)</button><button type="button" class="btn small" data-act="ics-in">Trazer do Google Calendar</button><button type="button" class="btn small" data-act="bkp-open">🛟 Cópias automáticas</button><button type="button" class="btn small" data-act="fd-open">📲 Ver no calendário do telemóvel</button><button type="button" class="btn small" data-act="hol-open">🎉 Feriados e pontes</button><button type="button" class="btn small" data-act="lk-open">🔒 Bloqueio com impressão digital</button><button type="button" class="btn small" data-act="bk-open">📅 Link para marcarem comigo</button><button type="button" class="btn small" data-act="tpl-open">⚡ Modelos de compromisso</button><button type="button" class="btn small" data-act="fc-open">🎯 Foco e sons</button><button type="button" class="btn small" data-act="gc-open">🔄 Ligar o Google Calendar (automático)</button><button type="button" class="btn small" data-act="time-open">⏳ Para onde foi o tempo</button><button type="button" class="btn small" data-act="wp-open">🗓️ Planear a semana</button><button type="button" class="btn small" data-act="tr-open">🗑️ Lixo</button><button type="button" class="btn small" data-act="print">Imprimir este mês</button><button type="button" class="btn small" data-act="export">Cópia de segurança (JSON)</button><label class="btn small" style="cursor:pointer">Importar cópia<input type="file" accept=".json,application/json" data-import hidden></label><button type="button" class="btn small" data-act="logout">Sair da conta</button></div>
       <p class="status" style="margin:0">No Google Calendar, abra Definições › Importar e escolha o ficheiro .ics. Passam os compromissos, repetições, aniversários e avisos. Para trazer do Google: em calendar.google.com › Definições › Importar e exportar › Exportar, e depois escolha aqui o ficheiro .zip que descarregou.</p></div>
     ${uniToggle()}${routineSection()}<div class="list" style="gap:6px"><p style="font-weight:600;margin:0">Lembretes</p><p class="status" style="margin:0">${notifState()} Para avisos com o telemóvel bloqueado, envie a agenda para o Google Calendar.</p>
       <div class="chips"><button type="button" class="btn small" data-act="notify-perm">Ativar notificações</button><button type="button" class="btn small" data-act="datas">Aniversários e repetições</button></div></div>
@@ -3822,7 +3841,7 @@ document.addEventListener('input', ev => {
 });
 
 // ---------- updates: a button appears when a new version is published ----------
-const APP_VER = '11';
+const APP_VER = '12';
 let updShown = false;
 async function updCheck() {
   if (updShown || !navigator.onLine) return;
@@ -5160,6 +5179,370 @@ setInterval(() => { try { if (document.visibilityState === 'visible' && Store.ui
   try { const u = new URL(location.href); if (u.searchParams.get('open') === 'book') { u.searchParams.delete('open'); history.replaceState(null, '', u.pathname + u.search + u.hash); ui.drawer = 'book'; render(); return true; } } catch (e) {}
   return _ofu3();
 }; }
+
+// ================= v12: a melhor agenda do mundo =================
+const V12 = { rt: null, rtFam: null };
+const drawerShell = (id, title, body) => `<div class="scrim" data-act="close"></div><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="${id}"><header><h2 id="${id}">${title}</h2><button type="button" class="xbtn" data-act="close" aria-label="Fechar">${I.x}</button></header>${body}</aside>`;
+function findEv(id, k) {
+  const ks = [k, key(ui.date)].filter(Boolean);
+  for (const kk of ks) { const e = getDay(kk).events.find(x => x.id === id); if (e) return { k: kk, e }; }
+  for (const [p, v] of Store.all('days/')) { const e = ((v && v.events) || []).find(x => x.id === id); if (e) return { k: p.slice(5), e }; }
+  return null;
+}
+
+// ---------- 3. categorias ----------
+const CATS = { trab: ['Trabalho', '#3b82c4', '💼'], pess: ['Pessoal', '#2fa36b', '🌿'], saude: ['Saúde', '#d64545', '❤️'], estudo: ['Estudo', '#8b5cf6', '📚'], fam: ['Família', '#e08a1e', '👨‍👩‍👧'], lazer: ['Lazer', '#c99a2e', '🎉'] };
+const CAT_WORDS = { trabalho: 'trab', trab: 'trab', pessoal: 'pess', saude: 'saude', saúde: 'saude', medico: 'saude', estudo: 'estudo', faculdade: 'estudo', escola: 'estudo', familia: 'fam', família: 'fam', lazer: 'lazer', ferias: 'lazer', férias: 'lazer' };
+function catOf(e) {
+  if (!e) return '';
+  if (e.cat && CATS[e.cat]) return e.cat;
+  if (e.kind === 'class' || e.gig === 'uni') return 'estudo';
+  if (e.gig === 'fam') return 'fam';
+  if (e.kind === 'birthday' || e.gig === 'jantares' || e.gig === true || e.gig === 'ecra') return 'lazer';
+  if (e.kind === 'gcal') return e.cat || '';
+  return '';
+}
+function evParse(e) {
+  if (!e || typeof e.title !== 'string') return e;
+  e.title = e.title.replace(/(^|\s)#([\p{L}]{3,12})(?=\s|$)/gu, (m, sp, w) => { const c = CAT_WORDS[w.toLowerCase()]; if (c) { e.cat = c; return sp; } return m; }).replace(/\s{2,}/g, ' ').trim() || e.title;
+  return e;
+}
+{ const _ss = Store.set.bind(Store); Store.set = function (p, d, delay) { try { if (/^days\//.test(p) && d && Array.isArray(d.events)) d.events.forEach(evParse); if (/^repeats\//.test(p) && d) evParse(d); } catch (e) {} return _ss(p, d, delay); }; }
+function weekHours(m0) {
+  const out = {}; let tot = 0;
+  for (let i = 0; i < 7; i++) {
+    const d = addDays(m0, i); if (d < START) continue;
+    eventsOn(d).filter(e => e.time && e.kind !== 'birthday').forEach(e => { const c = catOf(e) || 'none', m = evDur(e); out[c] = (out[c] || 0) + m; tot += m; });
+    const f = +getDay(key(d)).focus || 0; if (f) { out.focus = (out.focus || 0) + f; }
+  }
+  return { out, tot };
+}
+PRO_DRAWERS.time = function () {
+  const m0 = monday(realToday()), a = weekHours(m0), b = weekHours(addDays(m0, -7));
+  const names = Object.assign({ none: ['Sem categoria', '#8a8f98', '·'], focus: ['Foco', '#0f766e', '🎯'] }, CATS);
+  const ks = Object.keys(names).filter(k => a.out[k] || b.out[k]).sort((x, y) => (a.out[y] || 0) - (a.out[x] || 0));
+  const mx = Math.max(60, ...ks.map(k => Math.max(a.out[k] || 0, b.out[k] || 0)));
+  const row = k => { const n = names[k], v = a.out[k] || 0, w = b.out[k] || 0, dif = v - w; return `<div class="tmrow"><span class="tmn">${n[2]} ${n[0]}</span><span class="tmb"><i style="width:${(v / mx * 100).toFixed(1)}%;background:${n[1]}"></i><i class="prev" style="width:${(w / mx * 100).toFixed(1)}%"></i></span><span class="tmv"><b>${durTxt(v)}</b><small>${dif ? (dif > 0 ? '▲ ' : '▼ ') + durTxt(Math.abs(dif)) : '='}</small></span></div>`; };
+  return drawerShell('tmH', '⏳ Para onde foi o tempo', `<p class="status" style="margin:0">Esta semana, por categoria. A barra fina é a semana passada.</p>
+    <div class="tmtot"><b>${durTxt(a.tot)}</b><small>marcados esta semana</small></div>
+    ${ks.length ? ks.map(row).join('') : '<p class="empty">Ainda não há compromissos com hora esta semana.</p>'}
+    <p class="status" style="margin:0">Para dar categoria: toque num compromisso, ou escreva <b>#trabalho</b>, <b>#saúde</b>, <b>#estudo</b>, <b>#família</b>, <b>#lazer</b> ou <b>#pessoal</b> na escrita rápida.</p>`);
+};
+
+// ---------- 1. hora de sair ----------
+const MODES = { car: ['🚗', 'de carro'], transit: ['🚇', 'de transportes'], walk: ['🚶', 'a pé'], bike: ['🚲', 'de bicicleta'] };
+async function geocode(q) {
+  const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=pt&q=' + encodeURIComponent(q));
+  const j = await r.json(); if (!j || !j[0]) return null;
+  return { lat: +(+j[0].lat).toFixed(5), lon: +(+j[0].lon).toFixed(5), name: String(j[0].display_name || q).split(',').slice(0, 3).join(',').trim() };
+}
+function hereNow() { return new Promise(res => { if (!navigator.geolocation) return res(null); navigator.geolocation.getCurrentPosition(p => res({ lat: +p.coords.latitude.toFixed(5), lon: +p.coords.longitude.toFixed(5) }), () => res(null), { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }); }); }
+async function travelMin(from, to, mode) {
+  const km = kmRaw(from, to);
+  const est = Math.round(mode === 'walk' ? km * 1.25 / 4.8 * 60 : mode === 'bike' ? km * 1.25 / 14 * 60 : mode === 'transit' ? km * 1.35 / 20 * 60 + 12 : km * 1.3 / 32 * 60 + 4);
+  if (mode === 'transit') return { min: Math.max(5, est), est: true };
+  const prof = { car: 'routed-car/route/v1/driving', walk: 'routed-foot/route/v1/foot', bike: 'routed-bike/route/v1/bike' }[mode];
+  try {
+    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 9000);
+    const r = await fetch(`https://routing.openstreetmap.de/${prof}/${from.lon},${from.lat};${to.lon},${to.lat}?overview=false`, { signal: ctl.signal }); clearTimeout(tm);
+    const j = await r.json(), s = j && j.routes && j.routes[0] && j.routes[0].duration;
+    if (s > 0) return { min: Math.max(1, Math.round(s / 60 * (mode === 'car' ? 1.2 : 1))), est: false };
+  } catch (e) {}
+  return { min: Math.max(1, est), est: true };
+}
+async function travelFor(k, id, useHere) {
+  const f = findEv(id, k); if (!f || !f.e.place || !f.e.time) return false;
+  const e = f.e, home = settings().home;
+  let from = !useHere && home ? home : await hereNow(), fromN = !useHere && home ? 'casa' : 'aqui';
+  if (!from && home) { from = home; fromN = 'casa'; }
+  if (!from) { toast('Não sei de onde parte. Defina a sua casa ou permita a localização.'); return false; }
+  const mode = e.mode || 'car', t = await travelMin(from, e.place, mode), buf = mode === 'transit' ? 10 : 5;
+  const day = getDay(f.k), ev = day.events.find(x => x.id === id); if (!ev) return false;
+  ev.trav = { min: t.min, mode, est: t.est, from: fromN, leave: minToHm(Math.max(0, hmToMin(ev.time) - t.min - buf)), at: Date.now() };
+  saveDay(f.k, day); render(); return true;
+}
+function leaveTxt(e) { const t = e.trav; if (!t || !e.time) return ''; return `${MODES[t.mode][0]} ${durTxt(t.min)}${t.est ? ' (aprox.)' : ''} · sair às ${t.leave}`; }
+// timeline: travel block before the event
+{ const _db = dayBlocks; dayBlocks = function (d) { const bl = _db(d); try { const day = getDay(key(d)); day.events.forEach(e => { if (e.trav && e.time) { const s = hmToMin(e.trav.leave); bl.push({ s, e: hmToMin(e.time), title: `${MODES[e.trav.mode][0]} Sair para ${e.title}`, gig: 'trav', id: 'tr' + e.id, trav: true }); } }); bl.sort((a, b) => a.s - b.s || (a.trav ? -1 : 1)); } catch (e) {} return bl; }; }
+function leavePushRows() {
+  const out = [], now = Date.now(), t0 = realToday();
+  for (let i = 0; i < 3; i++) { const d = addDays(t0, i); if (d < START) continue; getDay(key(d)).events.forEach(e => { if (!e.trav || !e.time) return; const at = pushAt(d, e.trav.leave) - 10 * 60000; if (at <= now) return; out.push({ id: `go|${e.id}|${key(d)}|${e.trav.leave}`, at, title: `${MODES[e.trav.mode][0]} Saia daqui a 10 min`, body: `${e.title} às ${e.time}${e.place && e.place.name ? ' · ' + e.place.name.split(',')[0] : ''}. ${durTxt(e.trav.min)} ${MODES[e.trav.mode][1]}.`, url: './' }); }); }
+  return out;
+}
+// refresh today's travel from where you are, at most every 20 min while the app is open
+setInterval(() => { try { if (document.hidden || !Store.uid) return; const k = key(realToday()), n = nowMin(); getDay(k).events.forEach(e => { if (e.trav && e.place && e.time && e.trav.from === 'aqui' && Date.now() - (e.trav.at || 0) > 20 * 60000) { const left = hmToMin(e.time) - n; if (left > 0 && left < 240) travelFor(k, e.id, true); } }); } catch (e) {} }, 120000);
+
+// ---------- 5 + 9. detalhe do compromisso: notas, lista, local, categoria, fuso ----------
+const TZS = [['', 'Hora de Portugal'], ['Atlantic/Azores', 'Açores'], ['Europe/London', 'Londres'], ['Europe/Madrid', 'Madrid · Paris · Roma · Berlim'], ['Europe/Athens', 'Atenas'], ['Africa/Luanda', 'Luanda'], ['Africa/Maputo', 'Maputo'], ['Atlantic/Cape_Verde', 'Cabo Verde'], ['America/Sao_Paulo', 'São Paulo'], ['America/New_York', 'Nova Iorque'], ['America/Los_Angeles', 'Los Angeles'], ['Asia/Dubai', 'Dubai'], ['Asia/Tokyo', 'Tóquio'], ['Australia/Sydney', 'Sydney']];
+const HOME_TZ = () => settings().homeTz || 'Europe/Lisbon';
+const DEV_TZ = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Lisbon'; } catch (e) { return 'Europe/Lisbon'; } };
+function tzOff(tz, ms) { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date(ms)).map(x => [x.type, x.value])); return Math.round((Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute) - Math.floor(ms / 60000) * 60000) / 60000); }
+function zoneToHome(k, t, tz) { // a time typed in another zone -> date+time in the home zone
+  const [y, m, d] = k.split('-').map(Number), [h, mi] = t.split(':').map(Number), g = Date.UTC(y, m - 1, d, h, mi), inst = g - tzOff(tz, g) * 60000, hm2 = inst + tzOff(HOME_TZ(), inst) * 60000, x = new Date(hm2);
+  return { k: `${x.getUTCFullYear()}-${pad(x.getUTCMonth() + 1)}-${pad(x.getUTCDate())}`, t: `${pad(x.getUTCHours())}:${pad(x.getUTCMinutes())}` };
+}
+function homeToZone(k, t, tz) { const [y, m, d] = k.split('-').map(Number), [h, mi] = t.split(':').map(Number), g = Date.UTC(y, m - 1, d, h, mi), inst = g - tzOff(HOME_TZ(), g) * 60000, x = new Date(inst + tzOff(tz, inst) * 60000); return { k: `${x.getUTCFullYear()}-${pad(x.getUTCMonth() + 1)}-${pad(x.getUTCDate())}`, t: `${pad(x.getUTCHours())}:${pad(x.getUTCMinutes())}` }; }
+const tzName = tz => (TZS.find(x => x[0] === tz) || [tz, tz.split('/').pop().replace(/_/g, ' ')])[1];
+const abroad = () => { try { const dz = DEV_TZ(), n = Date.now(); return dz !== HOME_TZ() && tzOff(dz, n) !== tzOff(HOME_TZ(), n) ? dz : ''; } catch (e) { return ''; } };
+PRO_DRAWERS.evd = function () {
+  const f = findEv(ui.evd && ui.evd.id, ui.evd && ui.evd.k); if (!f) return drawerShell('evH', 'Compromisso', '<p class="empty">Este compromisso já não existe.</p>');
+  const e = f.e, ck = e.check || [], s = settings(), tz = e.tz || '', shown = tz && e.time ? homeToZone(f.k, e.time, tz) : null;
+  return drawerShell('evH', esc(e.title), `<form data-form="evd" class="list evdf" style="gap:10px" data-k="${f.k}" data-id="${esc(e.id)}">
+    <label class="dl">O quê<input id="edT" value="${esc(e.title)}" maxlength="140" required></label>
+    <div class="row" style="gap:8px"><label class="dl" style="flex:1">Dia<input id="edD" type="date" value="${shown ? shown.k : f.k}"></label><label class="dl" style="flex:1">Hora${tz ? ' (' + esc(tzName(tz)) + ')' : ''}<input id="edH" type="time" value="${shown ? shown.t : e.time || ''}"></label><label class="dl" style="flex:1">Duração<select id="edDur">${[15, 30, 45, 60, 90, 120, 180, 240, 480].map(n => `<option value="${n}" ${evDur(e) === n ? 'selected' : ''}>${durTxt(n)}</option>`).join('')}</select></label></div>
+    <div><p class="dlh">Categoria</p><div class="chips" role="group" aria-label="Categoria">${Object.entries(CATS).map(([k, c]) => `<button type="button" class="chip catchip" style="--cc:${c[1]}" aria-pressed="${e.cat === k}" data-act="ed-cat" data-v="${k}">${c[2]} ${c[0]}</button>`).join('')}</div></div>
+    <div><p class="dlh">Onde</p><div class="row" style="gap:6px"><input id="edP" value="${esc(e.place ? e.place.q || e.place.name : '')}" placeholder="Morada ou sítio (ex.: Hospital da Luz, Lisboa)" maxlength="120" aria-label="Onde"><button type="button" class="btn small" data-act="ed-place">Procurar</button></div>
+      ${e.place ? `<p class="status" style="margin:6px 0 0">📍 ${esc(e.place.name)} · <a href="https://www.google.com/maps/dir/?api=1&destination=${e.place.lat},${e.place.lon}" target="_blank" rel="noopener">Abrir no mapa</a></p>
+      <div class="chips" role="group" aria-label="Como vai" style="margin-top:8px">${Object.entries(MODES).map(([k, m]) => `<button type="button" class="chip" aria-pressed="${(e.mode || 'car') === k}" data-act="ed-mode" data-v="${k}">${m[0]} ${m[1].replace(/^de |^a /, '')}</button>`).join('')}</div>
+      ${e.trav ? `<div class="leavebox"><b>${leaveTxt(e)}</b><small>a partir ${e.trav.from === 'casa' ? 'de casa' : 'de onde estava'}${e.trav.est ? ' · estimativa' : ''}</small></div>` : ''}
+      <div class="chips" style="margin-top:8px"><button type="button" class="btn small" data-act="ed-trav" data-here="0" ${s.home ? '' : 'disabled'}>🏠 De casa</button><button type="button" class="btn small" data-act="ed-trav" data-here="1">📍 De onde estou</button><button type="button" class="linkbtn" data-act="home-set">${s.home ? 'Mudar a casa' : 'Definir onde é a casa'}</button></div>` : ''}</div>
+    <label class="dl">Fuso horário<select id="edTz">${TZS.map(([z, n]) => `<option value="${z}" ${tz === z ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+    ${tz && e.time ? `<p class="status" style="margin:0">🌍 ${shown.t} em ${esc(tzName(tz))} = <b>${e.time}</b> em Portugal${shown.k !== f.k ? ' (outro dia)' : ''}.</p>` : ''}
+    <label class="dl">Notas<textarea id="edN" rows="4" maxlength="4000" placeholder="O que levar, o que perguntar, resumo da reunião…">${esc(e.notes || '')}</textarea></label>
+    <div><p class="dlh">Lista ${ck.length ? `<small>${ck.filter(x => x.done).length}/${ck.length}</small>` : ''}</p>${ck.map((c, i) => `<label class="subr"><input type="checkbox" data-act="ed-ck" data-i="${i}" ${c.done ? 'checked' : ''}><span class="${c.done ? 'done' : ''}">${esc(c.t)}</span><button type="button" class="xbtn" data-act="ed-ckdel" data-i="${i}" aria-label="Tirar">${I.x}</button></label>`).join('')}
+      <div class="row" style="gap:6px;margin-top:6px"><input id="edCk" placeholder="Juntar à lista (ex.: cartão de cidadão)" maxlength="100" aria-label="Juntar à lista"><button type="button" class="btn small" data-act="ed-ckadd">Juntar</button></div></div>
+    <button type="submit" class="btn primary">Guardar</button></form>`);
+};
+function evdSaveFields(f, extra) { // keep typed values when re-rendering inside the drawer
+  const day = getDay(f.k), e = day.events.find(x => x.id === f.e.id); if (!e) return null;
+  const v = id => { const el = document.getElementById(id); return el ? el.value : null; };
+  const T = v('edT'); if (T != null && T.trim()) e.title = T.trim().slice(0, 140);
+  const N = v('edN'); if (N != null) e.notes = N.slice(0, 4000);
+  const P = v('edP'); if (P != null && e.place && P.trim() !== (e.place.q || e.place.name)) { /* changed text, keep until "Procurar" */ }
+  if (extra) extra(e, day);
+  saveDay(f.k, day); return e;
+}
+
+// ---------- 2. Google Calendar e outros calendários a entrar ----------
+const GCAL_FN = SB_URL + '/functions/v1/agenda-gcal';
+const gcals = () => (settings().gcal || []).filter(x => x && x.url);
+const gcKey = () => 'fa-gcal:' + (Store.uid || '');
+let GC = null; try { GC = JSON.parse(localStorage.getItem(gcKey()) || 'null'); } catch (e) {}
+function gcCache() { if (!GC || GC.uid !== Store.uid) { try { GC = JSON.parse(localStorage.getItem(gcKey()) || 'null'); } catch (e) { GC = null; } } return GC && GC.uid === Store.uid ? GC : { evs: {}, at: 0, err: '' }; }
+async function gcalSync(force) {
+  const L = gcals(); if (!Store.sb || !Store.uid || !navigator.onLine) return;
+  const c = gcCache(); if (!force && Date.now() - (c.at || 0) < 55 * 60000 && c.n === L.length) return;
+  if (!L.length) { GC = { uid: Store.uid, evs: {}, at: Date.now(), n: 0 }; try { localStorage.setItem(gcKey(), JSON.stringify(GC)); } catch (e) {} return; }
+  let tok = ''; try { const { data } = await Store.sb.auth.getSession(); tok = data && data.session && data.session.access_token || ''; } catch (e) {}
+  const evs = {}, from = addDays(realToday(), -30), to = addDays(realToday(), 200); let err = '';
+  for (const g of L) {
+    try {
+      const r = await fetch(GCAL_FN, { method: 'POST', headers: { 'content-type': 'application/json', ...(tok ? { Authorization: 'Bearer ' + tok } : {}), apikey: SB_KEY }, body: JSON.stringify({ url: g.url }) });
+      if (!r.ok) { err = g.name || 'calendário'; continue; }
+      const tx = await r.text();
+      icsParse(tx).forEach(ev => { const title = icsTxt((ev.SUMMARY || {}).val || 'Sem título'); if ((ev.STATUS || {}).val === 'CANCELLED') return; const en = ev.DTEND ? icsDate(ev.DTEND) : null, st = icsDate(ev.DTSTART || {});
+        let dur = 60; if (st && en && st.time && en.time) { const dd = Math.round((en.d - st.d) / 864e5); dur = Math.max(5, dd * 1440 + hmToMin(en.time) - hmToMin(st.time)); }
+        const loc = icsTxt((ev.LOCATION || {}).val || '');
+        icsOccur(ev, from, to).forEach(o => { const k = key(o.d); (evs[k] = evs[k] || []).push({ t: o.time, title: title.slice(0, 140), dur: Math.min(dur, 1440), cal: g.id, loc: loc.slice(0, 120) }); }); });
+    } catch (e) { err = g.name || 'calendário'; }
+  }
+  GC = { uid: Store.uid, evs, at: Date.now(), n: L.length, err }; try { localStorage.setItem(gcKey(), JSON.stringify(GC)); } catch (e) {}
+  render();
+}
+const icsTxt = s => String(s).replace(/\\n/gi, ' ').replace(/\\([,;\\])/g, '$1').trim();
+function gcalOn(d) { const out = []; try { const c = gcCache(), L = (c.evs || {})[key(d)] || [], cs = gcals(), own = getDay(key(d)).events; L.forEach((x, i) => { const g = cs.find(y => y.id === x.cal); if (!g || g.off) return; if (own.some(e => e.time === x.t && e.title === x.title)) return; out.push({ id: `gc${x.cal}${key(d)}${i}`, kind: 'gcal', time: x.t, title: x.title, dur: x.dur, cat: g.cat || '', cal: g.name, loc: x.loc }); }); } catch (e) {} return out; }
+setTimeout(() => gcalSync().catch(() => {}), 4000); setInterval(() => { if (!document.hidden) gcalSync().catch(() => {}); }, 10 * 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) gcalSync().catch(() => {}); });
+PRO_DRAWERS.gcal = function () {
+  const L = gcals(), c = gcCache();
+  return drawerShell('gcH', '🔄 Trazer o Google Calendar', `${L.length ? `<div class="list">${L.map(g => `<div class="exrow"><span style="flex:1;min-width:0"><b>${esc(g.name)}</b><small class="status" style="display:block">${Object.values(c.evs || {}).flat().filter(x => x.cal === g.id).length} compromissos · ${g.cat && CATS[g.cat] ? CATS[g.cat][2] + ' ' + CATS[g.cat][0] : 'sem categoria'}</small></span><button type="button" class="xbtn" data-act="gc-del" data-id="${esc(g.id)}" aria-label="Tirar ${esc(g.name)}">${I.x}</button></div>`).join('')}</div>
+    <p class="status" style="margin:0">${c.at ? 'Atualizado ' + agoTxt(new Date(c.at).toISOString()) : 'Ainda não atualizado'}${c.err ? ' · ⚠️ não deu para ler: ' + esc(c.err) : ''}. Atualiza sozinho de hora a hora.</p><button type="button" class="btn small" data-act="gc-now">Atualizar agora</button>` : ''}
+    <form data-form="gcal" class="list" style="gap:8px"><label class="dl">Nome<input id="gcN" placeholder="Ex.: Trabalho" maxlength="40" required></label><label class="dl">Endereço secreto (iCal)<input id="gcU" placeholder="https://calendar.google.com/calendar/ical/…/basic.ics" required inputmode="url" autocomplete="off"></label>
+      <label class="dl">Categoria<select id="gcC"><option value="">Sem categoria</option>${Object.entries(CATS).map(([k, x]) => `<option value="${k}">${x[2]} ${x[0]}</option>`).join('')}</select></label><button type="submit" class="btn primary">Juntar calendário</button></form>
+    <h3>Onde encontrar o endereço</h3><ol class="steps"><li>No computador, abra <a href="https://calendar.google.com/calendar/r/settings" target="_blank" rel="noopener">calendar.google.com › Definições</a>.</li><li>À esquerda, em <b>Definições dos meus calendários</b>, clique no calendário.</li><li>Desça até <b>Integrar calendário</b> e copie o <b>Endereço secreto no formato iCal</b>.</li><li>Cole aqui. Os compromissos aparecem a dourado e só se mudam no Google.</li></ol>
+    <p class="status" style="margin:0">Também serve para Outlook e iCloud (calendário publicado). O endereço fica só na sua conta.</p>`);
+};
+
+// ---------- 4. planear a semana ----------
+const wpKey = d => 'wplan/' + key(monday(d));
+const getWp = d => Object.assign({ prios: [] }, clone(Store.get(wpKey(d)) || {}));
+function wpCard(d) {
+  const w = getWp(d); if (!w.prios.length) return '';
+  return `<section class="card wpcard"><h3>⭐ Prioridades da semana</h3>${w.prios.map((p, i) => `<label class="subr"><input type="checkbox" data-act="wp-tog" data-i="${i}" data-k="${key(monday(d))}" ${p.done ? 'checked' : ''}><span class="${p.done ? 'done' : ''}">${esc(p.t)}</span></label>`).join('')}</section>`;
+}
+function wpBanner(d) {
+  if (!sameDay(d, realToday())) return '';
+  const wd = d.getDay(), h = new Date().getHours();
+  const target = wd === 0 && h >= 16 ? addDays(d, 1) : wd === 1 ? d : null; if (!target) return '';
+  if (getWp(target).at) return '';
+  return `<button type="button" class="probanner" data-act="wp-open" data-k="${key(monday(target))}">🗓️ <span><b>Planear a semana</b> · 5 minutos para começar bem</span></button>`;
+}
+PRO_DRAWERS.wplan = function () {
+  const m0 = ui.wpK ? fromKey(ui.wpK) : monday(addDays(realToday(), realToday().getDay() === 0 ? 1 : 0)), w = getWp(m0), step = ui.wpS || 1, pm = addDays(m0, -7);
+  const last = []; for (let i = 0; i < 7; i++) { const d = addDays(pm, i); if (d < START) continue; getDay(key(d)).tasks.forEach(t => last.push(Object.assign({ k: key(d) }, t))); }
+  const done = last.filter(t => t.done).length, open = last.filter(t => !t.done && !t.moved);
+  const evs = []; for (let i = 0; i < 7; i++) { const d = addDays(m0, i); if (d < START) continue; eventsOn(d).filter(e => e.kind !== 'class').forEach(e => evs.push([d, e])); }
+  const hrs = weekHours(m0);
+  const dots = `<div class="wpdots">${[1, 2, 3].map(n => `<i class="${n <= step ? 'on' : ''}"></i>`).join('')}</div>`;
+  let body = '';
+  if (step === 1) body = `<h3>1. A semana que passou</h3><p class="wpbig">✅ <b>${done}</b> ${done === 1 ? 'tarefa feita' : 'tarefas feitas'}${open.length ? ` · <b>${open.length}</b> por fazer` : ''}</p>
+    ${open.length ? `<p class="status" style="margin:0">Escolha o que passa para esta semana:</p>${open.slice(0, 20).map(t => `<div class="tkrow"><span class="tkt" style="cursor:default">${taskBadge(t)}${esc(t.t)}</span><button type="button" class="btn small" data-act="wp-carry" data-k="${t.k}" data-id="${esc(t.id)}">Para segunda</button><button type="button" class="btn small" data-act="wp-sd" data-k="${t.k}" data-id="${esc(t.id)}">Algum dia</button></div>`).join('')}` : '<p class="empty">Nada ficou por fazer. 👏</p>'}`;
+  else if (step === 2) body = `<h3>2. O que vem aí</h3><p class="status" style="margin:0">${evs.length} compromissos · ${durTxt(hrs.tot)} marcados</p><div class="list">${evs.slice(0, 40).map(([d, e]) => `<div class="ev"><span class="t">${WD_S[(d.getDay() + 6) % 7]} ${e.time || ''}</span><span style="flex:1;min-width:0">${esc(e.title)}</span></div>`).join('') || '<p class="empty">Semana livre.</p>'}</div>`;
+  else body = `<h3>3. As 3 prioridades</h3><p class="status" style="margin:0">Se só fizer três coisas esta semana, quais são?</p>${[0, 1, 2].map(i => `<input class="wpin" id="wp${i}" maxlength="100" value="${esc((w.prios[i] || {}).t || '')}" placeholder="Prioridade ${i + 1}" aria-label="Prioridade ${i + 1}">`).join('')}`;
+  return drawerShell('wpH', `🗓️ Semana de ${m0.getDate()} ${MONTHS[m0.getMonth()].slice(0, 3)}`, `${dots}${body}<div class="row" style="gap:8px;margin-top:6px">${step > 1 ? '<button type="button" class="btn" data-act="wp-step" data-v="-1">‹ Voltar</button>' : ''}<button type="button" class="btn primary" style="flex:1" data-act="${step < 3 ? 'wp-step' : 'wp-done'}" data-v="1">${step < 3 ? 'Seguinte ›' : 'Começar a semana ✨'}</button></div>`);
+};
+function wpPushRows() { const out = [], now = Date.now(), t0 = realToday(); for (let i = 0; i < 8; i++) { const d = addDays(t0, i); if (d.getDay() !== 0) continue; const at = pushAt(d, '19:00'); if (at > now && !getWp(addDays(d, 1)).at) out.push({ id: 'wp|' + key(d), at, title: '🗓️ Planear a semana', body: '5 minutos para ver o que vem aí e escolher as 3 prioridades.', url: '?open=wplan' }); } return out; }
+
+// ---------- 8. objetivos do trimestre ----------
+const qOf = d => `${d.getFullYear()}-Q${Math.floor(d.getMonth() / 3) + 1}`;
+const getQ = q => Object.assign({ items: [] }, clone(Store.get('qgoals/' + q) || {}));
+const slug = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '').slice(0, 16);
+function qProgress(q, g) {
+  const [y, n] = q.split('-Q').map(Number), a = new Date(y, (n - 1) * 3, 1), b = new Date(y, n * 3, 0); let tot = 0, done = 0;
+  for (let d = a < START ? START : a; d <= b; d = addDays(d, 1)) getDay(key(d)).tasks.forEach(t => { if ((t.tags || []).includes(g.tag)) { tot++; if (t.done) done++; } });
+  vcoll('someday').forEach(t => { if ((t.tags || []).includes(g.tag)) tot++; });
+  if (g.done) return { tot, done, pct: 100 };
+  return { tot, done, pct: tot ? Math.round(done / tot * 100) : 0 };
+}
+function qCard() {
+  const q = qOf(realToday()), G = getQ(q), [y, n] = q.split('-Q');
+  return `<section class="card qcard"><h3>🎯 Objetivos do ${n}.º trimestre <small class="status">${y}</small></h3>
+    ${G.items.map(g => { const p = qProgress(q, g); return `<div class="qrow"><div class="qh"><b class="${g.done ? 'done' : ''}">${esc(g.t)}</b><span class="tag">#${esc(g.tag)}</span><span class="qp">${p.pct}%</span></div><div class="habbar"><i style="width:${p.pct}%"></i></div><small class="status">${p.tot ? `${p.done} de ${p.tot} tarefas` : `Junte tarefas com <b>#${esc(g.tag)}</b>`} · <button type="button" class="linkbtn" data-act="qg-done" data-id="${esc(g.id)}">${g.done ? 'Reabrir' : 'Concluído ✔️'}</button> · <button type="button" class="linkbtn" data-act="qg-del" data-id="${esc(g.id)}">${ui.confirmDel === 'qg' + g.id ? 'Confirmar' : 'Apagar'}</button></small></div>`; }).join('')}
+    <form data-form="qgoal" class="row" style="gap:6px;margin-top:8px"><input id="qgIn" placeholder="Novo objetivo (ex.: Correr 10 km)" maxlength="80" aria-label="Novo objetivo do trimestre"><button type="submit" class="btn icon" aria-label="Juntar objetivo">${I.plus}</button></form></section>`;
+}
+{ const _vt = vTasks; vTasks = function () { const h = _vt(); try { return h.replace('<div class="vgrid tkview">', '<div class="vgrid tkview">' + qCard()); } catch (e) { return h; } }; }
+
+// ---------- 7. lixo recuperável e desfazer ----------
+const TRASH_DAYS = 30;
+let delCtx = null;
+const trashAll = () => vcoll('trash').sort((a, b) => b.at - a.at);
+function trashPut(x) { const id = uid(); Store.set('trash/' + id, Object.assign({ at: Date.now() }, x)); undoShow(x.label, id); }
+function trashRestore(id) {
+  const x = Store.get('trash/' + id); if (!x || x.deleted) return false;
+  if (x.kind === 'ev' || x.kind === 'task') { const day = getDay(x.k), L = x.kind === 'ev' ? day.events : day.tasks; if (!L.some(y => y.id === x.item.id)) L.push(x.item); saveDay(x.k, day); }
+  else if (x.kind === 'doc' && x.prev) Store.set(x.path, x.prev);
+  Store.set('trash/' + id, { deleted: true, at: Date.now() }); render(); return true;
+}
+function undoShow(label, id) {
+  let b = document.getElementById('undoBar'); if (!b) { b = document.createElement('div'); b.id = 'undoBar'; b.setAttribute('role', 'status'); document.body.appendChild(b); }
+  b.innerHTML = `<span>🗑️ ${esc(String(label).slice(0, 60))} foi para o lixo</span><button type="button" data-act="undo" data-id="${id}">Desfazer</button>`; b.hidden = false; b.classList.add('on');
+  clearTimeout(undoShow.t); undoShow.t = setTimeout(() => { b.classList.remove('on'); b.hidden = true; }, 7000);
+}
+document.addEventListener('click', ev => {
+  const t = ev.target.closest && ev.target.closest('[data-act]'); if (!t) return; const a = t.dataset.act;
+  if (!/-del$|^rep-skip$/.test(a) || a === 'gc-del' || a === 'ed-ckdel' || a === 'sub-del') return;
+  delCtx = { a, at: Date.now() };
+  if (a === 'ev-del' || a === 'task-del') {
+    const k = key(ui.date), day = getDay(k), L = a === 'ev-del' ? day.events : day.tasks, it = L.find(x => x.id === t.dataset.id); if (!it) return;
+    const snap = clone(it);
+    setTimeout(() => { const d2 = getDay(k), L2 = a === 'ev-del' ? d2.events : d2.tasks; if (!L2.some(x => x.id === snap.id)) trashPut({ kind: a === 'ev-del' ? 'ev' : 'task', k, item: snap, label: snap.title || snap.t || 'Item' }); }, 0);
+  }
+}, true);
+{ const _ss = Store.set.bind(Store); Store.set = function (p, d, delay) {
+  try {
+    if (d && d.deleted && delCtx && Date.now() - delCtx.at < 2500 && !/^(trash|loc|voice|book|feed|backup|settings|days)\//.test(p)) {
+      const prev = Store.get(p); if (prev && !prev.deleted) { const label = prev.title || prev.name || prev.t || prev.artist || prev.text || 'Item'; delCtx = null; const r = _ss(p, d, delay); trashPut({ kind: 'doc', path: p, prev: clone(prev), label: String(label) }); return r; }
+    }
+  } catch (e) {}
+  return _ss(p, d, delay);
+}; }
+let trashPurged = false;
+AFTER.push(() => { if (trashPurged || !Store.loadedOnce) return; trashPurged = true; const lim = Date.now() - TRASH_DAYS * 864e5; Store.all('trash/').forEach(([p, v]) => { if (v && !v.deleted && v.at < lim) Store.set(p, { deleted: true, at: Date.now() }); }); });
+PRO_DRAWERS.trash = function () {
+  const L = trashAll();
+  return drawerShell('trH', '🗑️ Lixo', `<p class="status" style="margin:0">O que apagar fica aqui ${TRASH_DAYS} dias. Depois desaparece sozinho.</p>
+    ${L.length ? `<div class="list">${L.map(x => `<div class="exrow"><span style="flex:1;min-width:0"><b>${esc(x.label)}</b><small class="status" style="display:block">${x.kind === 'ev' ? 'Compromisso' : x.kind === 'task' ? 'Tarefa' : 'Item'}${x.k ? ' de ' + longDate(fromKey(x.k)) : ''} · apagado ${agoTxt(new Date(x.at).toISOString()).replace('há', 'há')}</small></span><button type="button" class="btn small" data-act="tr-res" data-id="${esc(x.id)}">Recuperar</button></div>`).join('')}</div><button type="button" class="btn small" data-act="tr-empty">${ui.confirmDel === 'trash' ? 'Tem a certeza? Toque outra vez' : 'Esvaziar o lixo'}</button>` : '<p class="empty">O lixo está vazio.</p>'}`);
+};
+const agoLong = ms => { const d = Math.floor((Date.now() - ms) / 864e5); return d < 1 ? agoTxt(new Date(ms).toISOString()) : d === 1 ? 'ontem' : `há ${d} dias`; };
+
+// ---------- 6. Família em tempo real ----------
+function rtFam() {
+  try {
+    if (!Store.sb || typeof Store.sb.channel !== 'function' || !Store.uid) return;
+    const cur = Fam.cur || null; if (V12.rtFam === cur) return;
+    if (V12.rt) { try { Store.sb.removeChannel(V12.rt); } catch (e) {} V12.rt = null; }
+    V12.rtFam = cur; if (!cur) return;
+    let tm = null;
+    V12.rt = Store.sb.channel('fam-' + cur).on('postgres_changes', { event: '*', schema: 'public', table: 'fam_docs', filter: 'fam_id=eq.' + cur }, p => { if (p && p.new && p.new.updated_by === Store.uid) return; clearTimeout(tm); tm = setTimeout(() => Fam.load(), 600); }).subscribe();
+  } catch (e) {}
+}
+setInterval(rtFam, 4000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { try { if (Store.uid && Fam.cur) Fam.load(); } catch (e) {} } });
+
+// ---------- 10. letra maior ----------
+{ const _ap = applySettings; applySettings = function () { const r = _ap.apply(this, arguments); try { const z = +settings().fz || 1; document.documentElement.style.setProperty('--fz', z); document.documentElement.classList.toggle('fzb', z > 1); } catch (e) {} return r; }; }
+
+// ---------- rows, day bar, push ----------
+{ const _er = evRow; evRow = function (e) {
+  if (e.kind === 'gcal') return `<div class="ev gcev" style="--cc:${(CATS[e.cat] || [0, '#c99a2e'])[1]}"><span class="t">${esc(e.time || '—')}</span><span style="flex:1;min-width:0">${esc(e.title)}<span class="rep" style="display:block">📅 ${esc(e.cal || 'Google')}${e.loc ? ' · ' + esc(e.loc) : ''}</span></span></div>`;
+  let h = _er(e);
+  try {
+    const own = !e.rep && !e.gig && e.kind !== 'birthday' && e.kind !== 'class' && findEv(e.id);
+    const c = catOf(e), bits = [];
+    if (own) { const x = own.e; if (x.trav) bits.push(`<span class="evchip go">${leaveTxt(x)}</span>`); else if (x.place) bits.push(`<span class="evchip">📍 ${esc(x.place.name.split(',')[0])}</span>`); if (x.notes) bits.push('<span class="evchip">📝</span>'); if ((x.check || []).length) bits.push(`<span class="evchip">☑ ${x.check.filter(y => y.done).length}/${x.check.length}</span>`); if (x.tz && x.time) bits.push(`<span class="evchip">🌍 ${homeToZone(own.k, x.time, x.tz).t} ${esc(tzName(x.tz).split(' ')[0])}</span>`); }
+    const ab = abroad(); if (ab && e.time && own) bits.push(`<span class="evchip">aqui ${homeToZone(own.k, e.time, ab).t}</span>`);
+    if (c) h = h.replace('<div class="ev ', `<div style="--cc:${CATS[c][1]}" class="ev hascat `);
+    if (own) h = h.replace('<span style="flex:1;min-width:0">', `<span style="flex:1;min-width:0" class="evopen" data-act="evd" data-id="${esc(e.id)}" data-k="${own.k}" role="button" tabindex="0">`);
+    if (bits.length) { const o = h.indexOf('<span style="flex:1;min-width:0"'), te = esc(e.title), i = o < 0 ? -1 : h.indexOf(te, o); if (i >= 0) h = h.slice(0, i + te.length) + `<span class="evchips">${bits.join('')}</span>` + h.slice(i + te.length); }
+  } catch (err) {}
+  return h;
+}; }
+function abroadBanner() { const ab = abroad(); if (!ab) return ''; const n = Date.now(), dif = (tzOff(ab, n) - tzOff(HOME_TZ(), n)) / 60; return `<div class="probanner" style="cursor:default">🌍 <span>Está em <b>${esc(tzName(ab))}</b> (${dif > 0 ? '+' : '−'}${Math.abs(dif)} h). As horas da agenda são de Portugal; ao lado vê a hora daí. Os avisos chegam à hora certa.</span></div>`; }
+{ const _edb3 = extDayBar; extDayBar = function (d) { let pre = ''; try { pre = abroadBanner() + wpBanner(d) + wpCard(d); } catch (e) {} return pre + _edb3(d); }; }
+{ const _prx3 = pushRows; pushRows = function () {
+  const out = _prx3(); try { [...leavePushRows(), ...wpPushRows()].forEach(x => out.push(pushRow(x))); const ab = abroad(); if (ab) { out.forEach(r => { if (/^(ev|go)\|/.test(r.id)) { const t = Date.parse(r.at), shift = (tzOff(ab, t) - tzOff(HOME_TZ(), t)) * 60000; r.at = new Date(t + shift).toISOString(); } }); } } catch (e) {}
+  return out; }; }
+{ const _ofu4 = openFromUrl; openFromUrl = function () { try { const u = new URL(location.href); if (u.searchParams.get('open') === 'wplan') { u.searchParams.delete('open'); history.replaceState(null, '', u.pathname + u.search + u.hash); ui.wpK = null; ui.wpS = 1; ui.drawer = 'wplan'; render(); return true; } } catch (e) {} return _ofu4(); }; }
+
+// ---------- events ----------
+document.addEventListener('click', async ev => {
+  const t = ev.target.closest('[data-act]'); if (!t) return; const a = t.dataset.act;
+  const F = () => findEv(ui.evd && ui.evd.id, ui.evd && ui.evd.k);
+  if (a === 'evd') { ui.evd = { id: t.dataset.id, k: t.dataset.k }; ui.drawer = 'evd'; render(); return; }
+  if (a === 'ed-cat') { const f = F(); if (!f) return; evdSaveFields(f, e => { e.cat = e.cat === t.dataset.v ? '' : t.dataset.v; }); render(); return; }
+  if (a === 'ed-mode') { const f = F(); if (!f) return; evdSaveFields(f, e => { e.mode = t.dataset.v; }); render(); if (f.e.trav) travelFor(f.k, f.e.id, f.e.trav.from === 'aqui'); return; }
+  if (a === 'ed-place') { const f = F(); if (!f) return; const q = ($('#edP').value || '').trim(); if (!q) { evdSaveFields(f, e => { delete e.place; delete e.trav; }); render(); return; } t.disabled = true; t.textContent = 'A procurar…'; let p = null; try { p = await geocode(q); } catch (e) {} if (!p) { toast('Não encontrei esse sítio. Experimente juntar a cidade.'); render(); return; } evdSaveFields(f, e => { e.place = Object.assign({ q }, p); delete e.trav; }); render(); const ok = await travelFor(f.k, f.e.id, !settings().home); if (ok) toast('Já sabe a que horas sair. 🚗'); return; }
+  if (a === 'ed-trav') { const f = F(); if (!f) return; evdSaveFields(f); t.textContent = 'A calcular…'; await travelFor(f.k, f.e.id, t.dataset.here === '1'); return; }
+  if (a === 'home-set') { const p = await hereNow(); if (!p) { toast('Permita a localização para marcar a casa.'); return; } saveSettings({ home: p }); toast('Casa marcada aqui. 🏠'); render(); return; }
+  if (a === 'ed-ck') { const f = F(); if (!f) return; evdSaveFields(f, e => { const c = (e.check || [])[+t.dataset.i]; if (c) c.done = !c.done; }); render(); return; }
+  if (a === 'ed-ckdel') { const f = F(); if (!f) return; evdSaveFields(f, e => { (e.check || []).splice(+t.dataset.i, 1); }); render(); return; }
+  if (a === 'ed-ckadd') { const f = F(), v = ($('#edCk').value || '').trim(); if (!f || !v) return; evdSaveFields(f, e => { e.check = (e.check || []).concat([{ t: v.slice(0, 100), done: false }]).slice(0, 40); }); render(); setTimeout(() => { const i = $('#edCk'); if (i) i.focus(); }, 30); return; }
+  if (a === 'time-open') { ui.drawer = 'time'; render(); return; }
+  if (a === 'gc-open') { ui.drawer = 'gcal'; render(); return; }
+  if (a === 'gc-now') { t.textContent = 'A atualizar…'; await gcalSync(true); toast(gcCache().err ? 'Um dos calendários não respondeu. Confirme o endereço.' : 'Calendários atualizados.'); return; }
+  if (a === 'gc-del') { saveSettings({ gcal: gcals().filter(g => g.id !== t.dataset.id) }); await gcalSync(true); render(); return; }
+  if (a === 'wp-open') { ui.wpK = t.dataset.k || null; ui.wpS = 1; ui.drawer = 'wplan'; render(); return; }
+  if (a === 'wp-step') { const m0 = ui.wpK ? fromKey(ui.wpK) : null; if ((ui.wpS || 1) === 3) wpSave(); ui.wpS = Math.max(1, Math.min(3, (ui.wpS || 1) + +t.dataset.v)); if (m0) ui.wpK = key(m0); render(); return; }
+  if (a === 'wp-done') { wpSave(true); ui.drawer = null; render(); toast('Boa semana! ✨'); try { celebrateSafe(); } catch (e) {} return; }
+  if (a === 'wp-carry' || a === 'wp-sd') { const day = getDay(t.dataset.k), it = day.tasks.find(x => x.id === t.dataset.id); if (!it) return; it.moved = true; it.done = false; saveDay(t.dataset.k, day); const nt = { id: uid(), t: it.t, done: false, p: it.p, tags: it.tags, sub: it.sub }; if (a === 'wp-carry') { const m0 = ui.wpK ? fromKey(ui.wpK) : monday(addDays(realToday(), realToday().getDay() === 0 ? 1 : 0)), k2 = key(clampStart(m0)), d2 = getDay(k2); d2.tasks.push(nt); saveDay(k2, d2); } else Store.set('someday/' + uid(), Object.assign({ at0: Date.now() }, nt)); day.tasks = day.tasks.filter(x => x.id !== it.id); saveDay(t.dataset.k, day); render(); return; }
+  if (a === 'wp-tog') { const p = 'wplan/' + t.dataset.k, w = Object.assign({ prios: [] }, clone(Store.get(p) || {})), x = w.prios[+t.dataset.i]; if (x) { x.done = !x.done; Store.set(p, w); render(); } return; }
+  if (a === 'qg-done') { const q = qOf(realToday()), G = getQ(q), g = G.items.find(x => x.id === t.dataset.id); if (g) { g.done = !g.done; Store.set('qgoals/' + q, G); if (g.done) { try { celebrateSafe(); } catch (e) {} } render(); } return; }
+  if (a === 'qg-del') { const id = t.dataset.id; if (ui.confirmDel !== 'qg' + id) { ui.confirmDel = 'qg' + id; render(); return; } ui.confirmDel = null; const q = qOf(realToday()), G = getQ(q); G.items = G.items.filter(x => x.id !== id); Store.set('qgoals/' + q, G); render(); return; }
+  if (a === 'undo') { if (trashRestore(t.dataset.id)) { toast('Recuperado. ↩️'); const b = document.getElementById('undoBar'); if (b) { b.classList.remove('on'); b.hidden = true; } } return; }
+  if (a === 'tr-open') { ui.drawer = 'trash'; render(); return; }
+  if (a === 'tr-res') { if (trashRestore(t.dataset.id)) toast('Recuperado. ↩️'); return; }
+  if (a === 'tr-empty') { if (ui.confirmDel !== 'trash') { ui.confirmDel = 'trash'; render(); return; } ui.confirmDel = null; trashAll().forEach(x => Store.set('trash/' + x.id, { deleted: true, at: Date.now() })); render(); toast('Lixo esvaziado.'); return; }
+  if (a === 'fz') { saveSettings({ fz: +t.dataset.v }); applySettings(); render(); return; }
+});
+function wpSave(final) {
+  const m0 = ui.wpK ? fromKey(ui.wpK) : monday(addDays(realToday(), realToday().getDay() === 0 ? 1 : 0)), p = 'wplan/' + key(m0), w = Object.assign({ prios: [] }, clone(Store.get(p) || {}));
+  const ins = [0, 1, 2].map(i => document.getElementById('wp' + i)); if (ins.some(Boolean)) w.prios = ins.map((el, i) => ({ t: el ? el.value.trim().slice(0, 100) : '', done: (w.prios[i] || {}).done || false })).filter(x => x.t);
+  if (final) w.at = Date.now(); Store.set(p, w); ui.wpK = key(m0);
+}
+document.addEventListener('keydown', ev => { const t = ev.target; if ((ev.key === 'Enter' || ev.key === ' ') && t && t.classList && t.classList.contains('evopen')) { ev.preventDefault(); t.click(); } if (ev.key === 'Enter' && t && t.id === 'edCk') { ev.preventDefault(); const b = document.querySelector('[data-act="ed-ckadd"]'); if (b) b.click(); } });
+document.addEventListener('submit', ev => {
+  const f = ev.target, kind = f && f.dataset && f.dataset.form; if (!kind || !/^(evd|gcal|qgoal)$/.test(kind)) return;
+  ev.preventDefault(); ev.stopImmediatePropagation();
+  if (kind === 'evd') {
+    const fx = findEv(f.dataset.id, f.dataset.k); if (!fx) return;
+    const tz = $('#edTz').value, dIn = $('#edD').value || fx.k, hIn = $('#edH').value || '', dur = +$('#edDur').value || 60;
+    let nk = dIn, nt = hIn; if (tz && hIn && /^\d{4}-\d{2}-\d{2}$/.test(dIn)) { const c = zoneToHome(dIn, hIn, tz); nk = c.k; nt = c.t; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(nk) || fromKey(nk) < START) nk = fx.k;
+    const day = getDay(fx.k), i = day.events.findIndex(x => x.id === fx.e.id); if (i < 0) return;
+    const e = day.events[i], moved = nk !== fx.k, timeCh = nt !== e.time;
+    e.title = ($('#edT').value || e.title).trim().slice(0, 140); e.time = nt; e.dur = dur; e.notes = ($('#edN').value || '').slice(0, 4000); if (tz) e.tz = tz; else delete e.tz; evParse(e);
+    if (moved) { day.events.splice(i, 1); saveDay(fx.k, day); const d2 = getDay(nk); d2.events.push(e); saveDay(nk, d2); } else saveDay(fx.k, day);
+    ui.drawer = null; ui.evd = null; render(); toast('Guardado. ✔️');
+    if (e.place && e.time && (timeCh || !e.trav)) travelFor(nk, e.id, e.trav ? e.trav.from === 'aqui' : !settings().home);
+    return;
+  }
+  if (kind === 'gcal') {
+    let url = ($('#gcU').value || '').trim().replace(/^webcal:\/\//i, 'https://'); const name = ($('#gcN').value || '').trim().slice(0, 40) || 'Calendário';
+    if (!/^https:\/\/[^\s]+$/i.test(url)) { toast('O endereço deve começar por https://'); return; }
+    saveSettings({ gcal: gcals().concat([{ id: uid(), name, url: url.slice(0, 600), cat: $('#gcC').value || '' }]).slice(0, 6) }); render(); toast('A trazer o calendário…'); gcalSync(true).then(() => toast(gcCache().err ? 'Não deu para ler o calendário. Confirme o endereço secreto.' : 'Calendário ligado. Atualiza de hora a hora. ✔️')).catch(() => {});
+    return;
+  }
+  if (kind === 'qgoal') { const v = ($('#qgIn').value || '').trim(); if (!v) return; const q = qOf(realToday()), G = getQ(q); let tag = slug(v.split(/\s+/).find(w => w.length > 3) || v) || 'obj'; while (G.items.some(x => x.tag === tag)) tag += '2'; G.items.push({ id: uid(), t: v.slice(0, 80), tag }); Store.set('qgoals/' + q, G); render(); toast(`Objetivo criado. Nas tarefas escreva #${tag} para contar para ele.`); return; }
+}, true);
 
 let installEv = null;
 function installBtn() { return installEv ? '<div class="chips"><button type="button" class="btn small primary" data-act="install">Instalar a app</button></div>' : ''; }
