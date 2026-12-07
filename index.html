@@ -844,6 +844,57 @@ html.fzb #main,html.fzb .drawer,html.fzb #quickIn{zoom:var(--fz)}
 .updbtn[hidden]{display:none}.updbtn b{display:block;font-size:15px}.updbtn small{display:block;font-size:12px;opacity:.85;max-width:52vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .updbtn .updspark{font-size:22px;animation:updPulse 1.6s ease-in-out infinite}.updbtn .updgo{background:linear-gradient(90deg,#d6a845,#f6dd8f);color:#10402f;font-weight:700;border-radius:999px;padding:10px 16px;white-space:nowrap}
 @keyframes updIn{from{transform:translate(-50%,30px);opacity:0}}@keyframes updPulse{50%{transform:scale(1.25) rotate(12deg)}}
+.tk13 .tkmodes{flex-wrap:wrap}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (min-width:760px){.kpis{grid-template-columns:repeat(6,minmax(0,1fr))}.kpis.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kpi{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;padding:12px 12px 10px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;text-align:left;cursor:pointer;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.kpi small{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.kpi b{font-size:clamp(22px,7vw,30px);line-height:1.1;font-family:var(--serif,Georgia),serif}
+.kpi i{font-style:normal;font-size:11px;color:var(--muted)}
+.kpi[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:1px}
+.kpi.bad{background:color-mix(in srgb,#d64545 10%,var(--surface));border-color:color-mix(in srgb,#d64545 45%,var(--line))}.kpi.bad b,.kpi.bad small{color:#c43c3c}
+.tdgrid{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:760px){.tdgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1150px){.tdgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tdgrid>.card{margin:0}
+.tdl{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);min-height:44px}
+.tdl input[type=checkbox]{width:22px;height:22px;flex:none}
+.tdl .tkt{flex:1;min-width:0;text-align:left;background:none;border:0;color:var(--text);font:inherit;padding:6px 0;cursor:pointer;overflow-wrap:anywhere}
+.tdl.done .tkt{text-decoration:line-through;color:var(--muted)}
+.tdk{font-size:12px;color:var(--muted);white-space:nowrap}.tdk.late,.late{color:#c43c3c;font-weight:700}
+.chartrow{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.leg{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;flex:1;min-width:140px;font-size:14px}
+.leg li{display:flex;align-items:center;gap:8px}.leg li i{width:12px;height:12px;border-radius:4px;flex:none}.leg li b{margin-left:auto}.leg li.tot{border-top:1px solid var(--line);padding-top:6px}
+.sbars,.wbars{display:flex;align-items:flex-end;gap:10px;height:170px;padding-top:8px}
+.sbar,.wbar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0}
+.sbar i,.wbar i{display:block;width:100%;max-width:46px;min-height:3px;border-radius:8px 8px 3px 3px}
+.wbar i{background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 55%,transparent))}
+.sbar small,.wbar small{font-size:11px;color:var(--muted);text-align:center;line-height:1.15}.sbar b,.wbar b{font-size:13px}
+.tcalh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.tcal>b{font-size:11px;color:var(--muted);padding:2px 0}
+.tcd{position:relative;min-height:40px;border:0;border-radius:10px;background:transparent;color:var(--text);font:inherit;font-size:14px;cursor:pointer}
+.tcd.o{opacity:.35}.tcd.now{background:var(--accent);color:#fff;font-weight:700}
+.tcd.has::after{content:'';position:absolute;left:50%;bottom:5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--accent)}
+.tcd.now.has::after{background:#fff}.tcd.late::after{background:#d64545}
+.kanban{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,82vw);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+@media (min-width:900px){.kanban{grid-auto-flow:initial;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}}
+.kcol{scroll-snap-align:start;background:color-mix(in srgb,var(--sc) 8%,var(--surface));border:1px solid var(--line);border-top:4px solid var(--sc);border-radius:16px;padding:10px;min-height:200px}
+.kcol h4{margin:2px 2px 10px;display:flex;justify-content:space-between}
+.kcard{display:flex;flex-direction:column;gap:4px;padding:10px;margin-bottom:8px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:grab}
+.kcard .kt{font-weight:600;overflow-wrap:anywhere}.kcard small{color:var(--muted);font-size:12px}
+.kmv{display:flex;justify-content:space-between;gap:8px}.kmv button{min-width:44px;min-height:36px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--text);font-size:18px;cursor:pointer}
+.pjtag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:20px;font-size:11px;font-weight:600;background:color-mix(in srgb,var(--pc) 16%,transparent);color:var(--pc);vertical-align:middle}
+.stb{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:20px;font-size:11px;font-weight:600;background:color-mix(in srgb,var(--sc) 16%,transparent);color:var(--sc)}
+.stchips{margin-top:8px}
+.pjform{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pjform input[name=name],.pjform input[name=t]{flex:1 1 200px;min-width:0}
+.pjcols{display:flex;gap:6px}.pjcols label{position:relative;cursor:pointer}.pjcols input{position:absolute;opacity:0}.pjcols i{display:block;width:30px;height:30px;border-radius:50%;border:3px solid transparent}.pjcols input:checked+i{border-color:var(--text)}
+.pjgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.pjcard{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:16px;border:1px solid var(--line);border-left:6px solid var(--pc);background:var(--surface);color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.pjcard b{font-size:17px}.pjcard small{color:var(--muted)}.pjcard.arch{opacity:.6}
+.pjbar{display:block;height:8px;border-radius:6px;background:var(--line);overflow:hidden}.pjbar i{display:block;height:100%;background:var(--pc,var(--accent));border-radius:6px}
+.kcard .pri{align-self:flex-start}.kpis.three .kpi small{white-space:normal}.kpis{margin-bottom:2px}
+.pjhead{border-left:6px solid var(--pc)}.pjhead h3{margin:6px 0}
 </style>
 
 <div id="scene" aria-hidden="true"><div class="ly"></div><div class="ly"></div></div>
@@ -3841,7 +3892,7 @@ document.addEventListener('input', ev => {
 });
 
 // ---------- updates: a button appears when a new version is published ----------
-const APP_VER = '12';
+const APP_VER = '13';
 let updShown = false;
 async function updCheck() {
   if (updShown || !navigator.onLine) return;
@@ -5543,6 +5594,472 @@ document.addEventListener('submit', ev => {
   }
   if (kind === 'qgoal') { const v = ($('#qgIn').value || '').trim(); if (!v) return; const q = qOf(realToday()), G = getQ(q); let tag = slug(v.split(/\s+/).find(w => w.length > 3) || v) || 'obj'; while (G.items.some(x => x.tag === tag)) tag += '2'; G.items.push({ id: uid(), t: v.slice(0, 80), tag }); Store.set('qgoals/' + q, G); render(); toast(`Objetivo criado. Nas tarefas escreva #${tag} para contar para ele.`); return; }
 }, true);
+
+/* ext_v13.js */
+// ======================= v13: dados protegidos + painel de tarefas =======================
+const V13 = { lastPull: 0, pullP: null };
+COLS.push('proj');
+
+// ---------- 1. cópia no aparelho em IndexedDB (centenas de MB, em vez dos ~5 MB do localStorage) ----------
+const IDB = {
+  p: null,
+  open() {
+    if (this.p) return this.p;
+    this.p = new Promise(res => {
+      try {
+        const r = indexedDB.open('fortyagenda', 1);
+        r.onupgradeneeded = () => { try { r.result.createObjectStore('kv'); } catch (e) {} };
+        r.onsuccess = () => res(r.result); r.onerror = () => res(null); r.onblocked = () => res(null);
+      } catch (e) { res(null); }
+    });
+    return this.p;
+  },
+  async get(k) { const db = await this.open(); if (!db) return undefined; return new Promise(res => { try { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(undefined); } catch (e) { res(undefined); } }); },
+  async set(k, v) { const db = await this.open(); if (!db) return false; return new Promise(res => { try { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(v, k); tx.oncomplete = () => res(true); tx.onerror = tx.onabort = () => res(false); } catch (e) { res(false); } }); },
+  async del(k) { const db = await this.open(); if (!db) return false; return new Promise(res => { try { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').delete(k); tx.oncomplete = () => res(true); tx.onerror = tx.onabort = () => res(false); } catch (e) { res(false); } }); }
+};
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}
+
+// stable JSON (jsonb reorders keys, so compare with sorted keys)
+const stab = v => v === undefined ? '~u' : JSON.stringify(v, (k, x) => x && typeof x === 'object' && !Array.isArray(x) ? Object.keys(x).sort().reduce((o, kk) => (o[kk] = x[kk], o), {}) : x);
+const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+const idArr = a => Array.isArray(a) && a.every(x => isObj(x) && x.id != null);
+// ---------- 3. juntar alterações de dois aparelhos (base = última versão da nuvem) ----------
+function merge3(b, l, s) {
+  const sl = stab(l), ss = stab(s), sb = stab(b);
+  if (sl === ss) return l;
+  if (sl === sb) return s;
+  if (ss === sb) return l;
+  if (idArr(l) && idArr(s)) return mergeArr(Array.isArray(b) ? b : [], l, s);
+  if (isObj(l) && isObj(s)) {
+    const bo = isObj(b) ? b : {}, out = {};
+    new Set(Object.keys(l).concat(Object.keys(s))).forEach(k => { const v = merge3(bo[k], l[k], s[k]); if (v !== undefined) out[k] = v; });
+    return out;
+  }
+  return l === undefined ? (sb === '~u' ? s : undefined) : l; // both changed the same value: this phone wins
+}
+function mergeArr(b, l, s) {
+  const bm = new Map(b.filter(isObj).map(x => [String(x.id), x])), sm = new Map(s.map(x => [String(x.id), x])), lm = new Map(l.map(x => [String(x.id), x])), out = [];
+  l.forEach(x => {
+    const id = String(x.id);
+    if (sm.has(id)) out.push(merge3(bm.get(id), x, sm.get(id)));
+    else if (bm.has(id)) { if (stab(x) !== stab(bm.get(id))) out.push(x); } // deleted elsewhere; keep only if changed here
+    else out.push(x); // new here
+  });
+  s.forEach(x => {
+    const id = String(x.id); if (lm.has(id)) return;
+    if (bm.has(id)) { if (stab(x) !== stab(bm.get(id))) out.push(x); } // deleted here, changed elsewhere: keep
+    else out.push(x); // new elsewhere
+  });
+  return out;
+}
+
+Store.base = {}; Store.since = ''; Store.lastFull = 0; Store.diskReady = false; Store.diskP = null;
+{
+  const _set = Store.set;
+  Store.set = function (path, data, delay) {
+    if (this.uid && !(path in this.q) && !this.pending.has(path) && !(path in this.base)) this.base[path] = path in this.cache ? clone(this.cache[path]) : null;
+    // 6. data de conclusão das tarefas (para os relatórios)
+    try {
+      if (data && /^(days|someday)\//.test(path)) {
+        const prev = this.cache[path], pm = new Map(((prev && prev.tasks) || []).map(t => [t.id, t]));
+        const mark = t => { if (!t || typeof t !== 'object') return; if (t.done && !t.dn) t.dn = (pm.get(t.id) || {}).dn || Date.now(); if (!t.done && t.dn) delete t.dn; if (t.done) delete t.st; };
+        if (Array.isArray(data.tasks)) data.tasks.forEach(mark); else if (typeof data.t === 'string') mark(data);
+      }
+    } catch (e) {}
+    return _set.call(this, path, data, delay);
+  };
+}
+Store.keep = function () {
+  if (!this.uid) return;
+  clearTimeout(this.keepT);
+  this.keepT = setTimeout(() => {
+    const id = this.uid;
+    try { localStorage.setItem('fa-q:' + id, JSON.stringify(this.q)); } catch (e) {}
+    if (!this.diskReady) return; // never write the copy before it was read
+    IDB.set('u:' + id, { cache: this.cache, base: this.base, q: this.q, since: this.since, lastFull: this.lastFull, at: Date.now() }).then(ok => {
+      if (ok) { try { localStorage.removeItem('fa-u:' + id); } catch (e) {} }
+      else { try { localStorage.setItem('fa-u:' + id, JSON.stringify(this.cache)); } catch (e) {} } // old browsers: keep the small copy, never delete it
+    });
+  }, 300);
+};
+{
+  const _start = Store.start;
+  Store.start = function (user) {
+    if (this.uid === user.id) return;
+    const id = user.id;
+    this.diskReady = false; this.base = {}; this.since = ''; this.lastFull = 0;
+    this.diskP = IDB.get('u:' + id).then(saved => {
+      if (this.uid !== id) return;
+      if (saved && saved.cache) {
+        // this.cache now holds the old small copy (if any) and edits made in the first moments: they win
+        this.cache = Object.assign({}, saved.cache, this.cache);
+        this.base = Object.assign({}, saved.base || {}, this.base);
+        Object.keys(saved.q || {}).forEach(p => { if (!(p in this.q)) this.q[p] = saved.q[p]; });
+        this.since = saved.since || ''; this.lastFull = saved.lastFull || 0;
+      }
+      // never turn "no copy here" into "deleted" in the cloud
+      Object.keys(this.q).forEach(p => { if (!(p in this.cache)) delete this.q[p]; });
+      this.seq = Math.max(0, ...Object.values(this.q).map(Number).filter(isFinite));
+      this.diskReady = true; this.keep(); applySettings(); render();
+    }).catch(() => { this.diskReady = true; });
+    return _start.call(this, user);
+  };
+}
+{
+  const _stop = Store.stop;
+  Store.stop = function () { this.diskReady = false; this.base = {}; this.since = ''; this.lastFull = 0; return _stop.call(this); };
+}
+
+// ---------- 2. sincronização: só o que mudou ----------
+const SKIP = ['backup/', 'feed/', 'voice/', 'book/'];
+const skipP = p => SKIP.some(s => p.startsWith(s));
+async function v13Rows(sinceIso) {
+  const got = {};
+  for (let from = 0; ; from += 1000) {
+    let q = Store.sb.from('docs').select('path,data,updated_at');
+    if (typeof q.not === 'function') SKIP.forEach(s => { q = q.not('path', 'like', s + '%'); });
+    if (sinceIso) q = q.gt('updated_at', sinceIso);
+    const { data, error } = await q.order('path').range(from, from + 999);
+    if (error) throw error;
+    (data || []).forEach(r => { if (!skipP(r.path)) got[r.path] = r.data; });
+    if (!data || data.length < 1000) break;
+  }
+  return got;
+}
+function v13Apply(got, full) {
+  const S = Store, pend = new Set(Object.keys(S.q).concat([...S.pending]));
+  const next = full ? {} : S.cache;
+  if (full) Object.keys(S.cache).forEach(p => { if (skipP(p)) next[p] = S.cache[p]; });
+  Object.keys(got).forEach(p => {
+    if (pend.has(p)) {
+      const b = S.base[p];
+      if (b !== undefined && stab(got[p]) !== stab(b)) { next[p] = merge3(b, S.cache[p], got[p]); S.base[p] = got[p]; }
+      else next[p] = S.cache[p];
+    } else next[p] = got[p];
+  });
+  pend.forEach(p => { if (!(p in got) && p in S.cache) next[p] = S.cache[p]; });
+  S.cache = next;
+}
+Store.load = async function (forceFull) {
+  if (!this.sb || !this.uid) return;
+  if (!this.diskReady && this.diskP) await this.diskP;
+  if (V13.pullP) return V13.pullP;
+  const id = this.uid;
+  V13.pullP = (async () => {
+    try {
+      const startedAt = Date.now();
+      const canInc = (() => { try { return typeof this.sb.from('docs').select('path').gt === 'function'; } catch (e) { return false; } })();
+      const full = forceFull || !canInc || !this.since || startedAt - this.lastFull > 864e5 || startedAt - Date.parse(this.since) > 20 * 864e5;
+      const got = await v13Rows(full ? null : new Date(Date.parse(this.since) - 10 * 60e3).toISOString());
+      if (this.uid !== id) return;
+      v13Apply(got, full);
+      this.since = new Date(startedAt).toISOString(); if (full) this.lastFull = startedAt;
+      V13.lastPull = startedAt; this.loadedOnce = true; this.offline = false; this.keep();
+      if (full || Object.keys(got).length) { applySettings(); render(); }
+      v13Purge(); v13Voice(); v13Shrink();
+    } catch (e) {
+      this.offline = true;
+      if (!this.loadedOnce) toast('Sem ligação: a mostrar o que está guardado neste aparelho.');
+    }
+    this.status();
+  })();
+  try { await V13.pullP; } finally { V13.pullP = null; }
+};
+Store.flush = async function () {
+  if (this.uid && !this.diskReady) { if (this.diskP) await this.diskP; if (!this.diskReady) return; }
+  if (!this.sb || !this.uid || this.flushing) return;
+  Object.keys(this.q).forEach(p => { if (!(p in this.cache)) delete this.q[p]; });
+  let paths = Object.keys(this.q); if (!paths.length) { this.status(); return; }
+  // bring changes from other phones first (only for what is about to be sent), so both are kept
+  const chk = paths.filter(p => this.base[p] !== undefined);
+  if (chk.length) {
+    try {
+      const got = {};
+      for (let i = 0; i < chk.length; i += 50) {
+        let q = this.sb.from('docs').select('path,data,updated_at');
+        if (typeof q.in !== 'function') break;
+        const { data, error } = await q.eq('user_id', this.uid).in('path', chk.slice(i, i + 50));
+        if (error) throw error;
+        (data || []).forEach(r => { got[r.path] = r.data; });
+      }
+      const before = stab(chk.map(p => this.cache[p]));
+      v13Apply(got, false);
+      if (stab(chk.map(p => this.cache[p])) !== before) { chk.forEach(p => { if (p in this.q) this.q[p] = ++this.seq; }); setTimeout(() => { applySettings(); render(); }, 0); }
+    } catch (e) {}
+    paths = Object.keys(this.q);
+  }
+  this.flushing = true;
+  try {
+    for (let i = 0; i < paths.length; i += 25) {
+      const part = paths.slice(i, i + 25).filter(p => p in this.cache), seen = part.map(p => this.q[p]), now = new Date().toISOString();
+      if (!part.length) continue;
+      const rows = part.map(p => ({ user_id: this.uid, path: p, data: this.cache[p] == null ? { deleted: true } : this.cache[p], updated_at: now }));
+      const { error } = await this.sb.from('docs').upsert(rows, { onConflict: 'user_id,path' });
+      if (error) throw error;
+      part.forEach((p, j) => { if (this.q[p] === seen[j]) { delete this.q[p]; delete this.base[p]; } });
+    }
+    this.offline = false;
+  } catch (e) {
+    this.offline = true;
+    if (e && /JWT|auth|401|403/i.test(String(e.message || e.code || ''))) { try { await this.sb.auth.refreshSession(); } catch (e2) {} }
+  }
+  this.flushing = false; this.keep(); this.status();
+  if (!this.offline && Object.keys(this.q).length) setTimeout(() => this.flush(), 500);
+};
+setInterval(() => { if (Store.uid && document.visibilityState === 'visible' && Store.loadedOnce && Date.now() - V13.lastPull > 40000) Store.load(); }, 45000);
+
+// ---------- 5. limpar o que foi apagado há mais de 30 dias (uma vez por semana) ----------
+async function v13Purge() {
+  if (!Store.sb || !Store.uid) return;
+  const lk = 'fa-purge:' + Store.uid; if (Date.now() - (+localStorage.getItem(lk) || 0) < 7 * 864e5) return;
+  try {
+    let q = Store.sb.from('docs').delete(); if (typeof q.eq !== 'function' || typeof q.lt !== 'function') return;
+    const { error } = await q.eq('user_id', Store.uid).eq('data->>deleted', 'true').lt('updated_at', new Date(Date.now() - 30 * 864e5).toISOString());
+    if (!error) localStorage.setItem(lk, String(Date.now()));
+  } catch (e) {}
+}
+
+// ---------- 4. notas de voz no armazenamento de ficheiros (não na base de dados) ----------
+const vcExt = t => /ogg/.test(t || '') ? 'ogg' : /mp4|m4a|aac/.test(t || '') ? 'm4a' : 'webm';
+async function vcUpload(id, blob) {
+  const path = `${Store.uid}/voice/${id}.${vcExt(blob.type)}`;
+  const { error } = await Store.sb.storage.from('docs').upload(path, blob, { contentType: blob.type || 'audio/webm', upsert: true });
+  if (error) throw error; return path;
+}
+voiceSave = async function (k, blob, secs) {
+  if (secs < 1 || !blob.size) return;
+  const id = uid(); await IDB.set('vc:' + id, blob);
+  const meta = { day: k, secs, at: Date.now(), title: `Nota de voz · ${new Date().toTimeString().slice(0, 5)}`, type: blob.type, size: blob.size };
+  Store.set('vnotes/' + id, meta);
+  if (Store.sb && Store.uid) { try { const sp = await vcUpload(id, blob); Store.set('vnotes/' + id, Object.assign({}, Store.get('vnotes/' + id) || meta, { sp })); } catch (e) {} }
+  render(); toast('Nota de voz guardada. 🎙️');
+};
+voicePlay = async function (id) {
+  if (Voice.audio) { Voice.audio.pause(); if (Voice.playing === id) { Voice.playing = null; render(); return; } }
+  const meta = Store.get('vnotes/' + id) || {};
+  let blob = await IDB.get('vc:' + id);
+  if (!blob) { let data = null; try { data = JSON.parse(localStorage.getItem('fa-vc:' + id)); } catch (e) {} if (data && data.a) blob = new Blob([unb64u8(data.a)], { type: data.type || 'audio/webm' }); }
+  if (!blob && meta.sp && Store.sb) { try { const { data, error } = await Store.sb.storage.from('docs').download(meta.sp); if (!error && data) { blob = data; IDB.set('vc:' + id, data); } } catch (e) {} }
+  if (!blob && Store.sb) { try { const { data: rows } = await Store.sb.from('docs').select('path,data').eq('user_id', Store.uid).eq('path', 'voice/' + id); const d = rows && rows[0] && rows[0].data; if (d && d.a) blob = new Blob([unb64u8(d.a)], { type: d.type || 'audio/webm' }); } catch (e) {} }
+  if (!blob) { toast('Não foi possível abrir esta nota. Confirme a ligação.'); return; }
+  const url = URL.createObjectURL(blob);
+  Voice.audio = new Audio(url); Voice.playing = id; Voice.audio.onended = () => { Voice.playing = null; URL.revokeObjectURL(url); render(); }; Voice.audio.play().catch(() => toast('Não deu para tocar.')); render();
+};
+async function v13Voice() {
+  if (V13.vcRan || !Store.sb || !Store.uid || !navigator.onLine) return; V13.vcRan = true;
+  for (const v of vcoll('vnotes').filter(v => !v.sp).slice(0, 20)) {
+    try {
+      let blob = await IDB.get('vc:' + v.id);
+      if (!blob) { let d = null; try { d = JSON.parse(localStorage.getItem('fa-vc:' + v.id)); } catch (e) {} if (!d) { const { data: rows } = await Store.sb.from('docs').select('path,data').eq('user_id', Store.uid).eq('path', 'voice/' + v.id); d = rows && rows[0] && rows[0].data; } if (d && d.a) blob = new Blob([unb64u8(d.a)], { type: d.type || v.type || 'audio/webm' }); }
+      if (!blob) continue;
+      const sp = await vcUpload(v.id, blob); await IDB.set('vc:' + v.id, blob);
+      Store.set('vnotes/' + v.id, Object.assign({}, Store.get('vnotes/' + v.id), { sp }));
+      try { localStorage.removeItem('fa-vc:' + v.id); } catch (e) {}
+      try { await Store.sb.from('docs').delete().eq('user_id', Store.uid).in('path', ['voice/' + v.id]); } catch (e) {}
+    } catch (e) {}
+  }
+}
+{ // apagar também o ficheiro
+  document.addEventListener('click', ev => {
+    const t = ev.target.closest('[data-act="vc-del"]'); if (!t) return;
+    const id = t.dataset.id, m = Store.get('vnotes/' + id);
+    if (ui.confirmDel === 'vc' + id && m && m.sp) { const sp = m.sp; setTimeout(() => { IDB.del('vc:' + id); try { Store.sb.storage.from('docs').remove([sp]); } catch (e) {} }, 0); }
+  }, true);
+}
+
+// ---------- 4b. fotos mais leves (as que ficaram grandes de versões antigas) ----------
+function shrinkUrl(u) {
+  return new Promise(res => {
+    const im = new Image(); im.onload = () => { try { const M = 900, r = Math.min(1, M / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * r); c.height = Math.round(im.height * r); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); const o = c.toDataURL('image/jpeg', .72); res(o.length < u.length * .8 ? o : null); } catch (e) { res(null); } };
+    im.onerror = () => res(null); im.src = u;
+  });
+}
+async function v13Shrink() {
+  if (V13.shRan) return; V13.shRan = true;
+  let n = 0;
+  for (const [p, v] of Object.entries(Store.cache)) {
+    if (n >= 30 || !v || typeof v !== 'object' || skipP(p)) continue;
+    const s = JSON.stringify(v); if (s.length < 220000 || !s.includes('data:image/')) continue;
+    const nv = clone(v); let ch = false;
+    const walk = async o => { for (const k of Object.keys(o)) { const x = o[k]; if (typeof x === 'string' && x.length > 200000 && x.startsWith('data:image/')) { const y = await shrinkUrl(x); if (y) { o[k] = y; ch = true; n++; } } else if (x && typeof x === 'object') await walk(x); } };
+    await walk(nv); if (ch) Store.set(p, nv);
+  }
+}
+
+// ======================= 6-9. Painel de tarefas, estados, projetos, relatórios =======================
+const ST = { fazer: ['Por fazer', '#8a8f98'], curso: ['Em curso', '#3b82c4'], espera: ['Em espera', '#e0a31e'], feita: ['Feita', '#2fa36b'] };
+const tStat = t => t.done ? 'feita' : (ST[t.st] ? t.st : 'fazer');
+const projs = () => vcoll('proj').sort((a, b) => (!!a.arch - !!b.arch) || (a.due || '9').localeCompare(b.due || '9') || (a.name || '').localeCompare(b.name || '', 'pt'));
+const PJC = ['#2f7d62', '#3b82c4', '#d64545', '#e08a1e', '#8e5cc4', '#d6a845', '#e46aa0', '#4a9aa5'];
+function allTasks() {
+  const out = [];
+  Store.all('days/').forEach(([p, d]) => { if (!d || d.deleted || !Array.isArray(d.tasks)) return; const k = p.slice(5); if (fromKey(k) < START) return; d.tasks.forEach(t => { if (t && typeof t.t === 'string' && t.t.trim()) out.push(Object.assign({}, t, { k })); }); });
+  somedays().forEach(t => out.push(Object.assign({}, t, { k: '' })));
+  return out;
+}
+const kTxt = k => { if (!k) return 'Algum dia'; const d = fromKey(k), t0 = realToday(), n = Math.round((d - t0) / 864e5); return n === 0 ? 'Hoje' : n === 1 ? 'Amanhã' : n === -1 ? 'Ontem' : `${WD[d.getDay()].replace('-feira', '').slice(0, 3)}, ${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`; };
+function tkStats() {
+  const all = allTasks(), tk0 = key(realToday()), tk7 = key(addDays(realToday(), 7));
+  const open = all.filter(t => !t.done);
+  return {
+    all, open,
+    hoje: all.filter(t => t.k === tk0),
+    prox: open.filter(t => t.k > tk0 && t.k <= tk7),
+    curso: open.filter(t => t.st === 'curso'),
+    feitas: all.filter(t => t.done),
+    atras: open.filter(t => t.k && t.k < tk0)
+  };
+}
+function donut(parts, size = 132, label = '') {
+  const tot = parts.reduce((n, p) => n + p[1], 0), r = 15.915, c = [];
+  let off = 25;
+  parts.forEach(([, v, col]) => { if (!v) return; const pct = v / tot * 100; c.push(`<circle r="${r}" cx="21" cy="21" fill="none" stroke="${col}" stroke-width="7" stroke-dasharray="${pct.toFixed(2)} ${(100 - pct).toFixed(2)}" stroke-dashoffset="${off.toFixed(2)}"/>`); off = (off - pct + 100) % 100; });
+  return `<svg viewBox="0 0 42 42" width="${size}" height="${size}" role="img" aria-label="${esc(label)}"><circle r="${r}" cx="21" cy="21" fill="none" stroke="var(--line)" stroke-width="7"/>${c.join('')}</svg>`;
+}
+function ring(pct, size = 132) {
+  return `<svg viewBox="0 0 42 42" width="${size}" height="${size}" role="img" aria-label="${pct}% concluído"><circle r="15.915" cx="21" cy="21" fill="none" stroke="var(--line)" stroke-width="4"/><circle r="15.915" cx="21" cy="21" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${pct} ${100 - pct}" stroke-dashoffset="25"/><text x="21" y="23.5" text-anchor="middle" font-size="8" font-weight="700" fill="currentColor">${pct}%</text></svg>`;
+}
+function tkLine(t) {
+  const pj = t.pj && Store.get('proj/' + t.pj);
+  return `<div class="tdl ${t.done ? 'done' : ''}"><input type="checkbox" ${t.done ? 'checked' : ''} data-act="tk2" data-k="${esc(t.k || '')}" data-id="${esc(t.id)}" aria-label="Feita">${taskBadge(t)}<button type="button" class="tkt" data-act="tk-open" data-k="${esc(t.k || '')}" data-id="${esc(t.id)}">${esc(t.t)}${pj && live(pj) ? ` <span class="pjtag" style="--pc:${esc(pj.color || PJC[0])}">${esc(pj.name)}</span>` : ''}</button><small class="tdk ${t.k && t.k < key(realToday()) && !t.done ? 'late' : ''}">${kTxt(t.k)}</small></div>${ui.tkOpen === (t.k || 'sd') + '|' + t.id ? subPanel(t) : ''}`;
+}
+const TF = { total: ['Total', 'Todas as tarefas', s => s.all], hoje: ['Hoje', 'Para fazer hoje', s => s.hoje], prox: ['7 dias', 'Prazos a chegar', s => s.prox], curso: ['Em curso', 'Tarefas', s => s.curso], feitas: ['Concluídas', 'Tarefas', s => s.feitas], atras: ['Atrasadas', 'Tarefas', s => s.atras] };
+function vTkDash() {
+  const s = tkStats(), f = ui.tkF || '', t0 = realToday(), tk0 = key(t0);
+  const tiles = Object.keys(TF).map(k => `<button type="button" class="kpi ${k === 'atras' && s.atras.length ? 'bad' : ''}" aria-pressed="${f === k}" data-act="tk-f" data-v="${k}"><small>${TF[k][0]}</small><b>${TF[k][2](s).length}</b><i>${TF[k][1]}</i></button>`).join('');
+  let list = '';
+  if (f) { const L = TF[f][2](s).slice().sort((a, b) => (a.done - b.done) || (a.k || '9').localeCompare(b.k || '9') || (a.p || 5) - (b.p || 5)); list = `<section class="card"><h3>${TF[f][0]} <small class="status">${L.length}</small> <button type="button" class="linkbtn" data-act="tk-f" data-v="">Fechar</button></h3>${L.map(tkLine).join('') || '<p class="empty">Nada aqui.</p>'}</section>`; }
+  const hoje = s.hoje.concat(s.atras).sort((a, b) => (a.done - b.done) || (a.p || 5) - (b.p || 5));
+  const prox = s.prox.slice().sort((a, b) => a.k.localeCompare(b.k) || (a.p || 5) - (b.p || 5));
+  const pr = [1, 2, 3, 4].map(n => [PRI[n][0] + ' · ' + PRI[n][1], s.open.filter(t => (t.p || 0) === n).length, PRI[n][2]]).concat([['Sem prioridade', s.open.filter(t => !t.p).length, '#c9c4ba']]);
+  const pct = s.all.length ? Math.round(s.feitas.length / s.all.length * 100) : 0;
+  const stc = Object.keys(ST).map(k => [k, s.all.filter(t => tStat(t) === k).length]), mx = Math.max(1, ...stc.map(x => x[1]));
+  // mini calendar
+  const m0 = ui.tkCal ? fromKey(ui.tkCal) : new Date(t0.getFullYear(), t0.getMonth(), 1), first = new Date(m0.getFullYear(), m0.getMonth(), 1), gs = monday(first), dots = {};
+  s.open.forEach(t => { if (t.k) dots[t.k] = (dots[t.k] || 0) + 1; });
+  let cal = ''; for (let i = 0; i < 42; i++) { const d = addDays(gs, i), k = key(d), o = d.getMonth() !== first.getMonth(); if (i >= 35 && o) break; cal += `<button type="button" class="tcd ${o ? 'o' : ''} ${k === tk0 ? 'now' : ''} ${dots[k] ? 'has' : ''} ${dots[k] && k < tk0 ? 'late' : ''}" data-act="tk-day" data-k="${k}" ${d < START ? 'disabled' : ''} aria-label="${d.getDate()} ${MONTHS[d.getMonth()]}${dots[k] ? ', ' + dots[k] + ' por fazer' : ''}">${d.getDate()}</button>`; }
+  const prevM = new Date(first.getFullYear(), first.getMonth() - 1, 1), nextM = new Date(first.getFullYear(), first.getMonth() + 1, 1);
+  return `<div class="kpis">${tiles}</div>${list}
+  <div class="tdgrid">
+    <section class="card"><h3>📌 Tarefas de hoje <small class="status">${hoje.filter(t => !t.done).length} por fazer</small></h3>${hoje.slice(0, 8).map(tkLine).join('') || '<p class="empty">Nada para hoje. 🎉</p>'}${hoje.length > 8 ? `<button type="button" class="linkbtn" data-act="tk-f" data-v="hoje">+ ${hoje.length - 8} tarefas</button>` : ''}
+      <form data-form="tk-new" class="row" style="margin-top:8px"><input name="t" placeholder="Nova tarefa para hoje… #casa p2" maxlength="120" autocomplete="off" aria-label="Nova tarefa para hoje"><button type="submit" class="btn icon" aria-label="Juntar">${I.plus}</button></form></section>
+    <section class="card"><h3>⏳ Prazos a chegar</h3>${prox.slice(0, 8).map(tkLine).join('') || '<p class="empty">Sem prazos nos próximos 7 dias.</p>'}${prox.length > 8 ? `<button type="button" class="linkbtn" data-act="tk-f" data-v="prox">+ ${prox.length - 8} tarefas</button>` : ''}</section>
+    <section class="card"><h3>🎯 Por prioridade</h3><div class="chartrow">${donut(pr.map(x => [x[0], x[1], x[2]]), 128, 'Tarefas por fazer, por prioridade')}<ul class="leg">${pr.map(x => `<li><i style="background:${x[2]}"></i>${esc(x[0].split(' · ')[0])}<b>${x[1]}</b></li>`).join('')}</ul></div></section>
+    <section class="card"><h3>📈 Progresso</h3><div class="chartrow">${ring(pct, 128)}<ul class="leg">${stc.map(([k, n]) => `<li><i style="background:${ST[k][1]}"></i>${ST[k][0]}<b>${n}</b></li>`).join('')}<li class="tot">Total<b>${s.all.length}</b></li></ul></div></section>
+    <section class="card"><h3>📊 Por estado</h3><div class="sbars">${stc.map(([k, n]) => `<div class="sbar"><b>${n}</b><i style="height:${Math.round(n / mx * 100)}%;background:${ST[k][1]}"></i><small>${ST[k][0]}</small></div>`).join('')}</div></section>
+    <section class="card"><h3 class="tcalh"><button type="button" class="btn small" data-act="tk-cal" data-k="${key(prevM)}" aria-label="Mês anterior">‹</button><span>🗓️ ${MONTHS_C[first.getMonth()]} ${first.getFullYear()}</span><button type="button" class="btn small" data-act="tk-cal" data-k="${key(nextM)}" aria-label="Mês seguinte">›</button></h3><div class="tcal">${WD_S.map(w => `<b>${w.slice(0, 1)}</b>`).join('')}${cal}</div><p class="status" style="margin:6px 0 0">Os pontos marcam dias com tarefas por fazer.</p></section>
+  </div>`;
+}
+function vTkBoard() {
+  const all = allTasks(), wk = Date.now() - 7 * 864e5;
+  const cols = Object.keys(ST).map(k => [k, all.filter(t => tStat(t) === k && (k !== 'feita' || (t.dn || fromKey(t.k || key(realToday())).getTime()) >= wk)).sort((a, b) => (a.p || 5) - (b.p || 5) || (a.k || '9').localeCompare(b.k || '9'))]);
+  const ks = Object.keys(ST);
+  return `<div class="kanban">${cols.map(([k, L], i) => `<section class="kcol" data-st="${k}" style="--sc:${ST[k][1]}"><h4>${ST[k][0]} <small>${L.length}</small></h4>${L.map(t => { const pj = t.pj && Store.get('proj/' + t.pj); return `<div class="kcard" draggable="true" data-k="${esc(t.k || '')}" data-id="${esc(t.id)}">${taskBadge(t)}<span class="kt">${esc(t.t)}</span><small>${kTxt(t.k)}${pj && live(pj) ? ` · <span class="pjtag" style="--pc:${esc(pj.color || PJC[0])}">${esc(pj.name)}</span>` : ''}</small><span class="kmv">${i > 0 ? `<button type="button" data-act="tk-st" data-v="${ks[i - 1]}" data-k="${esc(t.k || '')}" data-id="${esc(t.id)}" aria-label="Passar para ${ST[ks[i - 1]][0]}">‹</button>` : '<span></span>'}${i < 3 ? `<button type="button" data-act="tk-st" data-v="${ks[i + 1]}" data-k="${esc(t.k || '')}" data-id="${esc(t.id)}" aria-label="Passar para ${ST[ks[i + 1]][0]}">›</button>` : ''}</span></div>`; }).join('') || '<p class="empty">Vazio</p>'}</section>`).join('')}</div><p class="status">Toque em ‹ › para mudar o estado, ou arraste no computador. Em “Feita” ficam as dos últimos 7 dias.</p>`;
+}
+function vTkProj() {
+  const all = allTasks(), P = projs();
+  if (ui.pjOpen && Store.get('proj/' + ui.pjOpen) && live(Store.get('proj/' + ui.pjOpen))) {
+    const p = Object.assign({ id: ui.pjOpen }, Store.get('proj/' + ui.pjOpen)), L = all.filter(t => t.pj === p.id).sort((a, b) => (a.done - b.done) || (a.k || '9').localeCompare(b.k || '9')), d = L.filter(t => t.done).length, pct = L.length ? Math.round(d / L.length * 100) : 0;
+    return `<section class="card pjhead" style="--pc:${esc(p.color || PJC[0])}"><button type="button" class="linkbtn" data-act="pj-open" data-id="">‹ Todos os projetos</button><h3>${esc(p.name)}</h3>${p.due ? `<p class="status">Prazo: ${kTxt(p.due)}${p.due < key(realToday()) && pct < 100 ? ' · <b class="late">passou o prazo</b>' : ''}</p>` : ''}${p.note ? `<p>${esc(p.note)}</p>` : ''}<div class="pjbar"><i style="width:${pct}%"></i></div><p class="status">${d} de ${L.length} feitas · ${pct}%</p>
+      <form data-form="pj-tk" data-id="${esc(p.id)}" class="pjform"><input name="t" placeholder="Nova tarefa do projeto…" maxlength="120" required aria-label="Nova tarefa do projeto"><input name="d" type="date" min="${key(START)}" aria-label="Dia (opcional)"><button type="submit" class="btn small primary">Juntar</button></form>
+      <div class="chips" style="margin-top:8px"><button type="button" class="chip" data-act="pj-edit" data-id="${esc(p.id)}">✏️ Mudar</button><button type="button" class="chip" data-act="pj-arch" data-id="${esc(p.id)}">${p.arch ? '↩️ Reabrir' : '✅ Arquivar'}</button><button type="button" class="chip" data-act="pj-del" data-id="${esc(p.id)}">🗑️ Apagar</button></div></section>
+      <section class="card"><h3>Tarefas</h3>${L.map(tkLine).join('') || '<p class="empty">Ainda sem tarefas. Junte a primeira acima, ou abra uma tarefa e escolha este projeto.</p>'}</section>`;
+  }
+  const card = p => { const L = all.filter(t => t.pj === p.id), d = L.filter(t => t.done).length, pct = L.length ? Math.round(d / L.length * 100) : 0, late = p.due && p.due < key(realToday()) && pct < 100; return `<button type="button" class="pjcard ${p.arch ? 'arch' : ''}" data-act="pj-open" data-id="${esc(p.id)}" style="--pc:${esc(p.color || PJC[0])}"><b>${esc(p.name)}</b><small>${L.length - d} por fazer${p.due ? ` · prazo ${kTxt(p.due)}` : ''}${late ? ' · <span class="late">atrasado</span>' : ''}</small><span class="pjbar"><i style="width:${pct}%"></i></span><small>${pct}%</small></button>`; };
+  return `<section class="card"><h3>📁 Novo projeto</h3><form data-form="pj-new" class="pjform"><input name="name" placeholder="Ex.: Obras em casa, Tese, Mudança…" maxlength="60" required aria-label="Nome do projeto"><input name="due" type="date" aria-label="Prazo (opcional)"><span class="pjcols">${PJC.map((c, i) => `<label><input type="radio" name="color" value="${c}" ${i === 0 ? 'checked' : ''}><i style="background:${c}"></i></label>`).join('')}</span><button type="submit" class="btn small primary">Criar</button></form></section>
+    <div class="pjgrid">${P.filter(p => !p.arch).map(card).join('') || '<p class="empty card">Ainda não há projetos. Crie o primeiro acima.</p>'}</div>
+    ${P.some(p => p.arch) ? `<details class="card"><summary>Arquivados (${P.filter(p => p.arch).length})</summary><div class="pjgrid">${P.filter(p => p.arch).map(card).join('')}</div></details>` : ''}`;
+}
+function tkReport() {
+  const all = allTasks(), t0 = realToday(), m0 = monday(t0), weeks = [];
+  const doneAt = t => t.dn || (t.k ? fromKey(t.k).getTime() + 12 * 36e5 : 0);
+  for (let i = 7; i >= 0; i--) { const a = addDays(m0, -7 * i), b = addDays(a, 7); weeks.push({ a, n: all.filter(t => t.done && doneAt(t) >= a.getTime() && doneAt(t) < b.getTime()).length, focus: Array.from({ length: 7 }, (_, j) => +(getDay(key(addDays(a, j))).focus || 0)).reduce((x, y) => x + y, 0) }); }
+  const mk = `${t0.getFullYear()}-${pad(t0.getMonth() + 1)}`, inM = all.filter(t => t.k && t.k.startsWith(mk) && t.k <= key(t0)), rate = inM.length ? Math.round(inM.filter(t => t.done).length / inM.length * 100) : 0;
+  const doneM = all.filter(t => t.done && new Date(doneAt(t)).getMonth() === t0.getMonth() && new Date(doneAt(t)).getFullYear() === t0.getFullYear());
+  const tagC = {}; doneM.forEach(t => (t.tags || []).forEach(g => tagC[g] = (tagC[g] || 0) + 1));
+  const pjC = {}; doneM.forEach(t => { if (t.pj) pjC[t.pj] = (pjC[t.pj] || 0) + 1; });
+  return { weeks, rate, doneM, tagC, pjC, inM, focusM: Object.keys(Store.cache).filter(p => p.startsWith('days/' + mk)).reduce((n, p) => n + (+(Store.cache[p] || {}).focus || 0), 0) };
+}
+function vTkRep() {
+  const r = tkReport(), mx = Math.max(1, ...r.weeks.map(w => w.n)), bars = (o, names) => { const e = Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 6), m = Math.max(1, ...e.map(x => x[1])); return e.length ? e.map(([k, n]) => `<div class="hbar"><span>${esc(names ? names(k) : '#' + k)}</span><i style="width:${Math.round(n / m * 100)}%"></i><b>${n}</b></div>`).join('') : '<p class="empty">Ainda sem dados.</p>'; };
+  return `<div class="kpis three"><div class="kpi"><small>Feitas no mês</small><b>${r.doneM.length}</b></div><div class="kpi"><small>Cumprimento</small><b>${r.rate}%</b><i>das tarefas do mês até hoje</i></div><div class="kpi"><small>Foco no mês</small><b>${durTxt(r.focusM)}</b></div></div>
+    <section class="card"><h3>✅ Tarefas feitas por semana</h3><div class="wbars">${r.weeks.map(w => `<div class="wbar"><b>${w.n || ''}</b><i style="height:${Math.round(w.n / mx * 100)}%"></i><small>${w.a.getDate()}/${w.a.getMonth() + 1}</small></div>`).join('')}</div></section>
+    <div class="tdgrid"><section class="card"><h3>🏷️ Por etiqueta (este mês)</h3>${bars(r.tagC)}</section><section class="card"><h3>📁 Por projeto (este mês)</h3>${bars(r.pjC, k => (Store.get('proj/' + k) || {}).name || 'Projeto')}</section></div>
+    <section class="card"><h3>⬇️ Levar os dados</h3><div class="chips"><button type="button" class="chip" data-act="tk-csv">📄 Excel (CSV)</button><button type="button" class="chip" data-act="tk-pdf">🖨️ Relatório para PDF</button></div><p class="status" style="margin:6px 0 0">O CSV abre no Excel e no Google Sheets. O relatório abre-se e escolhe Imprimir › Guardar como PDF.</p></section>`;
+}
+function tkCsv() {
+  const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`, P = {}; projs().forEach(p => P[p.id] = p.name);
+  const rows = [['Tarefa', 'Dia', 'Estado', 'Prioridade', 'Projeto', 'Etiquetas', 'Passos feitos', 'Concluída em']].concat(allTasks().sort((a, b) => (a.k || '9').localeCompare(b.k || '9')).map(t => [t.t, t.k || 'Algum dia', ST[tStat(t)][0], t.p ? PRI[t.p][0] : '', P[t.pj] || '', (t.tags || []).join(' '), t.sub && t.sub.length ? `${t.sub.filter(x => x.done).length}/${t.sub.length}` : '', t.dn ? new Date(t.dn).toLocaleDateString('pt-PT') : '']));
+  return '﻿' + rows.map(r => r.map(q).join(';')).join('\r\n');
+}
+function tkPrint() {
+  const s = tkStats(), r = tkReport(), t0 = realToday(), P = projs();
+  const li = L => L.map(t => `<li>${t.done ? '☑' : '☐'} ${esc(t.t)} <small>${kTxt(t.k)}${t.p ? ' · ' + PRI[t.p][0] : ''}</small></li>`).join('') || '<li><small>Nada.</small></li>';
+  return `<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Relatório de tarefas · FortyAgenda</title><style>body{font:14px/1.45 system-ui,sans-serif;color:#222;max-width:820px;margin:24px auto;padding:0 16px}h1{font:600 26px Georgia,serif;margin:0}h2{font:600 17px Georgia,serif;margin:22px 0 6px;border-bottom:1px solid #ddd;padding-bottom:4px}.k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.k div{border:1px solid #ddd;border-radius:10px;padding:8px 10px}.k b{display:block;font-size:22px}.k small,li small{color:#777}ul{padding-left:18px;margin:4px 0}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}@media print{body{margin:0}}</style></head><body>
+  <h1>Relatório de tarefas</h1><p>${t0.getDate()} de ${MONTHS[t0.getMonth()]} de ${t0.getFullYear()}</p>
+  <div class="k"><div>Total<b>${s.all.length}</b></div><div>Concluídas<b>${s.feitas.length}</b></div><div>Atrasadas<b>${s.atras.length}</b></div><div>Hoje<b>${s.hoje.length}</b></div><div>Próximos 7 dias<b>${s.prox.length}</b></div><div>Cumprimento do mês<b>${r.rate}%</b></div></div>
+  <h2>Feitas por semana</h2><table><tr>${r.weeks.map(w => `<th>${w.a.getDate()}/${w.a.getMonth() + 1}</th>`).join('')}</tr><tr>${r.weeks.map(w => `<td>${w.n}</td>`).join('')}</tr></table>
+  <h2>Atrasadas</h2><ul>${li(s.atras)}</ul><h2>Próximos 7 dias</h2><ul>${li(s.prox)}</ul>
+  <h2>Projetos</h2><table><tr><th>Projeto</th><th>Feitas</th><th>Prazo</th></tr>${P.map(p => { const L = s.all.filter(t => t.pj === p.id); return `<tr><td>${esc(p.name)}</td><td>${L.filter(t => t.done).length}/${L.length}</td><td>${p.due ? kTxt(p.due) : '—'}</td></tr>`; }).join('') || '<tr><td colspan="3">Sem projetos.</td></tr>'}</table>
+  <script>setTimeout(function(){try{print()}catch(e){}},400)<\/script></body></html>`;
+}
+
+// 7. estado e projeto em cada tarefa (painel que abre ao tocar)
+{
+  const _sp = subPanel;
+  subPanel = function (t) {
+    const h = _sp(t), st = tStat(t), P = projs().filter(p => !p.arch || p.id === t.pj), dk = esc(t.k || ''), di = esc(t.id);
+    const extra = `<div class="chips stchips">${Object.keys(ST).map(k => `<button type="button" class="chip" aria-pressed="${st === k}" data-act="tk-st" data-v="${k}" data-k="${dk}" data-id="${di}">${ST[k][0]}</button>`).join('')}</div>
+      <label class="dl">Projeto<select data-pjsel data-k="${dk}" data-id="${di}"><option value="">— Nenhum —</option>${P.map(p => `<option value="${esc(p.id)}" ${t.pj === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></label>`;
+    return h.replace(/<\/div>\s*$/, extra + '</div>');
+  };
+  const _tm = taskMeta;
+  taskMeta = function (t) { let x = _tm(t); try { if (t && !t.done && (t.st === 'curso' || t.st === 'espera')) x += `<span class="stb" style="--sc:${ST[t.st][1]}">${ST[t.st][0]}</span>`; const pj = t && t.pj && Store.get('proj/' + t.pj); if (pj && live(pj)) x += `<span class="pjtag" style="--pc:${esc(pj.color || PJC[0])}">${esc(pj.name)}</span>`; } catch (e) {} return x; };
+}
+// modos do separador Tarefas
+{
+  const _vt = vTasks;
+  const MODES = [['painel', '📊 Painel'], ['lista', '📋 Listas'], ['quadro', '🗂️ Quadro'], ['projetos', '📁 Projetos'], ['matriz', '🔲 Matriz'], ['relatorios', '📈 Relatórios']];
+  const chips = m => `<div class="chips tkmodes">${MODES.map(([k, n]) => `<button type="button" class="chip" aria-pressed="${m === k}" data-act="tk-mode" data-v="${k}">${n}</button>`).join('')}</div>`;
+  vTasks = function () {
+    const m = ui.tkMode || 'painel';
+    if (m === 'lista' || m === 'matriz') return _vt().replace(/<div class="chips"><button type="button" class="chip" aria-pressed="[^"]*" data-act="tk-mode" data-v="lista">[\s\S]*?🔲 Matriz<\/button><\/div>/, chips(m));
+    const body = m === 'quadro' ? vTkBoard() : m === 'projetos' ? vTkProj() : m === 'relatorios' ? vTkRep() : vTkDash();
+    return `<div class="vgrid tkview tk13"><section class="card">${chips(m)}</section>${body}</div>`;
+  };
+}
+function tkSetSt(k, id, v) { tkEdit(k, id, x => { if (v === 'feita') { x.done = true; } else { x.done = false; if (v === 'fazer') delete x.st; else x.st = v; } }); }
+document.addEventListener('click', ev => {
+  const t = ev.target.closest('[data-act]'); if (!t) return; const a = t.dataset.act;
+  if (a === 'tk-f') { ui.tkF = ui.tkF === t.dataset.v ? '' : t.dataset.v; render(); return; }
+  if (a === 'tk-cal') { ui.tkCal = t.dataset.k; render(); return; }
+  if (a === 'tk-day') { ui.date = fromKey(t.dataset.k); setView('dia'); return; }
+  if (a === 'tk-st') { tkSetSt(t.dataset.k, t.dataset.id, t.dataset.v); return; }
+  if (a === 'pj-open') { ui.pjOpen = t.dataset.id || null; ui.tkMode = 'projetos'; render(); return; }
+  if (a === 'pj-arch') { const p = 'proj/' + t.dataset.id, v = Store.get(p); if (v) { Store.set(p, Object.assign({}, v, { arch: !v.arch })); toast(v.arch ? 'Projeto reaberto.' : 'Projeto arquivado. 🎉'); } render(); return; }
+  if (a === 'pj-del') { const id = t.dataset.id; if (ui.confirmDel !== 'pj' + id) { ui.confirmDel = 'pj' + id; toast('Toque outra vez para apagar o projeto. As tarefas ficam, sem projeto.'); return; } ui.confirmDel = null; Store.set('proj/' + id, { deleted: true, at: Date.now() }); ui.pjOpen = null; render(); return; }
+  if (a === 'pj-edit') { const p = 'proj/' + t.dataset.id, v = Store.get(p); if (!v) return; const n = prompt('Nome do projeto', v.name || ''); if (n === null) return; const due = prompt('Prazo (AAAA-MM-DD, ou vazio)', v.due || ''); if (due === null) return; const note = prompt('Nota (opcional)', v.note || ''); Store.set(p, Object.assign({}, v, { name: n.trim().slice(0, 60) || v.name, due: /^\d{4}-\d{2}-\d{2}$/.test(due.trim()) ? due.trim() : '', note: (note || '').trim().slice(0, 300) })); render(); return; }
+  if (a === 'tk-csv') { saveFile(`fortyagenda-tarefas-${key(realToday())}.csv`, tkCsv(), 'Abra o ficheiro no Excel ou no Google Sheets.'); return; }
+  if (a === 'tk-pdf') { saveFile(`fortyagenda-relatorio-${key(realToday())}.html`, tkPrint(), 'Abra o ficheiro e escolha Imprimir › Guardar como PDF.'); return; }
+});
+document.addEventListener('change', ev => {
+  const s = ev.target.closest('[data-pjsel]'); if (!s) return;
+  tkEdit(s.dataset.k, s.dataset.id, x => { if (s.value) x.pj = s.value; else delete x.pj; });
+});
+document.addEventListener('submit', ev => {
+  const f = ev.target.closest('form[data-form]'); if (!f) return; const kind = f.dataset.form;
+  if (kind !== 'pj-new' && kind !== 'pj-tk' && kind !== 'tk-new') return;
+  ev.preventDefault(); ev.stopPropagation();
+  if (kind === 'tk-new') { const v = f.elements.t.value.trim(); if (!v) return; const k = key(clampStart(realToday())), day = getDay(k); day.tasks.push({ id: uid(), t: v, done: false }); saveDay(k, day); render(); return; }
+  if (kind === 'pj-new') { const name = f.elements.name.value.trim(); if (!name) return; const id = uid(); Store.set('proj/' + id, { name: name.slice(0, 60), due: f.elements.due.value || '', color: (f.querySelector('input[name=color]:checked') || {}).value || PJC[0], at0: Date.now() }); ui.pjOpen = id; render(); toast('Projeto criado. Junte-lhe tarefas.'); return; }
+  if (kind === 'pj-tk') { const v = f.elements.t.value.trim(), d = f.elements.d.value, pj = f.dataset.id; if (!v) return; if (d && fromKey(d) >= START) { const day = getDay(d); day.tasks.push({ id: uid(), t: v, done: false, pj }); saveDay(d, day); } else { Store.set('someday/' + uid(), { t: v, pj, at0: Date.now() }); } render(); return; }
+}, true);
+// arrastar no quadro (computador)
+document.addEventListener('dragstart', ev => { const c = ev.target.closest && ev.target.closest('.kcard'); if (!c) return; ev.dataTransfer.setData('text/plain', JSON.stringify({ k: c.dataset.k, id: c.dataset.id })); ev.dataTransfer.effectAllowed = 'move'; });
+document.addEventListener('dragover', ev => { if (ev.target.closest && ev.target.closest('.kcol')) ev.preventDefault(); });
+document.addEventListener('drop', ev => { const col = ev.target.closest && ev.target.closest('.kcol'); if (!col) return; ev.preventDefault(); try { const d = JSON.parse(ev.dataTransfer.getData('text/plain')); tkSetSt(d.k, d.id, col.dataset.st); } catch (e) {} });
+
 
 let installEv = null;
 function installBtn() { return installEv ? '<div class="chips"><button type="button" class="btn small primary" data-act="install">Instalar a app</button></div>' : ''; }
