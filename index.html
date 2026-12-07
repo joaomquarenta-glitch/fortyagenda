@@ -895,6 +895,26 @@ html.fzb #main,html.fzb .drawer,html.fzb #quickIn{zoom:var(--fz)}
 .pjbar{display:block;height:8px;border-radius:6px;background:var(--line);overflow:hidden}.pjbar i{display:block;height:100%;background:var(--pc,var(--accent));border-radius:6px}
 .kcard .pri{align-self:flex-start}.kpis.three .kpi small{white-space:normal}.kpis{margin-bottom:2px}
 .pjhead{border-left:6px solid var(--pc)}.pjhead h3{margin:6px 0}
+.tgl{display:flex;gap:10px;align-items:center;padding:8px 0;min-height:44px;cursor:pointer}.tgl input{width:22px;height:22px;flex:none}
+.shgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.shgrid .btn{justify-content:center}
+#shTx{width:100%;font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
+.dragme{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html.dragging,html.dragging *{cursor:grabbing!important;touch-action:none!important}
+.dragghost{position:fixed;z-index:90;pointer-events:none;padding:8px 12px;border-radius:12px;background:var(--accent);color:#fff;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wday.droptgt{outline:3px dashed var(--accent);outline-offset:2px}
+.tlb.ovlb{box-shadow:inset 3px 0 0 #e0a31e}.ovl{color:#c27c0e;font-weight:600}
+.pxgrid{display:grid;grid-template-columns:20px repeat(12,minmax(0,1fr));gap:3px;margin:12px 0;max-width:420px}
+.pxgrid b{font-size:11px;text-align:center;color:var(--muted)}.pxgrid .pxn{font-style:normal;font-size:9px;color:var(--muted);text-align:right;line-height:14px}
+.px{aspect-ratio:1;min-height:12px;border:0;border-radius:3px;background:color-mix(in srgb,var(--line) 55%,transparent);padding:0;cursor:pointer}.px:disabled{opacity:.35;cursor:default}
+.pxleg{flex-direction:row;flex-wrap:wrap;gap:6px 14px}.pxleg li b{margin-left:4px}
+.otdcard .otd{margin:6px 0 10px;line-height:1.45}
+.slbars{height:120px;margin-top:12px}
+.cybig{display:flex;align-items:baseline;gap:10px;margin:4px 0 8px}.cybig b{font:600 30px var(--serif,Georgia),serif;color:#d0587e}
+.svrow{padding:10px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}.svh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.yd{min-height:30px}
+input[type=checkbox][aria-label^="Prioridade"]{width:26px;height:26px}
+.linkbtn[data-act=wx-no]{min-width:40px;min-height:40px}
+form[data-form=hl-kg] input{flex:1;min-width:0;width:auto}
 </style>
 
 <div id="scene" aria-hidden="true"><div class="ly"></div><div class="ly"></div></div>
@@ -2354,10 +2374,10 @@ function vidaHero(sub) {
 }
 function viewVida() {
   const sub = ui.vida, n = (vidaTabs().find(x => x[0] === sub) || VIDA[0])[1];
-  const sub2 = { agua: 'Quanto já bebeu hoje', exercicio: 'Ginásio, caminhadas, corridas e Hyrox', leitura: 'Os livros da sua estante', compras: 'Para o supermercado', ecra: 'O que estamos a ver', concertos: 'Música ao vivo', viagens: 'Para onde vamos', jantares: 'Restaurantes e jantares', docs: 'Faturas, receitas e papéis importantes', fam: 'Compromissos e compras da casa', meds: 'A hora certa de cada toma', tarefas: 'Prioridades, etiquetas e o que fica para algum dia', ementa: 'O que se come esta semana e as receitas da casa', casa: 'Contas e gastos da casa', uni: 'Aulas, avaliações e estudo' }[sub];
+  const sub2 = { agua: 'Quanto já bebeu hoje', exercicio: 'Ginásio, caminhadas, corridas e Hyrox', leitura: 'Os livros da sua estante', compras: 'Para o supermercado', ecra: 'O que estamos a ver', concertos: 'Música ao vivo', viagens: 'Para onde vamos', jantares: 'Restaurantes e jantares', docs: 'Faturas, receitas e papéis importantes', fam: 'Compromissos e compras da casa', meds: 'A hora certa de cada toma', saude: 'Sono, peso e ciclo', tarefas: 'Prioridades, etiquetas e o que fica para algum dia', ementa: 'O que se come esta semana e as receitas da casa', casa: 'Contas e gastos da casa', uni: 'Aulas, avaliações e estudo' }[sub];
   return `<div class="dayhead"><div><p class="muted" style="margin:0">${esc(sub2)}</p><h1>${esc(n)}</h1></div></div>
   <div class="vtabs" role="tablist" aria-label="Secções">${vidaTabs().map(([kk, nn]) => `<button type="button" role="tab" aria-selected="${kk === sub}" data-act="vida" data-k="${kk}">${nn}</button>`).join('')}</div>
-  ${vidaHero(sub)}${sub === 'tarefas' ? vTasks() : sub === 'ementa' ? vMenu() : sub === 'meds' ? vMeds() : sub === 'casa' ? vCasa() : sub === 'fam' ? vFam() : sub === 'uni' ? vUni() : sub === 'agua' ? vAgua() : sub === 'exercicio' ? vEx() : sub === 'leitura' ? vRead() : sub === 'compras' ? vShop() : sub === 'concertos' ? vGigs() : sub === 'viagens' ? vPlan('trips') : sub === 'jantares' ? vPlan('dinners') : sub === 'docs' ? vDocs() : vScreen()}`;
+  ${vidaHero(sub)}${sub === 'saude' ? vSaude() : sub === 'tarefas' ? vTasks() : sub === 'ementa' ? vMenu() : sub === 'meds' ? vMeds() : sub === 'casa' ? vCasa() : sub === 'fam' ? vFam() : sub === 'uni' ? vUni() : sub === 'agua' ? vAgua() : sub === 'exercicio' ? vEx() : sub === 'leitura' ? vRead() : sub === 'compras' ? vShop() : sub === 'concertos' ? vGigs() : sub === 'viagens' ? vPlan('trips') : sub === 'jantares' ? vPlan('dinners') : sub === 'docs' ? vDocs() : vScreen()}`;
 }
 
 document.addEventListener('change', ev => {
@@ -3892,7 +3912,7 @@ document.addEventListener('input', ev => {
 });
 
 // ---------- updates: a button appears when a new version is published ----------
-const APP_VER = '13';
+const APP_VER = '14';
 let updShown = false;
 async function updCheck() {
   if (updShown || !navigator.onLine) return;
@@ -6059,6 +6079,322 @@ document.addEventListener('submit', ev => {
 document.addEventListener('dragstart', ev => { const c = ev.target.closest && ev.target.closest('.kcard'); if (!c) return; ev.dataTransfer.setData('text/plain', JSON.stringify({ k: c.dataset.k, id: c.dataset.id })); ev.dataTransfer.effectAllowed = 'move'; });
 document.addEventListener('dragover', ev => { if (ev.target.closest && ev.target.closest('.kcol')) ev.preventDefault(); });
 document.addEventListener('drop', ev => { const col = ev.target.closest && ev.target.closest('.kcol'); if (!col) return; ev.preventDefault(); try { const d = JSON.parse(ev.dataTransfer.getData('text/plain')); tkSetSt(d.k, d.id, col.dataset.st); } catch (e) {} });
+
+
+/* ext_v14.js */
+// ======================= v14: automatismos, partilhar, arrastar, píxeis, saúde, poupança =======================
+const V14 = {};
+COLS.push('trep', 'cyc', 'save');
+const auto = () => Object.assign({ roll: true, eve: true, pjEve: true }, settings().auto || {});
+
+// ---------- 10a. tarefas que se repetem ----------
+const FREQ = { daily: 'Todos os dias', weekdays: 'Dias úteis', weekly: 'Todas as semanas', monthly: 'Todos os meses' };
+const treps = () => vcoll('trep').sort((a, b) => (a.t || '').localeCompare(b.t || '', 'pt'));
+function trepOn(r, d) {
+  if (r.start && key(d) < r.start) return false;
+  if (r.freq === 'daily') return true;
+  if (r.freq === 'weekdays') return d.getDay() >= 1 && d.getDay() <= 5;
+  if (r.freq === 'weekly') return d.getDay() === +r.wd;
+  if (r.freq === 'monthly') { const last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); return d.getDate() === Math.min(+r.dom || 1, last); }
+  return false;
+}
+function trepRun() {
+  const d = realToday(); if (d < START) return; const k = key(d);
+  const day = getDay(k); let n = 0;
+  treps().forEach(r => { if (!trepOn(r, d) || day.tasks.some(t => t.rid === r.id)) return; day.tasks.push({ id: uid(), t: r.t, done: false, p: r.p || undefined, tags: r.tags, pj: r.pj || undefined, rid: r.id }); n++; });
+  if (n) saveDay(k, day);
+  return n;
+}
+// ---------- 10b. as atrasadas passam para hoje ----------
+function rollRun() {
+  if (!auto().roll) return 0;
+  const t0 = realToday(), k0 = key(t0); if (t0 < START) return 0;
+  const today = getDay(k0); let n = 0;
+  Store.all('days/').forEach(([p, d]) => {
+    const k = p.slice(5); if (k >= k0 || !d || d.deleted || !Array.isArray(d.tasks)) return;
+    const late = d.tasks.filter(t => !t.done && t.t && !t.rid); if (!late.length) return;
+    const day = getDay(k); day.tasks = day.tasks.filter(t => !late.some(x => x.id === t.id)); saveDay(k, day);
+    late.forEach(t => { if (!today.tasks.some(x => x.id === t.id)) { const c = clone(t); c.from = c.from || k; delete c.at; today.tasks.push(c); n++; } });
+  });
+  // recurring tasks left undone are not carried: the new one replaces them
+  if (n) saveDay(k0, today);
+  return n;
+}
+function v14Daily() {
+  if (!Store.uid || !Store.loadedOnce) return;
+  const lk = 'fa-auto:' + Store.uid, k0 = key(realToday()); if (localStorage.getItem(lk) === k0) return;
+  localStorage.setItem(lk, k0);
+  const a = rollRun(), b = trepRun();
+  if (a || b) { render(); toast([a ? `${a} ${a === 1 ? 'tarefa atrasada passou' : 'tarefas atrasadas passaram'} para hoje` : '', b ? `${b} ${b === 1 ? 'tarefa que se repete' : 'tarefas que se repetem'} para hoje` : ''].filter(Boolean).join(' · ') + '.'); }
+}
+{ const _ld = Store.load; Store.load = async function (f) { await _ld.call(this, f); try { v14Daily(); } catch (e) {} }; }
+setInterval(() => { try { if (document.visibilityState === 'visible') v14Daily(); } catch (e) {} }, 60000);
+// ---------- 10c. avisos na véspera ----------
+{ const _px = pushRows; pushRows = function () {
+  const out = _px();
+  try {
+    const A = auto(), t0 = realToday(), now = Date.now();
+    for (let i = 0; i < 7; i++) {
+      const d = addDays(t0, i), t1 = addDays(d, 1); if (t1 < START) continue;
+      const at = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 20, 0).getTime(); if (at <= now) continue;
+      if (A.eve) { const L = getDay(key(t1)).tasks.filter(t => !t.done && t.t); if (L.length) out.push(pushRow({ id: 'tk|' + key(t1), at, title: `📌 Amanhã: ${L.length} ${L.length === 1 ? 'tarefa' : 'tarefas'}`, body: L.sort((a, b) => (a.p || 5) - (b.p || 5)).slice(0, 3).map(t => t.t).join(' · ') + (L.length > 3 ? ' …' : ''), url: './?a=tarefas' })); }
+      if (A.pjEve) projs().filter(p => !p.arch && p.due === key(t1)).forEach(p => { const L = allTasks().filter(t => t.pj === p.id && !t.done); out.push(pushRow({ id: 'pj|' + p.id + '|' + p.due, at: at - 36e5, title: `📁 Prazo amanhã: ${p.name}`, body: L.length ? `Faltam ${L.length} ${L.length === 1 ? 'tarefa' : 'tarefas'}.` : 'Está tudo feito. 🎉', url: './?a=tarefas' })); });
+    }
+  } catch (e) {}
+  return out;
+}; }
+// ---------- 10d. festejar projeto concluído; 12b. aviso de sobreposição ----------
+{
+  const _set = Store.set;
+  Store.set = function (path, data, delay) {
+    let pjDone = [], ovl = null;
+    try {
+      if (data && /^(days|someday)\//.test(path)) {
+        const prev = this.cache[path] || {}, pt = new Map((prev.tasks || (typeof prev.t === 'string' ? [prev] : [])).map(t => [t.id, t]));
+        const now = Array.isArray(data.tasks) ? data.tasks : typeof data.t === 'string' ? [Object.assign({ id: path.split('/')[1] }, data)] : [];
+        pjDone = [...new Set(now.filter(t => t.done && t.pj && !(pt.get(t.id) || {}).done).map(t => t.pj))];
+      }
+      if (data && /^days\//.test(path) && Array.isArray(data.events)) {
+        const pe = new Set(((this.cache[path] || {}).events || []).map(e => e.id + '|' + e.time + '|' + (e.dur || 60)));
+        const ch = data.events.filter(e => e.time && !pe.has(e.id + '|' + e.time + '|' + (e.dur || 60)));
+        if (ch.length) {
+          const d = fromKey(path.slice(5)), others = eventsOn(d).filter(e => e.time && e.kind !== 'birthday');
+          for (const e of ch) { const a = hmToMin(e.time), b = a + (+e.dur || 60); const o = others.find(x => x.id !== e.id && hmToMin(x.time) < b && hmToMin(x.time) + evDur(x) > a); if (o) { ovl = [e, o]; break; } }
+        }
+      }
+    } catch (e) {}
+    const r = _set.call(this, path, data, delay);
+    if (pjDone.length) setTimeout(() => { pjDone.forEach(id => { const p = Store.get('proj/' + id), L = allTasks().filter(t => t.pj === id); if (p && live(p) && L.length && L.every(t => t.done)) celebrate(`Projeto “${p.name}” concluído! 🎉`); }); }, 50);
+    if (ovl) setTimeout(() => toast(`⚠️ “${ovl[0].title}” sobrepõe-se a “${ovl[1].title}” (${ovl[1].time}).`), 400);
+    return r;
+  };
+}
+function vTkAuto() {
+  const A = auto(), R = treps(), wdOpt = WD_S.map((w, i) => `<option value="${(i + 1) % 7}">${WD[(i + 1) % 7]}</option>`).join('');
+  return `<section class="card"><h3>🔁 Tarefas que se repetem</h3>${R.map(r => `<div class="tdl"><span class="tkt">${taskBadge(r)}${esc(r.t)}</span><small class="tdk">${FREQ[r.freq]}${r.freq === 'weekly' ? ' · ' + WD[+r.wd].replace('-feira', '') : r.freq === 'monthly' ? ' · dia ' + r.dom : ''}</small><button type="button" class="xbtn" data-act="trep-del" data-id="${esc(r.id)}" aria-label="Apagar">${I.x}</button></div>`).join('') || '<p class="empty">Ex.: “Pôr o lixo” às segundas, “Pagar a renda” no dia 1.</p>'}
+    <form data-form="trep-new" class="pjform" style="margin-top:8px"><input name="t" placeholder="Tarefa… #casa p2" maxlength="120" required aria-label="Tarefa que se repete"><select name="freq" aria-label="Quando">${Object.keys(FREQ).map(k => `<option value="${k}">${FREQ[k]}</option>`).join('')}</select><select name="wd" aria-label="Dia da semana">${wdOpt}</select><input name="dom" type="number" min="1" max="31" value="1" aria-label="Dia do mês" style="width:70px"><button type="submit" class="btn small primary">Juntar</button></form>
+    <p class="status" style="margin:6px 0 0">A tarefa aparece sozinha nos dias certos. O dia da semana só conta em “Todas as semanas” e o dia do mês em “Todos os meses”.</p></section>
+  <section class="card"><h3>⚙️ Automatismos</h3>
+    <label class="tgl"><input type="checkbox" data-auto="roll" ${A.roll ? 'checked' : ''}><span>As tarefas atrasadas passam sozinhas para hoje</span></label>
+    <label class="tgl"><input type="checkbox" data-auto="eve" ${A.eve ? 'checked' : ''}><span>Aviso às 20:00 com as tarefas de amanhã</span></label>
+    <label class="tgl"><input type="checkbox" data-auto="pjEve" ${A.pjEve ? 'checked' : ''}><span>Aviso na véspera do prazo de cada projeto</span></label>
+    <p class="status" style="margin:6px 0 0">E ao terminar a última tarefa de um projeto, há festa. 🎉</p></section>`;
+}
+{ const _vd = vTkDash; vTkDash = function () { return _vd() + vTkAuto(); }; }
+document.addEventListener('change', ev => { const c = ev.target.closest && ev.target.closest('[data-auto]'); if (!c) return; saveSettings({ auto: Object.assign(auto(), { [c.dataset.auto]: c.checked }) }); pushLast = ''; try { pushSync(true); } catch (e) {} });
+document.addEventListener('submit', ev => {
+  const f = ev.target.closest && ev.target.closest('form[data-form]'); if (!f) return; const kind = f.dataset.form;
+  if (kind === 'trep-new') {
+    ev.preventDefault(); ev.stopPropagation();
+    const x = taskParse({ t: f.elements.t.value.trim() }); if (!x.t) return;
+    const id = uid(); Store.set('trep/' + id, { t: x.t.slice(0, 120), p: x.p || 0, tags: x.tags, freq: f.elements.freq.value, wd: +f.elements.wd.value, dom: Math.min(31, Math.max(1, +f.elements.dom.value || 1)), start: key(clampStart(realToday())) });
+    const d = realToday(); if (trepOn(Store.get('trep/' + id), d) && d >= START) { const k = key(d), day = getDay(k); day.tasks.push({ id: uid(), t: x.t, done: false, p: x.p || undefined, tags: x.tags, rid: id }); saveDay(k, day); }
+    render(); toast('Tarefa que se repete criada. 🔁'); return;
+  }
+  if (kind === 'save-new') {
+    ev.preventDefault(); ev.stopPropagation();
+    const name = f.elements.name.value.trim(), target = eurIn(f.elements.target.value); if (!name || !(target > 0)) { toast('Escreva o nome e quanto quer juntar.'); return; }
+    Store.set('save/' + uid(), { name: name.slice(0, 60), target, saved: 0, due: f.elements.due.value || '', log: [], at0: Date.now() }); render(); return;
+  }
+  if (kind === 'hl-kg') {
+    ev.preventDefault(); ev.stopPropagation();
+    const v = parseFloat(String(f.elements.kg.value).replace(',', '.')); if (!(v > 20 && v < 400)) { toast('Escreva o peso em kg, ex.: 72,5'); return; }
+    const k = key(clampStart(realToday())), day = getDay(k); day.kg = Math.round(v * 10) / 10; saveDay(k, day); render(); return;
+  }
+}, true);
+
+// ---------- 11. Partilhar → FortyAgenda ----------
+{
+  try {
+    const u = new URL(location.href);
+    if (u.searchParams.has('share')) {
+      const s = { t: u.searchParams.get('st') || '', x: u.searchParams.get('sx') || '', u: u.searchParams.get('su') || '' };
+      sessionStorage.setItem('fa-share', JSON.stringify(s));
+      ['share', 'st', 'sx', 'su'].forEach(k => u.searchParams.delete(k)); history.replaceState(null, '', u.pathname + u.search + u.hash);
+    }
+  } catch (e) {}
+  const _ofu = openFromUrl;
+  openFromUrl = function () {
+    let s = null; try { s = JSON.parse(sessionStorage.getItem('fa-share') || 'null'); } catch (e) {}
+    if (s) { sessionStorage.removeItem('fa-share'); const txt = [s.t, s.x, s.u].map(v => (v || '').trim()).filter((v, i, a) => v && a.indexOf(v) === i).join('\n'); ui.share = txt.slice(0, 2000); ui.drawer = 'share'; render(); return true; }
+    try { const u = new URL(location.href); if (u.searchParams.get('a') === 'tarefas') { u.searchParams.delete('a'); history.replaceState(null, '', u.pathname + u.search + u.hash); ui.vida = 'tarefas'; ui.tkMode = 'painel'; setView('vida'); return true; } } catch (e) {}
+    return _ofu();
+  };
+}
+PRO_DRAWERS.share = function () {
+  const v = ui.share || '';
+  return `<div class="scrim" data-act="close"></div><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="shH">
+  <header><h2 id="shH">📥 Guardar na agenda</h2><button type="button" class="xbtn" data-act="close" aria-label="Fechar">${I.x}</button></header>
+  <label class="dl">O que chegou<textarea id="shTx" rows="5" maxlength="2000">${esc(v)}</textarea></label>
+  <div class="shgrid"><button type="button" class="btn primary" data-act="sh-go" data-v="hoje">📌 Tarefa para hoje</button><button type="button" class="btn" data-act="sh-go" data-v="sd">💭 Algum dia</button><button type="button" class="btn" data-act="sh-go" data-v="nota">📝 Nota</button><button type="button" class="btn" data-act="sh-go" data-v="compras">🛒 Lista de compras</button></div>
+  <p class="status">Dica: em qualquer app (WhatsApp, Gmail, Chrome…), toque em Partilhar e escolha FortyAgenda.</p></aside>`;
+};
+document.addEventListener('click', ev => {
+  const t = ev.target.closest('[data-act]'); if (!t) return; const a = t.dataset.act;
+  if (a === 'sh-go') {
+    const v = (document.getElementById('shTx') || {}).value || ''; const txt = v.trim(); if (!txt) return;
+    const first = txt.split('\n')[0].slice(0, 120), url = (txt.match(/https?:\/\/\S+/) || [''])[0];
+    if (t.dataset.v === 'hoje') { const k = key(clampStart(realToday())), day = getDay(k); day.tasks.push({ id: uid(), t: first + (url && !first.includes(url) ? ' ' + url : '').slice(0, 200), done: false }); saveDay(k, day); toast('Tarefa para hoje guardada.'); }
+    else if (t.dataset.v === 'sd') { Store.set('someday/' + uid(), { t: first, note: txt.slice(0, 2000), done: false, at0: Date.now() }); toast('Guardado em Algum dia.'); }
+    else if (t.dataset.v === 'nota') { Store.set('notes/' + uid(), { kind: 'note', title: first.slice(0, 80), text: txt, t: txt, created: Date.now(), updated: Date.now() }); toast('Nota guardada.'); }
+    else if (t.dataset.v === 'compras') { let n = 0; txt.split(/\n|,/).map(s => s.trim()).filter(Boolean).slice(0, 40).forEach(s => { try { shopAdd(s.slice(0, 60)); n++; } catch (e) {} }); toast(n ? `${n} ${n === 1 ? 'produto' : 'produtos'} na lista de compras.` : 'Não deu para juntar.'); }
+    ui.share = ''; ui.drawer = null; render(); return;
+  }
+  if (a === 'trep-del') { Store.set('trep/' + t.dataset.id, { deleted: true, at: Date.now() }); render(); return; }
+  if (a === 'px-mode') { ui.pxMode = t.dataset.v; render(); return; }
+  if (a === 'px-open') { ui.drawer = 'pixels'; render(); return; }
+  if (a === 'sv-add') { const p = 'save/' + t.dataset.id, s = Store.get(p); if (!s) return; const v = prompt(`Quanto juntou para “${s.name}”? (use − para tirar, ex.: -20)`, ''); if (v == null) return; const n = eurIn(v); if (!n) { toast('Escreva um valor, ex.: 50'); return; } const ns = Object.assign({}, s, { saved: Math.round(((+s.saved || 0) + n) * 100) / 100, log: (s.log || []).concat([{ at: Date.now(), v: n }]).slice(-60) }); Store.set(p, ns); if ((+s.saved || 0) < s.target && ns.saved >= s.target) celebrate(`Objetivo “${s.name}” cumprido! 🎉`); render(); return; }
+  if (a === 'sv-del') { const id = t.dataset.id; if (ui.confirmDel !== 'sv' + id) { ui.confirmDel = 'sv' + id; toast('Toque outra vez para apagar este objetivo.'); return; } ui.confirmDel = null; Store.set('save/' + id, { deleted: true, at: Date.now() }); render(); return; }
+  if (a === 'sl-h') { const k = key(clampStart(realToday())), day = getDay(k); day.sleep = Object.assign({}, day.sleep || {}, { h: +t.dataset.v }); saveDay(k, day); render(); return; }
+  if (a === 'sl-q') { const k = key(clampStart(realToday())), day = getDay(k); day.sleep = Object.assign({}, day.sleep || {}, { q: +t.dataset.v }); saveDay(k, day); render(); return; }
+  if (a === 'cy-on') { saveSettings({ cycleOn: !settings().cycleOn }); return; }
+  if (a === 'cy-start') { const k = key(clampStart(realToday())), c = cyc(); if (!c.starts.includes(k)) { c.starts = c.starts.concat([k]).sort().slice(-24); Store.set('cyc/main', c); } toast('Registado: o período começou hoje.'); render(); return; }
+  if (a === 'cy-undo') { const c = cyc(); c.starts = c.starts.slice(0, -1); Store.set('cyc/main', c); render(); return; }
+});
+const eurIn = v => { const n = parseFloat(String(v || '').replace(/\s|€/g, '').replace(',', '.')); return isFinite(n) ? Math.round(n * 100) / 100 : 0; };
+
+// ---------- 12. arrastar compromissos (semana: outro dia; dia: outra hora) + sobreposições ----------
+const Drag = { t: null, on: false };
+function dragDecor() {
+  if (ui.view === 'semana') {
+    document.querySelectorAll('.wday[data-goto]').forEach(b => {
+      const k = b.dataset.goto, own = getDay(k).events, ev = eventsOn(fromKey(k)), sp = b.querySelectorAll(':scope > .mctl:not([style])');
+      sp.forEach((s, i) => { const e = ev[i]; if (e && own.some(x => x.id === e.id)) { s.dataset.drag = 'w'; s.dataset.k = k; s.dataset.id = e.id; s.classList.add('dragme'); } });
+    });
+  }
+  if (ui.view === 'dia') {
+    const k = key(ui.date), d = ui.date, L = eventsOn(d).filter(e => e.time && e.kind !== 'birthday');
+    document.querySelectorAll('.tlb').forEach(b => {
+      const btn = b.querySelector('[data-act=tl-dur][data-id]'); if (!btn) return;
+      const e = getDay(k).events.find(x => x.id === btn.dataset.id); if (!e || !e.time) return;
+      b.dataset.drag = 'd'; b.dataset.k = k; b.dataset.id = e.id; b.classList.add('dragme');
+      const a = hmToMin(e.time), z = a + (+e.dur || 60), o = L.find(x => x.id !== e.id && hmToMin(x.time) < z && hmToMin(x.time) + evDur(x) > a);
+      if (o && !b.querySelector('.ovl')) { b.classList.add('ovlb'); const s = b.querySelector('.tlx small'); if (s) s.insertAdjacentHTML('beforeend', ` · <span class="ovl">⚠️ sobrepõe-se a ${esc(o.title)}</span>`); }
+    });
+  }
+}
+{ const _r = render; render = function () { const x = _r.apply(this, arguments); try { dragDecor(); } catch (e) {} return x; }; }
+function dragEnd(commit) {
+  const D = Drag; clearTimeout(D.timer); clearInterval(D.scT); D.scT = null; document.removeEventListener('pointermove', dragMove); document.removeEventListener('pointerup', dragUp); document.removeEventListener('pointercancel', dragCancel);
+  if (D.ghost) D.ghost.remove(); document.querySelectorAll('.droptgt').forEach(x => x.classList.remove('droptgt')); document.documentElement.classList.remove('dragging');
+  if (commit && D.on && D.target) {
+    const day = getDay(D.k), i = day.events.findIndex(e => e.id === D.id);
+    if (i >= 0) {
+      if (D.mode === 'w' && D.target !== D.k && fromKey(D.target) >= START) { const e = day.events.splice(i, 1)[0], d2 = getDay(D.target); d2.events.push(e); saveDay(D.k, day); saveDay(D.target, d2); toast(`“${e.title}” passou para ${longDate(fromKey(D.target))}.`); }
+      if (D.mode === 'd' && D.target !== day.events[i].time) { day.events[i].time = D.target; saveDay(D.k, day); toast(`“${day.events[i].title}” passou para as ${D.target}.`); }
+    }
+    D.block = Date.now(); render();
+  }
+  Drag.on = false; Drag.target = null; Drag.ghost = null;
+}
+function dragMove(ev) {
+  const D = Drag;
+  if (!D.on) { if (Math.hypot(ev.clientX - D.x0, ev.clientY - D.y0) > 10) dragEnd(false); return; }
+  ev.preventDefault();
+  D.ghost.style.transform = `translate(${ev.clientX - D.gx}px,${ev.clientY - D.gy}px)`;
+  if (D.mode === 'w') {
+    D.px = ev.clientX; D.py = ev.clientY;
+    if (D.sc && !D.scT) D.scT = setInterval(() => { if (!Drag.on) { clearInterval(Drag.scT); Drag.scT = null; return; } const r = Drag.sc.getBoundingClientRect(), e = 48; if (Drag.px > Math.min(r.right, innerWidth) - e) Drag.sc.scrollLeft += 14; else if (Drag.px < Math.max(r.left, 0) + e) Drag.sc.scrollLeft -= 14; }, 30);
+    D.ghost.style.visibility = 'hidden'; const el = document.elementFromPoint(ev.clientX, ev.clientY); D.ghost.style.visibility = '';
+    const w = el && el.closest('.wday[data-goto]'); document.querySelectorAll('.droptgt').forEach(x => x !== w && x.classList.remove('droptgt'));
+    if (w) { w.classList.add('droptgt'); D.target = w.dataset.goto; } else D.target = null;
+  } else {
+    D.py = ev.clientY;
+    if (!D.scT) D.scT = setInterval(() => { if (!Drag.on) { clearInterval(Drag.scT); Drag.scT = null; return; } if (Drag.py > innerHeight - 50) scrollBy(0, 10); else if (Drag.py < 50) scrollBy(0, -10); const m = Math.max(0, Math.min(23 * 60 + 45, Drag.m0 + Math.round((Drag.py + scrollY - Drag.y0 - Drag.sy0) / 3 / 15) * 15)); Drag.target = minToHm(m); if (Drag.ghost) Drag.ghost.querySelector('b').textContent = Drag.target; }, 40);
+    const m = Math.max(0, Math.min(23 * 60 + 45, D.m0 + Math.round((ev.clientY + scrollY - D.y0 - D.sy0) / 3 / 15) * 15)); D.target = minToHm(m); D.ghost.querySelector('b').textContent = D.target;
+  }
+}
+const dragUp = () => dragEnd(true), dragCancel = () => dragEnd(false);
+document.addEventListener('pointerdown', ev => {
+  const s = ev.target.closest && ev.target.closest('[data-drag]'); if (!s || ev.button > 0 || ev.target.closest('button.xbtn')) return;
+  const D = Drag; Object.assign(D, { mode: s.dataset.drag, k: s.dataset.k, id: s.dataset.id, x0: ev.clientX, y0: ev.clientY, sy0: scrollY, on: false, target: null });
+  const e = getDay(D.k).events.find(x => x.id === D.id); if (!e) return;
+  D.m0 = hmToMin(e.time || '09:00');
+  D.sc = null; for (let p = s.parentElement; p && p !== document.body; p = p.parentElement) { const o = getComputedStyle(p).overflowX; if ((o === 'auto' || o === 'scroll') && p.scrollWidth > p.clientWidth) { D.sc = p; break; } }
+  document.addEventListener('pointermove', dragMove, { passive: false }); document.addEventListener('pointerup', dragUp); document.addEventListener('pointercancel', dragCancel);
+  D.timer = setTimeout(() => {
+    D.on = true; try { navigator.vibrate && navigator.vibrate(20); } catch (x) {}
+    const r = s.getBoundingClientRect(); D.gx = D.x0 - r.left; D.gy = D.y0 - r.top;
+    const g = document.createElement('div'); g.className = 'dragghost'; g.innerHTML = D.mode === 'd' ? `<b>${esc(e.time)}</b> ${esc(e.title)}` : `${esc(e.time || '')} ${esc(e.title)}`;
+    g.style.cssText = `left:${r.left}px;top:${r.top}px;width:${Math.min(r.width, 260)}px`; document.body.appendChild(g); D.ghost = g; document.documentElement.classList.add('dragging');
+  }, 380);
+});
+document.addEventListener('click', ev => { if (Drag.block && Date.now() - Drag.block < 500) { ev.preventDefault(); ev.stopPropagation(); } }, true);
+document.addEventListener('contextmenu', ev => { if (ev.target.closest && ev.target.closest('[data-drag]')) ev.preventDefault(); });
+
+// ---------- 13. Ano em píxeis ----------
+const MOODC = ['#2fa36b', '#8cc76f', '#e8d36a', '#f0a35e', '#d9645a'];
+PRO_DRAWERS.pixels = function () {
+  const y = ui.date.getFullYear(), s = settings(), mode = ui.pxMode || 'humor', habs = s.habits || [];
+  const col = d => { const k = key(d), x = Store.get('days/' + k); if (!x || d < START || d > realToday()) return ''; if (mode === 'humor') return x.mood != null ? MOODC[x.mood] || '' : ''; return x.habits && x.habits[mode] ? 'var(--accent)' : 'color-mix(in srgb,var(--line) 70%,transparent)'; };
+  let g = '<span></span>' + MONTHS_C.map(m => `<b>${m[0]}</b>`).join('');
+  for (let n = 1; n <= 31; n++) { g += `<i class="pxn">${n}</i>`; for (let mo = 0; mo < 12; mo++) { const d = new Date(y, mo, n), ok = d.getMonth() === mo, c = ok ? col(d) : ''; g += ok ? `<button type="button" class="px" ${c ? `style="background:${c}"` : ''} ${d < START ? 'disabled' : `data-goto="${key(d)}"`} aria-label="${n} de ${MONTHS[mo]}"></button>` : '<span></span>'; } }
+  const cnt = mode === 'humor' ? MOODS.map((m, i) => [m, Store.all('days/' + y).filter(([, x]) => x && x.mood === i).length, MOODC[i]]) : [];
+  return `<div class="scrim" data-act="close"></div><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="pxH">
+  <header><h2 id="pxH">🟩 ${y} em píxeis</h2><button type="button" class="xbtn" data-act="close" aria-label="Fechar">${I.x}</button></header>
+  <div class="chips"><button type="button" class="chip" aria-pressed="${mode === 'humor'}" data-act="px-mode" data-v="humor">Humor</button>${habs.map(h => `<button type="button" class="chip" aria-pressed="${mode === h}" data-act="px-mode" data-v="${esc(h)}">${esc(h)}</button>`).join('')}</div>
+  <div class="pxgrid">${g}</div>
+  ${mode === 'humor' ? `<ul class="leg pxleg">${cnt.map(([m, n, c]) => `<li><i style="background:${c}"></i>${m}<b>${n}</b></li>`).join('')}</ul><p class="status">O humor marca-se em “Fechar o dia”.</p>` : `<p class="status">Verde nos dias em que fez “${esc(mode)}”.</p>`}</aside>`;
+};
+{ const _vy = viewYear; viewYear = function () { return _vy().replace('<div class="month-side">', '<div class="month-side"><section class="card"><button type="button" class="btn primary" data-act="px-open" style="width:100%">🟩 O ano em píxeis</button><p class="status" style="margin:6px 0 0">Um quadrado por dia, com a cor do seu humor ou de um hábito.</p></section>'); }; }
+
+// ---------- 14. Neste dia ----------
+function onThisDay() {
+  const t0 = realToday(), out = [];
+  [[addDays(t0, -365), 'Há um ano'], [new Date(t0.getFullYear(), t0.getMonth() - 1, t0.getDate()), 'Há um mês']].forEach(([d, lbl]) => {
+    if (d < START || d.getDate() !== (lbl === 'Há um ano' ? d.getDate() : t0.getDate())) return;
+    const x = Store.get('days/' + key(d)); if (!x || x.deleted) return;
+    const bits = [x.note && x.note.trim() ? `“${esc(x.note.trim().slice(0, 220))}${x.note.trim().length > 220 ? '…' : ''}”` : '', x.gratitude ? `Grato por: ${esc(x.gratitude)}` : '', (x.events || []).length ? `${x.events.length} ${x.events.length === 1 ? 'compromisso' : 'compromissos'}: ${esc(x.events.slice(0, 2).map(e => e.title).join(', '))}` : '', x.mood != null ? `Humor: ${MOODS[x.mood]}` : ''].filter(Boolean);
+    if (bits.length) out.push(`<p class="otd"><b>${lbl}</b> <button type="button" class="linkbtn" data-goto="${key(d)}">${longDate(d)}</button><br>${bits.join('<br>')}</p>`);
+  });
+  return out.length ? `<section class="card otdcard"><h3>🕰️ Neste dia</h3>${out.join('')}</section>` : '';
+}
+{ const _dm = drawerMorning; drawerMorning = function () { const h = _dm(), x = onThisDay(); if (!x) return h; const i = h.lastIndexOf('</aside>'); return i < 0 ? h : h.slice(0, i) + x + h.slice(i); }; }
+
+// ---------- 15. Saúde: sono, peso e ciclo ----------
+VIDA.push(['saude', 'Saúde']);
+const cyc = () => Object.assign({ starts: [], len: 28, plen: 5 }, clone(Store.get('cyc/main') || {}));
+function cycInfo() {
+  const c = cyc(), st = c.starts.slice().sort(); if (!st.length) return null;
+  const gaps = []; for (let i = 1; i < st.length; i++) { const g = Math.round((fromKey(st[i]) - fromKey(st[i - 1])) / 864e5); if (g >= 18 && g <= 45) gaps.push(g); }
+  const len = gaps.length ? Math.round(gaps.slice(-6).reduce((a, b) => a + b, 0) / gaps.slice(-6).length) : c.len;
+  const last = fromKey(st[st.length - 1]), t0 = realToday(); let next = addDays(last, len); while (next < t0) next = addDays(next, len);
+  const day = Math.round((t0 - last) / 864e5) + 1, ov = addDays(next, -14);
+  return { len, last, next, day, fert: [addDays(ov, -4), addDays(ov, 1)], ov, inPeriod: day <= c.plen && day >= 1 };
+}
+function spark(vals, w = 300, h = 70) {
+  if (vals.length < 2) return '';
+  const xs = vals.map(v => v[1]), mn = Math.min(...xs), mx = Math.max(...xs), r = mx - mn || 1;
+  const pts = vals.map((v, i) => `${(i / (vals.length - 1) * (w - 10) + 5).toFixed(1)},${(h - 8 - (v[1] - mn) / r * (h - 16)).toFixed(1)}`).join(' ');
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none" role="img" aria-label="Evolução do peso"><polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function vSaude() {
+  const t0 = clampStart(realToday()), k0 = key(t0), today = getDay(k0), sl = today.sleep || {};
+  const days = Array.from({ length: 14 }, (_, i) => addDays(t0, i - 13)).filter(d => d >= START);
+  const sv = days.map(d => [d, +((getDay(key(d)).sleep || {}).h) || 0]), had = sv.filter(x => x[1]), avg = had.length ? had.reduce((a, x) => a + x[1], 0) / had.length : 0;
+  const kgs = Store.all('days/').filter(([, x]) => x && x.kg).map(([p, x]) => [p.slice(5), +x.kg]).sort((a, b) => a[0].localeCompare(b[0])).slice(-60);
+  const ci = settings().cycleOn ? cycInfo() : null, fmt = d => `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`;
+  return `<div class="vgrid">
+  <section class="card"><h3>😴 Sono</h3><p class="status" style="margin:0 0 8px">Quantas horas dormiu esta noite?</p><div class="chips">${[5, 6, 7, 8, 9, 10].map(h => `<button type="button" class="chip" aria-pressed="${sl.h === h}" data-act="sl-h" data-v="${h}">${h} h</button>`).join('')}</div>
+    <p class="status" style="margin:10px 0 6px">Como dormiu?</p><div class="chips">${[['😫', 1], ['🙂', 2], ['😴✨', 3]].map(([e, q]) => `<button type="button" class="chip" aria-pressed="${sl.q === q}" data-act="sl-q" data-v="${q}">${e} ${['', 'Mal', 'Bem', 'Muito bem'][q]}</button>`).join('')}</div>
+    <div class="wbars slbars">${sv.map(([d, h]) => `<div class="wbar"><b>${h || ''}</b><i style="height:${Math.round(h / 11 * 100)}%;${h && h < 7 ? 'background:#e0a31e' : ''}"></i><small>${d.getDate()}</small></div>`).join('')}</div>
+    <p class="status">${had.length ? `Média de ${avg.toFixed(1).replace('.', ',')} h nos últimos ${sv.length} dias. ${avg >= 7 ? 'Bom ritmo. 👏' : 'Tente chegar às 7 a 8 h.'}` : 'Marque as horas de sono e aparecem aqui.'}</p></section>
+  <section class="card"><h3>⚖️ Peso</h3><form data-form="hl-kg" class="row"><input name="kg" inputmode="decimal" placeholder="${today.kg ? String(today.kg).replace('.', ',') : 'Ex.: 72,5'}" aria-label="Peso de hoje em kg"><button type="submit" class="btn small primary">Guardar</button></form>
+    ${kgs.length ? `<p style="margin:10px 0 4px"><b style="font-size:24px">${String(kgs[kgs.length - 1][1]).replace('.', ',')} kg</b> ${kgs.length > 1 ? `<span class="status">${(d => (d > 0 ? '+' : '') + d.toFixed(1).replace('.', ','))(kgs[kgs.length - 1][1] - kgs[0][1])} kg desde ${fmt(fromKey(kgs[0][0]))}</span>` : ''}</p>${spark(kgs)}` : '<p class="empty">Sem registos. Pese-se à mesma hora, uma vez por semana chega.</p>'}</section>
+  <section class="card"><h3>🌸 Ciclo menstrual</h3>${settings().cycleOn ? (ci ? `<div class="cybig"><b>Dia ${ci.day}</b><span>${ci.inPeriod ? 'Período' : ci.day >= Math.round((ci.ov - ci.last) / 864e5) - 3 && ci.day <= Math.round((ci.ov - ci.last) / 864e5) + 2 ? 'Janela fértil (estimativa)' : 'do ciclo'}</span></div>
+      <p>Próximo período: <b>${fmt(ci.next)}</b> <span class="status">(daqui a ${Math.round((ci.next - realToday()) / 864e5)} dias)</span><br>Janela fértil: ${fmt(ci.fert[0])} a ${fmt(ci.fert[1])}<br><span class="status">Ciclo médio: ${ci.len} dias</span></p>` : '<p class="empty">Toque em “Começou hoje” no primeiro dia do período. A previsão melhora a cada mês.</p>') + `<div class="chips"><button type="button" class="btn small primary" data-act="cy-start">🩸 Começou hoje</button>${cyc().starts.length ? '<button type="button" class="btn small" data-act="cy-undo">Desfazer o último</button>' : ''}<button type="button" class="btn small" data-act="cy-on">Desligar</button></div><p class="status" style="margin:6px 0 0">São estimativas, não servem como método contracetivo. Só você vê estes dados.</p>` : '<p class="status">Opcional. Previsão do próximo período e da janela fértil.</p><button type="button" class="btn small" data-act="cy-on">Ligar</button>'}</section>
+  </div>`;
+}
+
+// ---------- 16. Metas de poupança (em Despesas) ----------
+const saves = () => vcoll('save').sort((a, b) => (a.due || '9').localeCompare(b.due || '9'));
+function saveCard() {
+  const L = saves(), money = n => (+n || 0).toLocaleString('pt-PT', { style: 'currency', currency: 'EUR' });
+  return `<section class="card"><h3>🐷 Metas de poupança</h3>${L.map(s => { const pct = Math.min(100, Math.round((+s.saved || 0) / s.target * 100)), left = s.target - (+s.saved || 0), months = s.due ? Math.max(1, (fromKey(s.due).getFullYear() - realToday().getFullYear()) * 12 + fromKey(s.due).getMonth() - realToday().getMonth()) : 0;
+    return `<div class="svrow"><div class="svh"><b>${esc(s.name)}</b><span>${money(s.saved)} de ${money(s.target)}</span></div><span class="pjbar" style="--pc:#2fa36b"><i style="width:${pct}%"></i></span><div class="svh"><small class="status">${pct >= 100 ? 'Cumprido! 🎉' : `Faltam ${money(left)}${months ? ` · ${money(left / months)} por mês até ${fromKey(s.due).getDate()} ${MONTHS[fromKey(s.due).getMonth()].slice(0, 3)}` : ''}`}</small><span><button type="button" class="btn small" data-act="sv-add" data-id="${esc(s.id)}">+ Juntar</button> <button type="button" class="xbtn" data-act="sv-del" data-id="${esc(s.id)}" aria-label="Apagar objetivo">${I.x}</button></span></div></div>`; }).join('') || '<p class="empty">Ex.: Férias de verão, fundo de emergência, carro novo.</p>'}
+    <form data-form="save-new" class="pjform" style="margin-top:8px"><input name="name" placeholder="Objetivo" maxlength="60" aria-label="Nome do objetivo"><input name="target" inputmode="decimal" placeholder="Valor (€)" aria-label="Valor a juntar" style="width:110px"><input name="due" type="date" aria-label="Até quando (opcional)"><button type="submit" class="btn small primary">Criar</button></form></section>`;
+}
+{ const _vc = vCasa; vCasa = function () { const h = _vc(); return h.replace(/<\/div>\s*$/, saveCard() + '</div>') === h ? h + saveCard() : h.replace(/<\/div>\s*$/, saveCard() + '</div>'); }; }
 
 
 let installEv = null;
