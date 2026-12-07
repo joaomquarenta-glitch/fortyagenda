@@ -937,6 +937,18 @@ html.ambon,html.ambon body{overflow:hidden}
 .ambpick button{position:relative;aspect-ratio:16/10;border:0;border-radius:16px;background:#333 center/cover no-repeat;color:#fff;font:inherit;font-weight:700;cursor:pointer;overflow:hidden;text-align:left}
 .ambpick button span{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.7))}
 .ambpick button:last-child:nth-child(odd){grid-column:span 2;aspect-ratio:16/6}
+#ambi .ambmini{display:none}
+#ambi.mini{inset:auto;right:12px;bottom:calc(env(safe-area-inset-bottom) + 84px);width:224px;height:126px;border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.45);z-index:94}
+#ambi.mini .ambui,#ambi.mini .ambshade{display:none}
+#ambi.mini .ambv #ambP,#ambi.mini .ambv iframe{width:356px;height:200px}
+#ambi.mini .ambmini{display:flex;position:absolute;inset:0;align-items:flex-end;gap:6px;padding:6px;background:linear-gradient(transparent 40%,rgba(0,0,0,.65))}
+#ambi.mini.dark{width:auto;min-width:200px;height:52px;border-radius:26px;background:#222}
+#ambi.mini.dark .ambmini{align-items:center;background:none;padding:4px 4px 4px 14px}
+.ambmx{flex:1;min-width:0;min-height:40px;border:0;background:none;color:#fff;font:inherit;font-weight:600;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;text-shadow:0 1px 4px rgba(0,0,0,.7);padding:0 0 0 4px}
+.ambmx span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.ambmx b{font-variant-numeric:tabular-nums;font-size:15px}
+.ambmo,#sndPill button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:18px;cursor:pointer}
+#sndPill{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:94;display:flex;align-items:center;gap:8px;padding:4px 4px 4px 16px;border-radius:26px;background:#222;color:#fff;font-weight:600;box-shadow:0 8px 28px rgba(0,0,0,.4)}
+.ambnow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 6px;padding:10px 12px;border-radius:14px;background:var(--card,rgba(127,127,127,.12))}.ambnow span{flex:1;min-width:140px}
 </style>
 
 <div id="scene" aria-hidden="true"><div class="ly"></div><div class="ly"></div></div>
@@ -3934,7 +3946,7 @@ document.addEventListener('input', ev => {
 });
 
 // ---------- updates: a button appears when a new version is published ----------
-const APP_VER = '15';
+const APP_VER = '16';
 let updShown = false;
 async function updCheck() {
   if (updShown || !navigator.onLine) return;
@@ -6527,6 +6539,68 @@ document.addEventListener('input', ev => { const r = ev.target.closest && ev.tar
       <p class="status" style="margin:4px 0 0">Gravações reais em alta qualidade, do YouTube. Precisam de internet; às vezes o YouTube pode mostrar um anúncio.</p>
       <h3>Sem internet</h3><div class="chips">${[['', '🔇 Silêncio'], ['white', '📻 Ruído branco'], ['brown', '🟤 Ruído castanho']].map(([k, n]) => `<button type="button" class="chip" aria-pressed="${Snd.kind === k}" data-act="snd" data-k="${k}">${n}</button>`).join('')}</div>`;
     return h.replace(/<h3>Som de fundo<\/h3><div class="chips">[\s\S]*?<\/div>/, scenes).replace('Os sons são feitos pelo próprio telemóvel, sem internet.', 'O tempo de foco conta para as estatísticas e para o relatório das tarefas.');
+  };
+}
+
+
+/* /mnt/project-files/fortyagenda-app/ext_v16.js */
+// ======================= v16: o som do foco continua a tocar fora do foco =======================
+// Closing the scene no longer stops it: it shrinks to a small floating player (video and sound keep
+// going) until the person taps "Desligar". The end of the focus timer no longer stops the sound either.
+let keepSnd = 0;
+const SND_N = { rain: '🌧️ Chuva', sea: '🌊 Mar', brown: '🟤 Ruído castanho', white: '📻 Ruído branco' };
+{ const _ss = sndStop; sndStop = function () { if (keepSnd) return; const r = _ss(); sndPill(); return r; }; }
+{ const _sp = sndPlay; sndPlay = function (k) { const r = _sp(k); sndPill(); return r; }; }
+{ const _ft = focusStop; focusStop = function () { keepSnd = 1; try { return _ft(); } finally { keepSnd = 0; } }; }
+{ const _tk = focusTick; focusTick = function () { keepSnd = 1; try { return _tk(); } finally { keepSnd = 0; } }; }
+// the phone-made sound gets a small pill with an off button when it plays without the scene
+function sndPill() {
+  let p = document.getElementById('sndPill');
+  const show = Snd.kind && !Ambi.el;
+  if (!show) { if (p) p.remove(); return; }
+  if (!p) { p = document.createElement('div'); p.id = 'sndPill'; document.body.appendChild(p); }
+  p.innerHTML = `<span>${SND_N[Snd.kind] || '🎧 Som'}</span><button type="button" data-act="amb-off" aria-label="Desligar o som">✕</button>`;
+}
+// small player
+{ const _ah = ambiHtml; ambiHtml = function () {
+  const sc = AMBI.find(x => x.k === Ambi.k) || AMBI[0];
+  return _ah().replace('<button type="button" data-act="amb-dark">', '<button type="button" data-act="amb-off">⏻ Desligar</button><button type="button" data-act="amb-dark">')
+    + `<div class="ambmini"><button type="button" class="ambmx" data-act="amb-max" aria-label="Abrir em ecrã inteiro"><span>${sc.n}</span><b id="ambTm"></b></button><button type="button" class="ambmo" data-act="amb-off" aria-label="Desligar">✕</button></div>`;
+}; }
+const ambiFull = ambiClose; // the v15 close: stops everything
+async function ambiMini(on) {
+  Ambi.mini = on; if (!Ambi.el) return;
+  Ambi.el.classList.toggle('mini', on); Ambi.el.setAttribute('aria-modal', on ? 'false' : 'true');
+  document.documentElement.classList.toggle('ambon', !on);
+  if (on) { try { Ambi.wl && Ambi.wl.release(); } catch (e) {} Ambi.wl = null; }
+  else { try { if (navigator.wakeLock) Ambi.wl = await navigator.wakeLock.request('screen'); } catch (e) {} }
+  ambiPaint(); miniTick();
+}
+ambiClose = function () {
+  if (!Ambi.el) return;
+  if (!Ambi.k) { ambiFull(); return; }
+  ambiMini(true); render();
+  if (!localStorage.getItem('fa-ambi-tip')) { localStorage.setItem('fa-ambi-tip', '1'); toast('O som continua a tocar. Para desligar, toque no ✕ do pequeno leitor.'); }
+};
+function ambiOff() { Ambi.mini = false; if (Ambi.el) ambiFull(); sndStop(); render(); }
+{ const _ao = ambiOpen; ambiOpen = async function (k) { if (Ambi.el && Ambi.mini) await ambiMini(false); return _ao(k); }; }
+function miniTick() { const el = document.getElementById('ambTm'); if (el) el.textContent = Focus.end ? mmss(Math.max(0, Math.round((Focus.end - Date.now()) / 1000))) : ''; }
+setInterval(() => { if (Ambi.el && Ambi.mini) miniTick(); }, 1000);
+window.addEventListener('click', ev => {
+  const t = ev.target.closest('[data-act]'); if (!t) return; const a = t.dataset.act;
+  if (a === 'amb-off') { ev.stopPropagation(); ambiOff(); return; }
+  if (a === 'amb-max') { ev.stopPropagation(); ambiMini(false); return; }
+  // picking a phone-made sound while a scene plays: the scene goes away for good
+  if (a === 'snd' && Ambi.el) { Ambi.mini = false; ambiFull(); }
+}, true);
+// the focus drawer shows what is playing, with open and off buttons
+{
+  const _fd = PRO_DRAWERS.focus;
+  PRO_DRAWERS.focus = function () {
+    const h = _fd(), sc = Ambi.el && AMBI.find(x => x.k === Ambi.k);
+    const now = sc ? `<div class="ambnow"><span>A tocar: <b>${sc.n}</b></span><button type="button" class="chip" data-act="amb-max">Abrir</button><button type="button" class="chip" data-act="amb-off">⏻ Desligar</button></div>`
+      : Snd.kind ? `<div class="ambnow"><span>A tocar: <b>${SND_N[Snd.kind] || 'som'}</b></span><button type="button" class="chip" data-act="amb-off">⏻ Desligar</button></div>` : '';
+    return now ? h.replace('<h3>Ambiente (vídeo e som verdadeiros)</h3>', now + '<h3>Ambiente (vídeo e som verdadeiros)</h3>') : h;
   };
 }
 
