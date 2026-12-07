@@ -53,6 +53,17 @@
       ]
     },
     {
+      "name": "Tarefas",
+      "url": "./?a=tarefas",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
       "name": "Hoje",
       "url": "./?a=hoje",
       "icons": [
@@ -85,5 +96,14 @@
         }
       ]
     }
-  ]
+  ],
+  "share_target": {
+    "action": "./?share=1",
+    "method": "GET",
+    "params": {
+      "title": "st",
+      "text": "sx",
+      "url": "su"
+    }
+  }
 }
