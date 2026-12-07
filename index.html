@@ -915,6 +915,28 @@ html.dragging,html.dragging *{cursor:grabbing!important;touch-action:none!import
 input[type=checkbox][aria-label^="Prioridade"]{width:26px;height:26px}
 .linkbtn[data-act=wx-no]{min-width:40px;min-height:40px}
 form[data-form=hl-kg] input{flex:1;min-width:0;width:auto}
+html.ambon,html.ambon body{overflow:hidden}
+#ambi{position:fixed;inset:0;z-index:95;background:#000;color:#fff;overflow:hidden}
+#ambi .ambv{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity 1.2s}
+#ambi.live .ambv{opacity:1}
+#ambi .ambv #ambP,#ambi .ambv iframe{position:absolute;top:50%;left:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);transform:translate(-50%,-50%);border:0;pointer-events:none}
+#ambi.dark .ambv{opacity:0!important}
+#ambi .ambshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 60%,rgba(0,0,0,.6));pointer-events:none}
+#ambi .ambui{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 18px)}
+.ambtop{display:flex;justify-content:space-between;align-items:center}.ambn{font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.ambx{width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px)}.ambx svg{stroke:#fff}
+.ambmid{text-align:center}.ambmid b{display:block;font:300 clamp(64px,22vw,140px)/1 system-ui,sans-serif;letter-spacing:.02em;text-shadow:0 2px 24px rgba(0,0,0,.5);font-variant-numeric:tabular-nums}
+.ambmid p{margin:10px 0 0;opacity:.85;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.ambgo{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.ambgo button,.ambrow button,.ambplay{min-height:46px;padding:0 18px;border-radius:24px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#fff;font:inherit;font-weight:600;cursor:pointer;backdrop-filter:blur(8px)}
+.ambplay{position:absolute;left:50%;top:62%;transform:translateX(-50%);font-size:18px;background:rgba(255,255,255,.2)}
+.ambbot{display:flex;flex-direction:column;gap:12px;align-items:center}
+.ambvol{display:flex;align-items:center;gap:10px;width:min(320px,90%)}.ambvol input{flex:1;accent-color:#fff}
+.ambscn{display:flex;gap:10px}.ambscn button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);font-size:22px;cursor:pointer;backdrop-filter:blur(8px)}.ambscn button[aria-pressed=true]{background:rgba(255,255,255,.85)}
+.ambrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.ambpick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ambpick button{position:relative;aspect-ratio:16/10;border:0;border-radius:16px;background:#333 center/cover no-repeat;color:#fff;font:inherit;font-weight:700;cursor:pointer;overflow:hidden;text-align:left}
+.ambpick button span{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.ambpick button:last-child:nth-child(odd){grid-column:span 2;aspect-ratio:16/6}
 </style>
 
 <div id="scene" aria-hidden="true"><div class="ly"></div><div class="ly"></div></div>
@@ -3912,7 +3934,7 @@ document.addEventListener('input', ev => {
 });
 
 // ---------- updates: a button appears when a new version is published ----------
-const APP_VER = '14';
+const APP_VER = '15';
 let updShown = false;
 async function updCheck() {
   if (updShown || !navigator.onLine) return;
@@ -6395,6 +6417,118 @@ function saveCard() {
     <form data-form="save-new" class="pjform" style="margin-top:8px"><input name="name" placeholder="Objetivo" maxlength="60" aria-label="Nome do objetivo"><input name="target" inputmode="decimal" placeholder="Valor (€)" aria-label="Valor a juntar" style="width:110px"><input name="due" type="date" aria-label="Até quando (opcional)"><button type="submit" class="btn small primary">Criar</button></form></section>`;
 }
 { const _vc = vCasa; vCasa = function () { const h = _vc(); return h.replace(/<\/div>\s*$/, saveCard() + '</div>') === h ? h + saveCard() : h.replace(/<\/div>\s*$/, saveCard() + '</div>'); }; }
+
+
+/* ext_v15.js */
+// ======================= v15: foco com vídeo e som verdadeiros =======================
+// Real recordings in 4K from YouTube (free, embedded with the official player). Each scene has
+// several videos: if one does not allow embedding, the next one is used.
+const AMBI = [
+  { k: 'lareira', n: '🔥 Lareira', ids: ['cdKop6aixVE', 'Hvtc9BWahMQ', 'PbXrifqFUVI', 'kapGrWV_Pnc'] },
+  { k: 'chuva', n: '🌧️ Chuva na janela', ids: ['YNuP7Fu7DXk', 'qs9sIeVsrs4', 'Zaykj1-hD7w', 'yeVp1axh2P0'] },
+  { k: 'trovoada', n: '⛈️ Trovoada', ids: ['Hi3PWoTFeHw', 'XTLRmxdoiIw'] },
+  { k: 'mar', n: '🌊 Mar', ids: ['WHw7GL18T7c', 'PuY5BHHfLhA', 'tFc8iOC1oNk', 'dh4KtUdVuYc'] },
+  { k: 'floresta', n: '🌲 Floresta e riacho', ids: ['GJpZ3ExYmWs', 'ev-6hKJUzD0', 'PL705M_3KOY', 'HHr5ihKT6RQ'] }
+];
+const Ambi = { k: '', i: 0, p: null, el: null, vol: +(localStorage.getItem('fa-ambi-vol') || 70), dark: false, wl: null, tick: null, ok: false };
+let ytP = null;
+function ytApi() {
+  if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
+  if (ytP) return ytP;
+  ytP = new Promise((res, rej) => {
+    const prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { try { prev && prev(); } catch (e) {} res(window.YT); };
+    const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.async = true; s.onerror = () => { ytP = null; rej(new Error('yt')); }; document.head.appendChild(s);
+    setTimeout(() => rej(new Error('timeout')), 15000);
+  });
+  return ytP;
+}
+function ambiHtml() {
+  const sc = AMBI.find(x => x.k === Ambi.k) || AMBI[0], on = Focus.end > Date.now(), left = on ? Math.round((Focus.end - Date.now()) / 1000) : 0;
+  return `<div class="ambv"><div id="ambP"></div></div><div class="ambshade"></div>
+  <div class="ambui">
+    <div class="ambtop"><span class="ambn">${sc.n}</span><button type="button" class="ambx" data-act="amb-close" aria-label="Fechar">${I.x}</button></div>
+    <div class="ambmid"><b id="ambT">${on ? mmss(left) : ''}</b>${on ? '' : `<div class="ambgo">${[15, 25, 50, 90].map(n => `<button type="button" data-act="fc-go" data-m="${n}">${n} min</button>`).join('')}</div><p>Escolha quanto tempo quer focar, ou fique só a ouvir.</p>`}</div>
+    <button type="button" class="ambplay" id="ambPlay" data-act="amb-play" hidden>▶ Tocar</button>
+    <div class="ambbot">
+      <label class="ambvol">🔈<input type="range" min="0" max="100" value="${Ambi.vol}" data-ambvol aria-label="Volume"></label>
+      <div class="ambscn">${AMBI.map(x => `<button type="button" aria-pressed="${x.k === Ambi.k}" data-act="amb" data-k="${x.k}" aria-label="${esc(x.n)}">${x.n.split(' ')[0]}</button>`).join('')}</div>
+      <div class="ambrow"><button type="button" data-act="amb-dark">${Ambi.dark ? '🎬 Ver o vídeo' : '🌑 Só som (poupa bateria)'}</button>${on ? '<button type="button" data-act="fc-stop">⏹ Parar e guardar</button>' : ''}</div>
+    </div>
+  </div>`;
+}
+function ambiPaint() {
+  if (!Ambi.el) return;
+  const ui2 = Ambi.el.querySelector('.ambui'), tmp = document.createElement('div'); tmp.innerHTML = ambiHtml();
+  ui2.replaceWith(tmp.querySelector('.ambui'));
+  Ambi.el.classList.toggle('dark', Ambi.dark);
+  const pb = document.getElementById('ambPlay'); if (pb) pb.hidden = Ambi.ok;
+}
+async function ambiOpen(k) {
+  const sc = AMBI.find(x => x.k === k); if (!sc) return;
+  sndStop();
+  if (!navigator.onLine) { toast('Sem internet: a usar o som feito pelo telemóvel.'); sndPlay(k === 'mar' ? 'sea' : k === 'lareira' ? 'brown' : 'rain'); render(); return; }
+  if (Ambi.k === k && Ambi.el) return;
+  ambiStopVideo();
+  Ambi.k = k; Ambi.i = 0; Ambi.ok = false;
+  if (!Ambi.el) {
+    Ambi.el = document.createElement('div'); Ambi.el.id = 'ambi'; Ambi.el.setAttribute('role', 'dialog'); Ambi.el.setAttribute('aria-label', 'Foco');
+    document.body.appendChild(Ambi.el); document.documentElement.classList.add('ambon');
+    try { if (navigator.wakeLock) Ambi.wl = await navigator.wakeLock.request('screen'); } catch (e) {}
+    clearInterval(Ambi.tick); Ambi.tick = setInterval(() => { const el = document.getElementById('ambT'); if (el && Focus.end) el.textContent = mmss(Math.max(0, Math.round((Focus.end - Date.now()) / 1000))); if (Ambi.el && Ambi.wasOn && !Focus.end) { Ambi.wasOn = false; ambiPaint(); } if (Focus.end) Ambi.wasOn = true; }, 1000);
+  }
+  Ambi.el.innerHTML = ambiHtml(); Ambi.el.classList.toggle('dark', Ambi.dark);
+  ambiLoad();
+}
+async function ambiLoad() {
+  const sc = AMBI.find(x => x.k === Ambi.k); if (!sc || !Ambi.el) return;
+  if (Ambi.i >= sc.ids.length) { toast('Este vídeo não abriu aqui. A usar o som feito pelo telemóvel.'); sndPlay(Ambi.k === 'mar' ? 'sea' : Ambi.k === 'lareira' ? 'brown' : 'rain'); return; }
+  let YTx; try { YTx = await ytApi(); } catch (e) { toast('Não deu para abrir o vídeo. A usar o som feito pelo telemóvel.'); sndPlay(Ambi.k === 'mar' ? 'sea' : Ambi.k === 'lareira' ? 'brown' : 'rain'); return; }
+  const host = document.getElementById('ambP'); if (!host) return;
+  const id = sc.ids[Ambi.i], want = Ambi.k;
+  if (Ambi.p) { try { Ambi.p.destroy(); } catch (e) {} Ambi.p = null; }
+  const box = document.createElement('div'); host.innerHTML = ''; host.appendChild(box);
+  Ambi.p = new YTx.Player(box, {
+    host: 'https://www.youtube-nocookie.com', videoId: id, width: '100%', height: '100%',
+    playerVars: { autoplay: 1, controls: 0, loop: 1, playlist: id, rel: 0, playsinline: 1, iv_load_policy: 3, disablekb: 1, fs: 0, modestbranding: 1, start: 120 + Math.floor(Math.random() * 1800) },
+    events: {
+      onReady: e => { if (Ambi.k !== want) return; try { e.target.setVolume(Ambi.vol); e.target.setPlaybackQuality && e.target.setPlaybackQuality('hd1080'); e.target.playVideo(); } catch (x) {} setTimeout(() => { if (Ambi.k === want && !Ambi.ok) { const pb = document.getElementById('ambPlay'); if (pb) pb.hidden = false; } }, 2500); },
+      onStateChange: e => { if (e.data === 1) { Ambi.ok = true; const pb = document.getElementById('ambPlay'); if (pb) pb.hidden = true; Ambi.el && Ambi.el.classList.add('live'); } if (e.data === 0) { try { e.target.seekTo(60); e.target.playVideo(); } catch (x) {} } },
+      onError: () => { if (Ambi.k !== want) return; Ambi.i++; ambiLoad(); }
+    }
+  });
+}
+function ambiStopVideo() { if (Ambi.p) { try { Ambi.p.destroy(); } catch (e) {} Ambi.p = null; } Ambi.ok = false; if (Ambi.el) Ambi.el.classList.remove('live'); }
+function ambiClose() {
+  ambiStopVideo(); Ambi.k = ''; clearInterval(Ambi.tick);
+  if (Ambi.el) { Ambi.el.remove(); Ambi.el = null; } document.documentElement.classList.remove('ambon');
+  try { Ambi.wl && Ambi.wl.release(); } catch (e) {} Ambi.wl = null;
+  render();
+}
+document.addEventListener('visibilitychange', async () => { if (document.visibilityState === 'visible' && Ambi.el && navigator.wakeLock) { try { Ambi.wl = await navigator.wakeLock.request('screen'); } catch (e) {} } });
+// the focus timer drives the scene too
+{ const _fs = focusStart; focusStart = function (m) { const r = _fs(m); ambiPaint(); return r; }; }
+{ const _ft = focusStop; focusStop = function () { const r = _ft(); ambiPaint(); return r; }; }
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && Ambi.el) ambiClose(); });
+document.addEventListener('click', ev => {
+  const t = ev.target.closest('[data-act]'); if (!t) return; const a = t.dataset.act;
+  if (a === 'amb') { ev.stopPropagation(); ambiOpen(t.dataset.k); return; }
+  if (a === 'amb-close') { ambiClose(); return; }
+  if (a === 'amb-play') { try { Ambi.p && Ambi.p.playVideo(); Ambi.p && Ambi.p.unMute && Ambi.p.unMute(); } catch (e) {} return; }
+  if (a === 'amb-dark') { Ambi.dark = !Ambi.dark; ambiPaint(); return; }
+  if (a === 'snd' && t.dataset.k && Ambi.el) { ambiClose(); }
+}, true);
+document.addEventListener('input', ev => { const r = ev.target.closest && ev.target.closest('[data-ambvol]'); if (!r) return; Ambi.vol = +r.value; localStorage.setItem('fa-ambi-vol', String(Ambi.vol)); try { Ambi.p && Ambi.p.setVolume(Ambi.vol); } catch (e) {} });
+// the focus drawer: scenes with pictures first, the phone-made noise kept for offline use
+{
+  const _fd = PRO_DRAWERS.focus;
+  PRO_DRAWERS.focus = function () {
+    const h = _fd();
+    const scenes = `<h3>Ambiente (vídeo e som verdadeiros)</h3><div class="ambpick">${AMBI.map(x => `<button type="button" data-act="amb" data-k="${x.k}" style="background-image:url('https://i.ytimg.com/vi/${x.ids[0]}/hqdefault.jpg')"><span>${x.n}</span></button>`).join('')}</div>
+      <p class="status" style="margin:4px 0 0">Gravações reais em alta qualidade, do YouTube. Precisam de internet; às vezes o YouTube pode mostrar um anúncio.</p>
+      <h3>Sem internet</h3><div class="chips">${[['', '🔇 Silêncio'], ['white', '📻 Ruído branco'], ['brown', '🟤 Ruído castanho']].map(([k, n]) => `<button type="button" class="chip" aria-pressed="${Snd.kind === k}" data-act="snd" data-k="${k}">${n}</button>`).join('')}</div>`;
+    return h.replace(/<h3>Som de fundo<\/h3><div class="chips">[\s\S]*?<\/div>/, scenes).replace('Os sons são feitos pelo próprio telemóvel, sem internet.', 'O tempo de foco conta para as estatísticas e para o relatório das tarefas.');
+  };
+}
 
 
 let installEv = null;
