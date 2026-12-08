@@ -778,7 +778,7 @@ html,body{overflow-x:clip}
 #fdUrl{width:100%;font:inherit;font-size:13px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
 ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 
-.tmap{position:relative;height:190px;margin:0 0 10px;border-radius:14px;overflow:hidden;background:#dfe7e1;border:1px solid var(--line)}.tmap img{position:absolute;width:256px;height:256px;max-width:none;user-select:none;pointer-events:none}
+.fmap{position:relative;height:190px;margin:0 0 10px;border-radius:14px;overflow:hidden;background:#dfe7e1;border:1px solid var(--line)}.fmap img{position:absolute;width:256px;height:256px;max-width:none;user-select:none;pointer-events:none}
 .mpin{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:2px;z-index:2}.mpin b{display:grid;place-items:center;width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#d6a845;color:#10402f;box-shadow:0 3px 10px rgba(0,0,0,.3);border:2px solid #fff}.mpin b{font-size:13px}.mpin.me b{background:#1d6e55;color:#fff}.mpin small{background:rgba(255,255,255,.92);color:#10402f;font-size:11px;font-weight:700;padding:1px 6px;border-radius:8px;white-space:nowrap}
 .tattr{position:absolute;right:4px;bottom:3px;font-size:10px;background:rgba(255,255,255,.8);color:#333;padding:0 4px;border-radius:4px;z-index:3}
 .locrow{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.locrow small{display:block;color:var(--muted);font-size:12px}.lav{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:#d6a845;color:#10402f;font-weight:700}.lav.me{background:#1d6e55;color:#fff}
@@ -3946,7 +3946,7 @@ document.addEventListener('input', ev => {
 });
 
 // ---------- updates: a button appears when a new version is published ----------
-const APP_VER = '16';
+const APP_VER = '17';
 let updShown = false;
 async function updCheck() {
   if (updShown || !navigator.onLine) return;
@@ -4874,7 +4874,7 @@ function tileMap(pts) {
     tiles += `<img alt="" loading="lazy" src="https://tile.openstreetmap.org/${z}/${wx}/${ty}.png" style="left:calc(50% + ${Math.round(tx * 256 - cx)}px);top:calc(50% + ${Math.round(ty * 256 - cy)}px)">`;
   }
   const pins = pts.map((p, i) => `<span class="mpin ${p.me ? 'me' : ''}" style="left:calc(50% + ${Math.round(xs[i] - cx)}px);top:calc(50% + ${Math.round(ys[i] - cy)}px)"><b>${esc(p.label.slice(0, 1).toUpperCase())}</b><small>${esc(p.label)}</small></span>`).join('');
-  return `<div class="tmap" role="img" aria-label="Mapa com ${pts.length} ${pts.length === 1 ? 'pessoa' : 'pessoas'}">${tiles}${pins}<a class="tattr" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>`;
+  return `<div class="fmap" role="img" aria-label="Mapa com ${pts.length} ${pts.length === 1 ? 'pessoa' : 'pessoas'}">${tiles}${pins}<a class="tattr" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>`;
 }
 function famLocCard() {
   const all = Fam.all('loc/').filter(locActive).map(v => Object.assign({ who: v.id === Store.uid ? 'Eu' : Fam.who(v.id), me: v.id === Store.uid }, v));
@@ -6604,6 +6604,9 @@ window.addEventListener('click', ev => {
   };
 }
 
+
+/* /mnt/project-files/fortyagenda-app/ext_v17.js */
+// v17: the family location map uses .fmap so its fixed height no longer cuts the trips world map (.tmap)
 
 let installEv = null;
 function installBtn() { return installEv ? '<div class="chips"><button type="button" class="btn small primary" data-act="install">Instalar a app</button></div>' : ''; }
